@@ -600,6 +600,7 @@
         "heading": "",
         "disclaimer": "",
         "text": "<h2>Confidence changing results, from people just like you</h2>",
+        "heading_mobile": "",
         "button_label": "",
         "button_url": ""
       }
@@ -667,6 +668,7 @@
       "blocks": {
         "slider_WE3dm8": {
           "type": "slider",
+          "disabled": true,
           "settings": {
             "heading": "<p>\"I like using this between my in-office treatments and it’s easy to use, even for beginners.\"</p>",
             "text": "<p>Dr. Alekandra Brown</p><p>[checkmark] Board-Certified Dermatologist</p>",
@@ -949,6 +951,7 @@
         "image_mobile": "shopify://shop_images/hero-mob-1_2abc0783-5cc1-405d-9ff1-471b566527ad.webp",
         "video_url": "",
         "button_label": "",
+        "button_label_mobile": "",
         "button_url": ""
       }
     },
