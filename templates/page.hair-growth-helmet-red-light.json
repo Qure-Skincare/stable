@@ -33,7 +33,7 @@
           "type": "money-back",
           "settings": {
             "heading": "Money Back Guarantee",
-            "text": "Hair growth isn't instant. That's why we offer a money-back guarantee. If you don't see real results, get a full refund - no questions asked.",
+            "text": "Hair growth takes time, and we’re here to support you throughout your hair growth journey. That’s why we offer a 12-month money-back guarantee on our Q-Renew LLLT Helmet. If you’re not satisfied with your results following consistent use, you may be eligible for a refund under our Money-Back Guarantee.",
             "image": "shopify://shop_images/moneyback_1.webp"
           }
         },
@@ -170,6 +170,7 @@
         "use_own_file": false,
         "heading": "<h2>See the change, feel the difference</h2>",
         "text": "<p>Join real people experiencing real transformations with consistent use of Q-Renew.</p>",
+        "quote_text": "",
         "button_label": "Read the Study",
         "button_url": "#backed-by-real-results"
       }
@@ -451,7 +452,11 @@
       "name": "t:sections.n_faq.name",
       "settings": {
         "use_own_file": false,
+        "modifier": "none",
         "heading": "<h2>Red Light Therapy: Common Hair Concerns</h2>",
+        "advisor_heading": "",
+        "advisor_text": "",
+        "advisor_url": "",
         "text": "Have a concern we didn't cover?",
         "button_label": "Ask us",
         "button_url": "https://qureskincare.customerdesk.io/#rp-customer-widget-home"
@@ -647,6 +652,7 @@
     "177969432871ff83bb": {
       "type": "n_yotpo-reviews",
       "settings": {
+        "product": "",
         "instance_id": "1386845"
       }
     },
@@ -723,7 +729,11 @@
       "name": "t:sections.n_faq.name",
       "settings": {
         "use_own_file": false,
+        "modifier": "none",
         "heading": "<h2>Have questions?</h2>",
+        "advisor_heading": "",
+        "advisor_text": "",
+        "advisor_url": "",
         "text": "Don't see your question?",
         "button_label": "Ask us",
         "button_url": "https://qureskincare.customerdesk.io/#rp-customer-widget-home"
