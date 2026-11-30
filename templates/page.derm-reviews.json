@@ -231,6 +231,14 @@
         "accordion_text": ""
       }
     },
+    "n_yotpo_reviews_qwzjXX": {
+      "type": "n_yotpo-reviews",
+      "name": "t:sections.n_yotpo-reviews.name",
+      "settings": {
+        "product": "6-month-bundle-micro-infusion-rejuvenating-brightening",
+        "instance_id": "1386845"
+      }
+    },
     "n_expert_board_mhw3pU": {
       "type": "n_expert-board",
       "blocks": {
@@ -288,6 +296,7 @@
     "n_video_slider_Dip3aR",
     "n_results_comparison_slider_NENwHd",
     "n_base_section_yKDatd",
+    "n_yotpo_reviews_qwzjXX",
     "n_expert_board_mhw3pU"
   ]
 }
