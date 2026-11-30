@@ -173,6 +173,14 @@
         "accordion_text": ""
       }
     },
+    "n_yotpo_reviews_7Jyn3F": {
+      "type": "n_yotpo-reviews",
+      "name": "t:sections.n_yotpo-reviews.name",
+      "settings": {
+        "product": "all-in-one-serum",
+        "instance_id": "1386845"
+      }
+    },
     "n_expert_board_r6X737": {
       "type": "n_expert-board",
       "blocks": {
@@ -229,6 +237,7 @@
     "n_base_section_wJkK0K",
     "n_results_comparison_slider_jV06ZL",
     "n_base_section_nZp674",
+    "n_yotpo_reviews_7Jyn3F",
     "n_expert_board_r6X737"
   ]
 }
