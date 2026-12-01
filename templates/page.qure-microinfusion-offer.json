@@ -151,6 +151,7 @@
       "settings": {
         "use_own_file": false,
         "section_id": "improve_skin",
+        "arrows_only": false,
         "text": "<h2>Visible results backed by our clinical study</h2>"
       }
     },
@@ -349,6 +350,7 @@
         "heading": "",
         "disclaimer": "",
         "text": "<h2>Real stories, real results</h2>",
+        "heading_mobile": "",
         "button_label": "",
         "button_url": ""
       }
@@ -538,7 +540,7 @@
             "free_shipping": false,
             "per_treatment": false,
             "preselected": false,
-            "heading": "3 Month Supply Black Friday Offer",
+            "heading": "3 Month Supply Holiday Promo Offer",
             "subheading": "(6 Treatments)",
             "product_selling_plan_text": "Ships every 12 weeks",
             "image": "shopify://shop_images/MI_3_month_DS.webp",
@@ -659,7 +661,7 @@
             "free_shipping": false,
             "per_treatment": false,
             "preselected": false,
-            "heading": "3 Month Supply Black Friday Offer",
+            "heading": "3 Month Supply Holiday Promo Offer",
             "subheading": "(6 Treatments)",
             "product_selling_plan_text": "Ships every 12 weeks",
             "image": "shopify://shop_images/MI_3_month_W.webp",
@@ -970,6 +972,7 @@
       "name": "t:sections.n_mi-ingredients.name",
       "settings": {
         "use_own_file": false,
+        "modifier": "none",
         "section_id": "ingredients",
         "text": "<h2>Two serums. Targeted results.</h2><p>Choose the right serum for your concern or use both for complete results.</p>",
         "button_label": "",
