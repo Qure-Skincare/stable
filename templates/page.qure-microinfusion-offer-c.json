@@ -918,6 +918,7 @@
         "heading": "",
         "disclaimer": "",
         "text": "<h2>Real stories, real results</h2>",
+        "heading_mobile": "",
         "button_label": "buy now SAVE UP TO 70%",
         "button_url": "#purchase-form"
       }
@@ -1073,7 +1074,9 @@
             "text_4": "$20 per treatment",
             "select_4": "checkmark",
             "text_5": "",
-            "select_5": "checkmark"
+            "select_5": "checkmark",
+            "text_6": "",
+            "select_6": "checkmark"
           }
         },
         "comparison_table_2": {
@@ -1090,7 +1093,9 @@
             "text_4": "$300+ per treatment",
             "select_4": "checkmark",
             "text_5": "",
-            "select_5": "checkmark"
+            "select_5": "checkmark",
+            "text_6": "",
+            "select_6": "checkmark"
           }
         },
         "comparison_table_3": {
@@ -1107,7 +1112,9 @@
             "text_4": "< $10 per treatment",
             "select_4": "checkmark",
             "text_5": "",
-            "select_5": "checkmark"
+            "select_5": "checkmark",
+            "text_6": "",
+            "select_6": "checkmark"
           }
         },
         "disclaimer_1": {
@@ -1382,6 +1389,8 @@
             "product_selling_plan": 8779235567,
             "gift": "",
             "gift_selling_plan": 0,
+            "included_gift": "",
+            "included_gift_selling_plan": 0,
             "gift_text": "",
             "discount_code": "",
             "free_shipping": false,
@@ -1411,12 +1420,14 @@
             "product_selling_plan": 8779399407,
             "gift": "",
             "gift_selling_plan": 0,
+            "included_gift": "",
+            "included_gift_selling_plan": 0,
             "gift_text": "",
             "discount_code": "",
             "free_shipping": false,
             "per_treatment": true,
             "preselected": false,
-            "heading": "3 Month Supply",
+            "heading": "3 Month Supply Holiday Promo Offer",
             "subheading": "(6 Treatments)",
             "product_selling_plan_text": "Ships every 12 weeks",
             "image": "shopify://shop_images/MI_3_month_DS_602c52c1-6892-4448-9299-17a742be532e.webp",
@@ -1440,6 +1451,8 @@
             "product_selling_plan": 8779432175,
             "gift": "",
             "gift_selling_plan": 0,
+            "included_gift": "",
+            "included_gift_selling_plan": 0,
             "gift_text": "",
             "discount_code": "",
             "free_shipping": false,
@@ -1496,6 +1509,8 @@
             "product_selling_plan": 8779464943,
             "gift": "",
             "gift_selling_plan": 0,
+            "included_gift": "",
+            "included_gift_selling_plan": 0,
             "gift_text": "",
             "discount_code": "",
             "free_shipping": false,
@@ -1525,12 +1540,14 @@
             "product_selling_plan": 8779497711,
             "gift": "",
             "gift_selling_plan": 0,
+            "included_gift": "",
+            "included_gift_selling_plan": 0,
             "gift_text": "",
             "discount_code": "",
             "free_shipping": false,
             "per_treatment": true,
             "preselected": false,
-            "heading": "3 Month Supply",
+            "heading": "3 Month Supply Holiday Promo Offer",
             "subheading": "(6 Treatments)",
             "product_selling_plan_text": "Ships every 12 weeks",
             "image": "shopify://shop_images/MI_3_month_W.webp",
@@ -1554,6 +1571,8 @@
             "product_selling_plan": 8779530479,
             "gift": "",
             "gift_selling_plan": 0,
+            "included_gift": "",
+            "included_gift_selling_plan": 0,
             "gift_text": "",
             "discount_code": "",
             "free_shipping": false,
@@ -1611,6 +1630,8 @@
             "product_selling_plan": 8779563247,
             "gift": "",
             "gift_selling_plan": 0,
+            "included_gift": "",
+            "included_gift_selling_plan": 0,
             "gift_text": "",
             "discount_code": "",
             "free_shipping": false,
@@ -1640,6 +1661,8 @@
             "product_selling_plan": 0,
             "gift": "",
             "gift_selling_plan": 0,
+            "included_gift": "",
+            "included_gift_selling_plan": 0,
             "gift_text": "",
             "discount_code": "",
             "free_shipping": false,
@@ -1670,6 +1693,8 @@
             "product_selling_plan": 0,
             "gift": "",
             "gift_selling_plan": 0,
+            "included_gift": "",
+            "included_gift_selling_plan": 0,
             "gift_text": "",
             "discount_code": "",
             "free_shipping": false,
