@@ -29,9 +29,26 @@
   }
 
   /* No box-shadow here: selected tiles draw their border with it. */
-  html:root label:has(input:focus-visible) {
+  html:root label:has(input:focus-visible),
+  html:root label[tabindex]:focus-visible {
     outline: 2px solid #212428;
     outline-offset: 2px;
+    box-shadow: none;
+  }
+
+  /* Keep the focused element clear of the sticky header and the page edge. */
+  :focus-visible {
+    scroll-margin-block: 96px 24px;
+  }
+
+  /* Image cards are clipped by their list item, which also cuts the ring off;
+     let it show while the card has keyboard focus. */
+  html:root li:has(> a:focus-visible) {
+    overflow: visible;
+  }
+
+  html:root li > a:focus-visible {
+    border-radius: inherit;
   }
 
   .skip-link {
@@ -92,6 +109,11 @@
       const input = e.target;
       if (!input.matches || !input.matches('input[type="radio"]') || !input.name) return;
 
+      // Only for the option the user has just operated: scripts also switch
+      // other groups (the sticky bar mirrors the form) and must not pull focus.
+      const active = document.activeElement;
+      if (active !== input && (!active || active.control !== input)) return;
+
       setTimeout(() => {
         if (document.activeElement && document.activeElement !== document.body) return;
         const scope = input.form || document;
@@ -100,7 +122,46 @@
       }, 100);
     });
 
+    // A radio group is a single Tab stop (the arrow keys move inside it), which
+    // reads as "the other options cannot be reached". Make every other option
+    // tile a Tab stop of its own; Enter and Space select it.
+    const isFocusable = (input) => input.checkVisibility({ visibilityProperty: true });
+
+    const syncTiles = () => {
+      document.querySelectorAll('label').forEach((label) => {
+        const input = label.control;
+        if (!input || input.type !== 'radio') return;
+        const reachable = input.checked && isFocusable(input);
+        if (input.disabled || reachable) label.removeAttribute('tabindex');
+        else label.tabIndex = 0;
+      });
+    };
+
+    let tilesTimer = null;
+    const queueSyncTiles = () => {
+      clearTimeout(tilesTimer);
+      tilesTimer = setTimeout(syncTiles, 150);
+    };
+
+    document.addEventListener('change', queueSyncTiles);
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key !== 'Enter' && e.key !== ' ') return;
+      const label = e.target;
+      if (!label.matches || !label.matches('label[tabindex]')) return;
+      const input = label.control;
+      if (!input || input.type !== 'radio') return;
+
+      e.preventDefault();
+      label.click();
+      if (isFocusable(input)) input.focus();
+    });
+
     document.addEventListener('DOMContentLoaded', () => {
+      syncTiles();
+      // Sections are re-rendered (variant change, cart update): tag new tiles.
+      new MutationObserver(queueSyncTiles).observe(document.body, { childList: true, subtree: true });
+
       const header = document.getElementById('header');
       if (!header) return;
 
