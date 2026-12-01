@@ -1459,9 +1459,10 @@
         },
         "expert_3": {
           "type": "expert",
+          "disabled": true,
           "settings": {
             "image": "shopify://shop_images/brown.webp",
-            "name": "Dr. Alekandra Brown",
+            "name": "Dr. Aleksandra Brown",
             "role": "Board Certified Dermatologist"
           }
         },
@@ -1475,6 +1476,7 @@
         },
         "expert_5": {
           "type": "expert",
+          "disabled": true,
           "settings": {
             "image": "shopify://shop_images/stephens_fab58e4c-3158-45cc-9c9f-38a3e8083899.webp",
             "name": "Dr. Alexis Stephens",
@@ -1483,6 +1485,7 @@
         },
         "expert_6": {
           "type": "expert",
+          "disabled": true,
           "settings": {
             "image": "shopify://shop_images/tripati.webp",
             "name": "Dr. Prem Tripati",
