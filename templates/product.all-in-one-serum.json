@@ -611,6 +611,7 @@
         "heading": "",
         "disclaimer": "",
         "text": "<h2>Results you’ll see with your own eyes</h2>",
+        "heading_mobile": "",
         "button_label": "",
         "button_url": ""
       }
@@ -663,6 +664,7 @@
         },
         "slider_v4_aio": {
           "type": "slider",
+          "disabled": true,
           "settings": {
             "heading": "",
             "text": "",

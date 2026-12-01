@@ -62,7 +62,7 @@
         "use_own_file": false,
         "heading": "<h1>[orange]Save Up to 60%[/orange] on<br/>Certified Skincare Solutions</h1>",
         "text": "<p>Backed by the most respected peer-reviewed Dermatologist Journals and scientific studies that prove; Qure’s skincare works.</p>",
-        "button_label": "SAVE UP TO 60% THIS BLACK FRIDAY",
+        "button_label": "SHOP & SAVE UP TO 60% THIS HOLIDAY",
         "button_url": "#purchase-form-bundle",
         "bundle_text": "<p><strong>EXCLUSIVE</strong> BUNDLES</p>",
         "special_offer_badge": true,
@@ -600,6 +600,7 @@
         "heading": "",
         "disclaimer": "",
         "text": "<h2>Confidence changing results, from people just like you</h2>",
+        "heading_mobile": "",
         "button_label": "",
         "button_url": ""
       }
@@ -667,6 +668,7 @@
       "blocks": {
         "slider_WE3dm8": {
           "type": "slider",
+          "disabled": true,
           "settings": {
             "heading": "<p>\"I like using this between my in-office treatments and it’s easy to use, even for beginners.\"</p>",
             "text": "<p>Dr. Alekandra Brown</p><p>[checkmark] Board-Certified Dermatologist</p>",
@@ -949,6 +951,7 @@
         "image_mobile": "shopify://shop_images/hero-mob-1_2abc0783-5cc1-405d-9ff1-471b566527ad.webp",
         "video_url": "",
         "button_label": "",
+        "button_label_mobile": "",
         "button_url": ""
       }
     },

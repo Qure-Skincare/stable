@@ -18,7 +18,8 @@
             "image_1": "shopify://shop_images/crt-1.webp",
             "image_2": "shopify://shop_images/crt-2.webp",
             "badge_text": "+50",
-            "text": "<p><strong>50+ Board Certified Dermatologists</strong> recommend Qure to their patients.</p>"
+            "text": "<p><strong>50+ Board Certified Dermatologists</strong> recommend Qure to their patients.</p>",
+            "outside_box": false
           }
         }
       },
@@ -29,11 +30,16 @@
       "settings": {
         "use_own_file": false,
         "modifier": "hero",
+        "rating": "",
+        "rating_text": "",
         "heading": "<h1>Trusted by doctors for healthier, radiant skin</h1>",
         "text": "",
+        "sub_text": "",
         "image": "shopify://shop_images/derma-hero.webp",
         "image_mobile": "shopify://shop_images/derma-hero-mob.webp",
+        "video_url": "",
         "button_label": "",
+        "button_label_mobile": "",
         "button_url": ""
       }
     },
@@ -100,9 +106,11 @@
       "name": "t:sections.n_trusted-recommended.name",
       "settings": {
         "use_own_file": false,
+        "background_color": "none",
         "heading": "<h2>Trusted and Recommended by Experts</h2>",
         "text": "<p>“Of all the LED masks we've tried, this is <em>the best on the market right now...</em> It didn't lose in any category...</p><p>There's real science behind LED therapy, and <em>Qure makes it easy</em> to be consistent—which is what really drives results.”</p>",
         "video_image_cover": "shopify://shop_images/doctor_img.webp",
+        "text_on_image": "",
         "wistia_url": false,
         "video_url": "https://www.youtube.com/watch?v=I2Fe-kP-2Jg",
         "badge_text": "Dermatologist Reviewed"
@@ -116,9 +124,9 @@
           "settings": {
             "heading": "<p>\"I like using this between my in-office treatments and it's easy to use, even for beginners.\"</p>",
             "text": "<p>Dr. Alekandra Brown</p><p>[checkmark] Board-Certified Dermatologist</p>",
-            "image": "shopify://shop_images/lmv-1.webp",
+            "youtube_url": false,
             "video_url": "qnxqysx3sg",
-            "youtube_url": false
+            "image": "shopify://shop_images/lmv-1.webp"
           }
         },
         "slider_4tVKJG": {
@@ -126,9 +134,9 @@
           "settings": {
             "heading": "<p>\"Qure's anti-aging treatment gets down deep into your skin to stimulate collagen & makes a big difference...\"</p>",
             "text": "<p>Dr. Dylan Greeney</p><p>[checkmark] Board-Certified Dermatologist</p>",
-            "image": "shopify://shop_images/lmv-2.webp",
+            "youtube_url": true,
             "video_url": "https://www.youtube.com/watch?v=1iXBgh7WPOY",
-            "youtube_url": true
+            "image": "shopify://shop_images/lmv-2.webp"
           }
         },
         "slider_heTNad": {
@@ -136,9 +144,9 @@
           "settings": {
             "heading": "<p>\"This is one of my faves from @qureskincare. It's a high quality mask and personalizable.\"</p>",
             "text": "<p>Dr. Luke Maxfield</p><p>[checkmark] Board-Certified Dermatologist</p>",
-            "image": "shopify://shop_images/lmv-3.webp",
+            "youtube_url": true,
             "video_url": "https://www.youtube.com/watch?v=AeksxRPZyrA",
-            "youtube_url": true
+            "image": "shopify://shop_images/lmv-3.webp"
           }
         },
         "slider_gwVt9z": {
@@ -146,9 +154,9 @@
           "settings": {
             "heading": "<p>\"This mask actively treats the entire face for clearer and more beautiful skin.\"</p>",
             "text": "<p>Dr. Anthony Youn</p><p>[checkmark] Plastic Surgeon</p>",
-            "image": "shopify://shop_images/lmv-4.webp",
+            "youtube_url": true,
             "video_url": "https://www.youtube.com/watch?v=XtgmSadah48",
-            "youtube_url": true
+            "image": "shopify://shop_images/lmv-4.webp"
           }
         },
         "slider_mVUCAc": {
@@ -156,9 +164,9 @@
           "settings": {
             "heading": "<p>\"These wavelengths trigger cells to create even more collagen... helping reduce common signs of aging.\"</p>",
             "text": "<p>Dr. Yaseen Arsalan</p><p>[checkmark] Doctor of Pharmacy</p>",
-            "image": "shopify://shop_images/lmv-5.webp",
+            "youtube_url": true,
             "video_url": "https://www.youtube.com/watch?v=lLkM7Q7It2A&t=154s",
-            "youtube_url": true
+            "image": "shopify://shop_images/lmv-5.webp"
           }
         },
         "slider_TjGDqh": {
@@ -166,9 +174,9 @@
           "settings": {
             "heading": "<p>\"Not your average LED mask... this is a deeper, more effective way to achieve healthy, radiant skin.\"</p>",
             "text": "<p>Dr. Davin Lim</p><p>[checkmark] Board-Certified Dermatologist</p>",
-            "image": "shopify://shop_images/lmv-6.webp",
+            "youtube_url": true,
             "video_url": "https://www.youtube.com/watch?v=7nQcleLpPnk",
-            "youtube_url": true
+            "image": "shopify://shop_images/lmv-6.webp"
           }
         }
       },
@@ -182,7 +190,9 @@
       ],
       "name": "t:sections.n_video-slider.name",
       "settings": {
-        "use_own_file": false
+        "use_own_file": false,
+        "modifier": "three_cards",
+        "text": ""
       }
     },
     "n_results_comparison_slider_zQgHnF": {
@@ -230,12 +240,24 @@
       "settings": {
         "use_own_file": false,
         "modifier": "reverse",
+        "modifier_2": "none",
         "background_color": "grey",
+        "section_id": "",
         "heading": "<h2>All the skin firming, smoothing, clearing benefits with just 1 device</h2>",
         "text": "<p>A portable, FDA-cleared, at-home LED light therapy treatment that is scientifically <em>proven to change your skin</em> for the better.</p><p>Q-Rejuvalight Pro utilizes a combination of <em>5 market-leading light wavelengths</em> to treat a multitude of skin concerns deep within the skin, where even the best creams and serums can't reach. </p>",
         "image": "shopify://shop_images/skin_firming.webp",
         "button_label": "Shop Q-Rejuvalight Pro Mask",
-        "button_url": "https://qureskincare.com/products/q-rejuvalight-pro-facewear"
+        "button_url": "https://qureskincare.com/products/q-rejuvalight-pro-facewear",
+        "wistia_url": "",
+        "accordion_text": ""
+      }
+    },
+    "n_yotpo_reviews_pActwd": {
+      "type": "n_yotpo-reviews",
+      "name": "t:sections.n_yotpo-reviews.name",
+      "settings": {
+        "product": "q-rejuvalight-pro-facewear",
+        "instance_id": "1386845"
       }
     },
     "n_expert_board_e58b64": {
@@ -295,6 +317,7 @@
     "n_video_slider_yDgK2K",
     "n_results_comparison_slider_zQgHnF",
     "n_base_section_KUyC8p",
+    "n_yotpo_reviews_pActwd",
     "n_expert_board_e58b64"
   ]
 }

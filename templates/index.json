@@ -22,14 +22,13 @@
       "block_order": [
         "badge_Hl26Bd"
       ],
-      "disabled": true,
       "name": "t:sections.n_across-image-banner.name",
       "settings": {
         "use_own_file": false,
         "modifier": "holiday-bundles",
         "rating": "",
         "rating_text": "",
-        "heading": "<h1>Bundle Up &amp; <br/>Save [span]Up to 60%[/span]</h1>",
+        "heading": "<h1>Bundle Up &&nbsp;<br/>Save [span]Up to 60%[/span]</h1>",
         "text": "",
         "sub_text": "",
         "image": "shopify://shop_images/holiday-home.webp",
@@ -54,6 +53,7 @@
       "block_order": [
         "stars_image_Qn4wPe"
       ],
+      "disabled": true,
       "name": "t:sections.n_across-image-banner.name",
       "settings": {
         "use_own_file": false,
@@ -222,6 +222,7 @@
         "bundle_bf2Qx",
         "bundle_bf3Qx"
       ],
+      "disabled": true,
       "name": "t:sections.n_promo-strip.name",
       "settings": {
         "modifier": "bf-bundles",
@@ -286,7 +287,7 @@
         "image": "shopify://shop_images/Frame_2147235831.png",
         "text": "<p>Reveal smoother, firmer, more radiant-looking skin at home. Micro-Infusion Rejuvenating is designed to help visibly refresh tired-looking skin with a simple treatment that pairs your Micro-Infusion device with the Blue Serum for glow, hydration, and rejuvenation.</p>",
         "supply_badge": "Save 65% • Best Value",
-        "supply_title": "3 Month Supply Black Friday Offer",
+        "supply_title": "3 Month Supply Holiday Promo Offer",
         "per_treatment": "<p>12 treatments • $21.17/treatment</p>",
         "subscription_discount_percent": 25,
         "selling_plan_id": "8779497711",
@@ -453,6 +454,7 @@
         "heading": "",
         "disclaimer": "",
         "text": "<h2>Results you’ll see with your own eyes</h2>",
+        "heading_mobile": "",
         "button_label": "",
         "button_url": ""
       }

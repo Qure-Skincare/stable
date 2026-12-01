@@ -1163,6 +1163,7 @@
         "heading": "",
         "disclaimer": "",
         "text": "<h2>Real stories, real results</h2>",
+        "heading_mobile": "",
         "button_label": "buy now SAVE UP TO 70%",
         "button_url": "#purchase-form"
       }
@@ -1456,7 +1457,7 @@
             "free_shipping": false,
             "per_treatment": true,
             "preselected": true,
-            "heading": "3 Month Supply Black Friday Offer",
+            "heading": "3 Month Supply Holiday Promo Offer",
             "subheading": "(6 Treatments)",
             "product_selling_plan_text": "Ships every 12 weeks",
             "image": "shopify://shop_images/MI_3_month_DS.webp",
@@ -1577,7 +1578,7 @@
             "free_shipping": false,
             "per_treatment": true,
             "preselected": true,
-            "heading": "3 Month Supply Black Friday Offer",
+            "heading": "3 Month Supply Holiday Promo Offer",
             "subheading": "(6 Treatments)",
             "product_selling_plan_text": "Ships every 12 weeks",
             "image": "shopify://shop_images/MI_3_month_W.webp",

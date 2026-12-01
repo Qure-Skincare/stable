@@ -11,6 +11,7 @@
   "sections": {
     "n_hero_banner_bf": {
       "type": "n_hero-banner",
+      "disabled": true,
       "name": "t:sections.n_hero-banner.name",
       "settings": {
         "use_own_file": false,
@@ -23,7 +24,6 @@
     },
     "n_hero_banner_zUyTB8": {
       "type": "n_hero-banner",
-      "disabled": true,
       "name": "t:sections.n_hero-banner.name",
       "settings": {
         "use_own_file": false,
@@ -160,6 +160,7 @@
         "heading": "",
         "disclaimer": "",
         "text": "<h2>Results you'll see with your own eyes</h2>",
+        "heading_mobile": "",
         "button_label": "",
         "button_url": ""
       }

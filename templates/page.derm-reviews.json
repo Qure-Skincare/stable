@@ -18,7 +18,8 @@
             "image_1": "shopify://shop_images/crt-1.webp",
             "image_2": "shopify://shop_images/crt-2.webp",
             "badge_text": "+50",
-            "text": "<p><strong>50+ Board Certified Dermatologists</strong> recommend Qure to their patients.</p>"
+            "text": "<p><strong>50+ Board Certified Dermatologists</strong> recommend Qure to their patients.</p>",
+            "outside_box": false
           }
         }
       },
@@ -29,11 +30,16 @@
       "settings": {
         "use_own_file": false,
         "modifier": "hero",
+        "rating": "",
+        "rating_text": "",
         "heading": "<h1>Trusted by doctors for healthier, radiant skin</h1>",
         "text": "",
+        "sub_text": "",
         "image": "shopify://shop_images/derma-hero.webp",
         "image_mobile": "shopify://shop_images/derma-hero-mob.webp",
+        "video_url": "",
         "button_label": "",
+        "button_label_mobile": "",
         "button_url": ""
       }
     },
@@ -100,9 +106,12 @@
       "name": "t:sections.n_trusted-recommended.name",
       "settings": {
         "use_own_file": false,
+        "background_color": "none",
         "heading": "<h2>Trusted and Recommended by Experts</h2>",
         "text": "<p>\"This treatment is an at-home option for those who want to <em>avoid the hassle or cost of going to the office\".</em></p>",
         "video_image_cover": "shopify://shop_images/shah-maxfield.webp",
+        "text_on_image": "",
+        "wistia_url": false,
         "video_url": "https://www.youtube.com/watch?v=mVdncsTAXiA",
         "badge_text": "Dermatologist Reviewed"
       }
@@ -112,6 +121,7 @@
       "blocks": {
         "slider_gPmiWg": {
           "type": "slider",
+          "disabled": true,
           "settings": {
             "heading": "<p>\"I like using this between my in-office treatments and it's easy to use, even for beginners.\"</p>",
             "text": "<p>Dr. Alekandra Brown</p><p>[checkmark] Board-Certified Dermatologist</p>",
@@ -159,7 +169,9 @@
       ],
       "name": "t:sections.n_video-slider.name",
       "settings": {
-        "use_own_file": false
+        "use_own_file": false,
+        "modifier": "three_cards",
+        "text": ""
       }
     },
     "n_results_comparison_slider_NENwHd": {
@@ -207,12 +219,24 @@
       "settings": {
         "use_own_file": false,
         "modifier": "reverse",
+        "modifier_2": "none",
         "background_color": "grey",
+        "section_id": "",
         "heading": "<h2>Qure's Micro-Infusion goes where your skin cream can't...</h2>",
         "text": "<p>Its tiny, almost painless, 24K gold plated 0.5mm microneedles penetrate beyond the skin's surface to gently create controlled trauma in your skin which help <em>boost the feel of firmness, smooth texture and reduce the look of fine lines and wrinkles.</em></p><p>The invisible micro-channels then infuse science-backed serums into your skin that are tailored to <em>treat your specific skin concerns,</em> increasing absorption and delivering powerful active ingredients exactly where they're needed.</p>",
         "image": "shopify://shop_images/skin-cream.webp",
         "button_label": "Shop Micro-Infusion",
-        "button_url": "https://qureskincare.com/pages/microinfusion"
+        "button_url": "https://qureskincare.com/pages/microinfusion",
+        "wistia_url": "",
+        "accordion_text": ""
+      }
+    },
+    "n_yotpo_reviews_qwzjXX": {
+      "type": "n_yotpo-reviews",
+      "name": "t:sections.n_yotpo-reviews.name",
+      "settings": {
+        "product": "6-month-micro-infusion-for-wrinkles-dark-spots",
+        "instance_id": "1386845"
       }
     },
     "n_expert_board_mhw3pU": {
@@ -272,6 +296,7 @@
     "n_video_slider_Dip3aR",
     "n_results_comparison_slider_NENwHd",
     "n_base_section_yKDatd",
+    "n_yotpo_reviews_qwzjXX",
     "n_expert_board_mhw3pU"
   ]
 }

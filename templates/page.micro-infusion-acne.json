@@ -84,6 +84,7 @@
       ],
       "name": "t:sections.page-header.name",
       "settings": {
+        "hide_saveup_offer": false,
         "section_id": "hero-product",
         "product": "",
         "reverse": false,
@@ -95,6 +96,7 @@
         "heading_level": "h1",
         "rating": false,
         "rating_type": "customers",
+        "rating_position": "default",
         "limited": false,
         "description": "<ul><li>Helps refine skin texture for smoother-looking skin and visibly softer scars</li><li>Easy 5-minute treatment that supports skin renewal for a more even-toned complexion</li><li>With consistent use, skin looks smoother and marks appear less visible — with most users noticing visible improvement after a few sessions</li></ul>",
         "reserved": false,
@@ -518,6 +520,7 @@
       "blocks": {
         "slider_1": {
           "type": "slider",
+          "disabled": true,
           "settings": {
             "heading": "<p>\"I like using this between my in-office treatments and it’s easy to use, even for beginners.\"</p>",
             "text": "<p>Dr. Alekandra Brown</p><p>[checkmark]Board-Certified Dermatologist</p>",
@@ -690,6 +693,7 @@
         "heading": "",
         "disclaimer": "",
         "text": "<h2>Results you’ll see with your own eyes</h2>",
+        "heading_mobile": "",
         "button_label": "BUY NOW & SAVE UP TO 65%",
         "button_url": "#purchase-form"
       }
@@ -844,7 +848,9 @@
             "text_4": "$20 per treatment",
             "select_4": "checkmark",
             "text_5": "",
-            "select_5": "checkmark"
+            "select_5": "checkmark",
+            "text_6": "",
+            "select_6": "checkmark"
           }
         },
         "comparison_table_2": {
@@ -861,7 +867,9 @@
             "text_4": "$300+ per treatment",
             "select_4": "checkmark",
             "text_5": "",
-            "select_5": "checkmark"
+            "select_5": "checkmark",
+            "text_6": "",
+            "select_6": "checkmark"
           }
         },
         "comparison_table_3": {
@@ -878,7 +886,9 @@
             "text_4": "< $10 per treatment",
             "select_4": "checkmark",
             "text_5": "",
-            "select_5": "checkmark"
+            "select_5": "checkmark",
+            "text_6": "",
+            "select_6": "checkmark"
           }
         },
         "disclaimer_1": {
@@ -1051,6 +1061,9 @@
             "product_variant_id": 0,
             "product_selling_plan": 8779399407,
             "gift": "",
+            "gift_selling_plan": 0,
+            "included_gift": "",
+            "included_gift_selling_plan": 0,
             "gift_text": "",
             "discount_code": "WELCOMEFREE,EXTRAOFF",
             "free_shipping": true,
@@ -1079,6 +1092,9 @@
             "product_variant_id": 0,
             "product_selling_plan": 8779432175,
             "gift": "",
+            "gift_selling_plan": 0,
+            "included_gift": "",
+            "included_gift_selling_plan": 0,
             "gift_text": "",
             "discount_code": "",
             "free_shipping": false,
@@ -1108,6 +1124,9 @@
             "product_variant_id": 0,
             "product_selling_plan": 0,
             "gift": "",
+            "gift_selling_plan": 0,
+            "included_gift": "",
+            "included_gift_selling_plan": 0,
             "gift_text": "",
             "discount_code": "",
             "free_shipping": false,
@@ -1149,6 +1168,9 @@
             "product_variant_id": 0,
             "product_selling_plan": 0,
             "gift": "",
+            "gift_selling_plan": 0,
+            "included_gift": "",
+            "included_gift_selling_plan": 0,
             "gift_text": "",
             "discount_code": "",
             "free_shipping": false,
@@ -1176,6 +1198,9 @@
             "product_variant_id": 0,
             "product_selling_plan": 0,
             "gift": "",
+            "gift_selling_plan": 0,
+            "included_gift": "",
+            "included_gift_selling_plan": 0,
             "gift_text": "",
             "discount_code": "",
             "free_shipping": false,
@@ -1203,6 +1228,9 @@
             "product_variant_id": 0,
             "product_selling_plan": 0,
             "gift": "",
+            "gift_selling_plan": 0,
+            "included_gift": "",
+            "included_gift_selling_plan": 0,
             "gift_text": "",
             "discount_code": "",
             "free_shipping": false,
@@ -1243,6 +1271,9 @@
             "product_variant_id": 0,
             "product_selling_plan": 0,
             "gift": "",
+            "gift_selling_plan": 0,
+            "included_gift": "",
+            "included_gift_selling_plan": 0,
             "gift_text": "",
             "discount_code": "",
             "free_shipping": false,
@@ -1270,6 +1301,9 @@
             "product_variant_id": 0,
             "product_selling_plan": 0,
             "gift": "",
+            "gift_selling_plan": 0,
+            "included_gift": "",
+            "included_gift_selling_plan": 0,
             "gift_text": "",
             "discount_code": "",
             "free_shipping": false,
@@ -1297,6 +1331,9 @@
             "product_variant_id": 0,
             "product_selling_plan": 0,
             "gift": "",
+            "gift_selling_plan": 0,
+            "included_gift": "",
+            "included_gift_selling_plan": 0,
             "gift_text": "",
             "discount_code": "",
             "free_shipping": false,
@@ -1339,6 +1376,7 @@
         "product_RBCPe8"
       ],
       "settings": {
+        "modifier": "none",
         "type": "list",
         "heading": "Choose your treatment",
         "text": "All orders are one-time purchases. No extra charges, and no hidden fees.",
@@ -1350,7 +1388,11 @@
         "delivery_switcher_position": "footer",
         "delivery_switcher_product": "micro-infusion-3-month-bundle-for-dark-spots",
         "guarantee_period": "90",
-        "available-stocks": false
+        "available-stocks": false,
+        "hide_product_types": false,
+        "subscription_details": false,
+        "hide_bottom": false,
+        "hide_certified": false
       }
     },
     "n_should_know_TVdVVw": {

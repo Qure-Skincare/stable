@@ -11,6 +11,7 @@
   "sections": {
     "n_hero_banner_bf": {
       "type": "n_hero-banner",
+      "disabled": true,
       "name": "t:sections.n_hero-banner.name",
       "settings": {
         "use_own_file": false,
@@ -44,7 +45,6 @@
     },
     "n_hero_banner_ddhnmk": {
       "type": "n_hero-banner",
-      "disabled": true,
       "name": "t:sections.n_hero-banner.name",
       "settings": {
         "use_own_file": false,
@@ -206,6 +206,7 @@
         "heading": "",
         "disclaimer": "",
         "text": "",
+        "heading_mobile": "",
         "button_label": "",
         "button_url": ""
       }

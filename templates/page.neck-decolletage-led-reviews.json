@@ -18,7 +18,8 @@
             "image_1": "shopify://shop_images/crt-1.webp",
             "image_2": "shopify://shop_images/crt-2.webp",
             "badge_text": "+50",
-            "text": "<p><strong>50+ Board Certified Dermatologists</strong> recommend Qure to their patients.</p>"
+            "text": "<p><strong>50+ Board Certified Dermatologists</strong> recommend Qure to their patients.</p>",
+            "outside_box": false
           }
         }
       },
@@ -29,11 +30,16 @@
       "settings": {
         "use_own_file": false,
         "modifier": "hero",
+        "rating": "",
+        "rating_text": "",
         "heading": "<h1>Trusted by doctors for healthier, radiant skin</h1>",
         "text": "",
+        "sub_text": "",
         "image": "shopify://shop_images/derma-hero.webp",
         "image_mobile": "shopify://shop_images/derma-hero-mob.webp",
+        "video_url": "",
         "button_label": "",
+        "button_label_mobile": "",
         "button_url": ""
       }
     },
@@ -214,12 +220,22 @@
         "modifier": "reverse",
         "modifier_2": "none",
         "background_color": "grey",
+        "section_id": "",
         "heading": "<h2>All the skin firming, smoothing, clearing benefits with just 1 device</h2>",
         "text": "<p>The Neck & Décolletage LED System uses red and near-infrared light to gently <em>activate your skin's natural repair process</em></p><p>These wavelengths help boost collagen, reduce inflammation, and improve circulation—leading to <em>firmer, smoother, and more even-toned skin </em> over time.</p>",
         "image": "shopify://shop_images/n-d-image.webp",
         "button_label": "Shop Neck & Décolletage LED System",
         "button_url": "#",
-        "wistia_url": ""
+        "wistia_url": "",
+        "accordion_text": ""
+      }
+    },
+    "n_yotpo_reviews_afU7zx": {
+      "type": "n_yotpo-reviews",
+      "name": "t:sections.n_yotpo-reviews.name",
+      "settings": {
+        "product": "neck-decolletage-led",
+        "instance_id": "1386845"
       }
     },
     "n_expert_board_d173Bq": {
@@ -279,6 +295,7 @@
     "n_video_slider_MZzWKF",
     "n_results_comparison_slider_h954zQ",
     "n_base_section_Bq8NxW",
+    "n_yotpo_reviews_afU7zx",
     "n_expert_board_d173Bq"
   ]
 }
