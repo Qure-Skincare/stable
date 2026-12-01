@@ -242,7 +242,7 @@
             "tag_label": "Black Friday",
             "free_shipping": true,
             "preselected": false,
-            "heading": "6 Month Supply Black Friday Offer",
+            "heading": "6 Month Supply Holiday Promo Offer",
             "subheading": "(12 Treatments)",
             "product_selling_plan_text": "Ships every 6 months",
             "text": "",
@@ -361,7 +361,7 @@
             "tag_label": "Black Friday",
             "free_shipping": true,
             "preselected": false,
-            "heading": "6 Month Supply Black Friday Offer",
+            "heading": "6 Month Supply Holiday Promo Offer",
             "subheading": "(12 Treatments)",
             "product_selling_plan_text": "Ships every 6 months",
             "text": "",
@@ -480,7 +480,7 @@
             "tag_label": "Black Friday",
             "free_shipping": true,
             "preselected": true,
-            "heading": "6 Month Supply Black Friday Offer",
+            "heading": "6 Month Supply Holiday Promo Offer",
             "subheading": "(12 Treatments)",
             "product_selling_plan_text": "Ships every 6 months",
             "text": "",
@@ -660,6 +660,7 @@
       "settings": {
         "use_own_file": false,
         "section_id": "improve_skin",
+        "arrows_only": false,
         "text": "<h2>Visible results backed by our clinical study</h2>"
       }
     },
@@ -858,6 +859,7 @@
         "heading": "",
         "disclaimer": "",
         "text": "<h2>Real stories, real results</h2>",
+        "heading_mobile": "",
         "button_label": "",
         "button_url": ""
       }
@@ -1001,7 +1003,7 @@
             "free_shipping": true,
             "per_treatment": false,
             "preselected": true,
-            "heading": "6 Month Supply Black Friday Offer",
+            "heading": "6 Month Supply Holiday Promo Offer",
             "subheading": "(12 Treatments)",
             "product_selling_plan_text": "Ships every 6 months",
             "image": "shopify://shop_images/MI_1.5_6month_DSno_mist.webp",
@@ -1107,7 +1109,7 @@
             "free_shipping": true,
             "per_treatment": false,
             "preselected": true,
-            "heading": "6 Month Supply Black Friday Offer",
+            "heading": "6 Month Supply Holiday Promo Offer",
             "subheading": "(12 Treatments)",
             "product_selling_plan_text": "Ships every 6 months",
             "image": "shopify://shop_images/MI_6_month_W_767c0064-0d8e-498f-b510-7ae864fa4219.webp",
@@ -1213,7 +1215,7 @@
             "free_shipping": true,
             "per_treatment": false,
             "preselected": true,
-            "heading": "6 Month Supply Black Friday Offer",
+            "heading": "6 Month Supply Holiday Promo Offer",
             "subheading": "(12 Treatments)",
             "product_selling_plan_text": "Ships every 6 months",
             "image": "shopify://shop_images/MI_6_month_DSW.webp",
@@ -1428,6 +1430,7 @@
       "name": "t:sections.n_mi-ingredients.name",
       "settings": {
         "use_own_file": false,
+        "modifier": "none",
         "section_id": "ingredients",
         "text": "<h2>Two serums. Targeted results.</h2><p>Choose the right serum for your concern or use both for complete results.</p>",
         "button_label": "",
