@@ -22,7 +22,6 @@
       "block_order": [
         "badge_Hl26Bd"
       ],
-      "disabled": true,
       "name": "t:sections.n_across-image-banner.name",
       "settings": {
         "use_own_file": false,
@@ -54,6 +53,7 @@
       "block_order": [
         "stars_image_Qn4wPe"
       ],
+      "disabled": true,
       "name": "t:sections.n_across-image-banner.name",
       "settings": {
         "use_own_file": false,
@@ -453,6 +453,7 @@
         "heading": "",
         "disclaimer": "",
         "text": "<h2>Results you’ll see with your own eyes</h2>",
+        "heading_mobile": "",
         "button_label": "",
         "button_url": ""
       }
