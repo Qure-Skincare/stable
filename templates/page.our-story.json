@@ -22,7 +22,9 @@
         "sub_text": "",
         "image": "shopify://shop_images/our_story_banner.webp",
         "image_mobile": "shopify://shop_images/our_story_banner_mob.webp",
+        "video_url": "",
         "button_label": "",
+        "button_label_mobile": "",
         "button_url": ""
       }
     },
@@ -93,7 +95,8 @@
         "image": "shopify://shop_images/skincare_revolution.webp",
         "button_label": "",
         "button_url": "",
-        "wistia_url": ""
+        "wistia_url": "",
+        "accordion_text": ""
       }
     },
     "n_our_story_stats": {
@@ -158,7 +161,8 @@
         "image": "shopify://shop_images/skincare_rev.webp",
         "button_label": "",
         "button_url": "",
-        "wistia_url": ""
+        "wistia_url": "",
+        "accordion_text": ""
       }
     },
     "n_our_story_feeling_banner": {
@@ -174,7 +178,9 @@
         "sub_text": "",
         "image": "shopify://shop_images/feeling_good_banner.webp",
         "image_mobile": "shopify://shop_images/feeling_good_banner_mob.webp",
+        "video_url": "",
         "button_label": "",
+        "button_label_mobile": "",
         "button_url": ""
       }
     },
@@ -328,7 +334,7 @@
           "type": "slider",
           "settings": {
             "heading": "<p>\"I like using this between my in-office treatments and it's easy to use, even for beginners.\"</p>",
-            "text": "<p>Dr. Alekandra Brown</p><p>[checkmark] Board-Certified Dermatologist</p>",
+            "text": "<p>Dr. Aleksandra Brown</p><p>[checkmark] Board-Certified Dermatologist</p>",
             "youtube_url": false,
             "video_url": "rehxqby0fq",
             "image": "shopify://shop_images/home-trusted_img_1.webp"
