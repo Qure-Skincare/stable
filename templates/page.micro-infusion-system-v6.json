@@ -144,6 +144,7 @@
       ],
       "name": "t:sections.product-header.name",
       "settings": {
+        "hide_saveup_offer": false,
         "section_id": "hero-product",
         "product": "",
         "reverse": false,
@@ -185,6 +186,7 @@
           "settings": {
             "heading": "Brightening",
             "image": "shopify://shop_images/Dark_Spots_4.png",
+            "subheading": "",
             "preselected": false
           }
         },
@@ -195,11 +197,15 @@
             "product_variant_id": 0,
             "product_selling_plan": 8779432175,
             "gift": "",
+            "gift_selling_plan": 0,
+            "included_gift": "",
+            "included_gift_selling_plan": 0,
             "gift_text": "",
             "discount_code": "",
             "optional_subscription": false,
             "popular": false,
             "best": false,
+            "tag_label": "",
             "free_shipping": false,
             "preselected": false,
             "heading": "30-day supply",
@@ -226,15 +232,19 @@
             "product_variant_id": 0,
             "product_selling_plan": 8779399407,
             "gift": "",
+            "gift_selling_plan": 0,
+            "included_gift": "",
+            "included_gift_selling_plan": 0,
             "gift_image": "shopify://shop_images/icon-branded-frame-32.png",
             "gift_text": "",
             "discount_code": "WELCOMEFREE",
             "optional_subscription": false,
             "popular": false,
             "best": false,
+            "tag_label": "",
             "free_shipping": false,
             "preselected": true,
-            "heading": "90-day supply - Black Friday Offer!",
+            "heading": "90-day supply - Holiday Promo Offer!",
             "subheading": "6 treatments",
             "product_selling_plan_text": "6 treatments every 12 weeks",
             "text": "",
@@ -260,6 +270,7 @@
           "settings": {
             "heading": "Rejuvenating",
             "image": "shopify://shop_images/Wrinkles_2.png",
+            "subheading": "",
             "preselected": true
           }
         },
@@ -270,11 +281,15 @@
             "product_variant_id": 0,
             "product_selling_plan": 8779530479,
             "gift": "",
+            "gift_selling_plan": 0,
+            "included_gift": "",
+            "included_gift_selling_plan": 0,
             "gift_text": "",
             "discount_code": "",
             "optional_subscription": false,
             "popular": false,
             "best": false,
+            "tag_label": "",
             "free_shipping": false,
             "preselected": false,
             "heading": "30-day supply",
@@ -301,15 +316,19 @@
             "product_variant_id": 0,
             "product_selling_plan": 8779497711,
             "gift": "",
+            "gift_selling_plan": 0,
+            "included_gift": "",
+            "included_gift_selling_plan": 0,
             "gift_image": "shopify://shop_images/icon-branded-frame-32.png",
             "gift_text": "",
             "discount_code": "WELCOMEFREE",
             "optional_subscription": false,
             "popular": false,
             "best": false,
+            "tag_label": "",
             "free_shipping": false,
             "preselected": true,
-            "heading": "90-day supply - Black Friday Offer!",
+            "heading": "90-day supply - Holiday Promo Offer!",
             "subheading": "6 treatments",
             "product_selling_plan_text": "6 treatments every 12 weeks",
             "text": "",
@@ -343,6 +362,7 @@
         "hide_types": false,
         "hide_variants": false,
         "color_types": false,
+        "supply_first": false,
         "subscription_product": "true",
         "subscription_discount_max_percent": 62,
         "delivery_switcher_position": "footer",
@@ -409,6 +429,7 @@
       "settings": {
         "use_own_file": false,
         "section_id": "improve_skin",
+        "arrows_only": false,
         "text": "<h2>Visible results backed by our clinical study</h2>"
       }
     },
@@ -607,6 +628,7 @@
         "heading": "",
         "disclaimer": "",
         "text": "<h2>Real stories, real results</h2>",
+        "heading_mobile": "",
         "button_label": "",
         "button_url": ""
       }
@@ -686,6 +708,7 @@
       "name": "t:sections.n_mi-overview.name",
       "settings": {
         "use_own_file": false,
+        "modifier": "none",
         "section_id": "how_it_works",
         "subheader": "How it works",
         "heading": "Go beyond surface-level skincare",
@@ -786,6 +809,7 @@
       "name": "t:sections.n_mi-ingredients.name",
       "settings": {
         "use_own_file": false,
+        "modifier": "none",
         "section_id": "ingredients",
         "text": "<h2>Two serums. Targeted results.</h2><p>Choose the right serum for your concern or use both for complete results.</p>",
         "button_label": "",
@@ -855,8 +879,10 @@
       ],
       "name": "t:sections.n_experts-grid.name",
       "settings": {
+        "section_id": "",
         "use_own_file": false,
         "awards": false,
+        "slider": false,
         "heading": "Trusted and Recommended by Skin Experts",
         "text": "<p>Backed by skin experts. Designed to target visible signs of aging at home.</p>"
       }
