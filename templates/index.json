@@ -510,6 +510,7 @@
         },
         "expert_brown": {
           "type": "expert",
+          "disabled": true,
           "settings": {
             "image": "shopify://shop_images/brown-2.webp",
             "name": "Dr. Alekandra Brown",
