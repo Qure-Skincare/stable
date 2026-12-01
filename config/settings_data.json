@@ -61,7 +61,7 @@
     "dynamic_upsells_experiment": "usa1",
     "dynamic_upsells_us_only": true,
     "black_friday_turn_on": true,
-    "black_friday_sitewide_turn_on": true,
+    "black_friday_sitewide_turn_on": false,
     "bf_pdp_badge": false,
     "holiday_offer_turn_on": true,
     "black_friday_discount": "",
