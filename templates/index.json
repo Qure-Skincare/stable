@@ -28,7 +28,7 @@
         "modifier": "holiday-bundles",
         "rating": "",
         "rating_text": "",
-        "heading": "<h1>Bundle Up &amp; <br/>Save [span]Up to 60%[/span]</h1>",
+        "heading": "<h1>Bundle Up &&nbsp;<br/>Save [span]Up to 60%[/span]</h1>",
         "text": "",
         "sub_text": "",
         "image": "shopify://shop_images/holiday-home.webp",
@@ -222,6 +222,7 @@
         "bundle_bf2Qx",
         "bundle_bf3Qx"
       ],
+      "disabled": true,
       "name": "t:sections.n_promo-strip.name",
       "settings": {
         "modifier": "bf-bundles",
