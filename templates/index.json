@@ -527,6 +527,7 @@
         },
         "expert_stephens": {
           "type": "expert",
+          "disabled": true,
           "settings": {
             "image": "shopify://shop_images/stephens-2.webp",
             "name": "Dr. Alexis Stephens",
@@ -535,6 +536,7 @@
         },
         "expert_tripati": {
           "type": "expert",
+          "disabled": true,
           "settings": {
             "image": "shopify://shop_images/tripati-2.webp",
             "name": "Dr. Prem Tripati",
