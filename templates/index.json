@@ -459,6 +459,29 @@
         "button_url": ""
       }
     },
+    "n_expert_board_aAhc9A": {
+      "type": "n_expert-board",
+      "blocks": {
+        "slider_wxRtw4": {
+          "type": "slider",
+          "disabled": true,
+          "settings": {
+            "heading": "",
+            "text": ""
+          }
+        }
+      },
+      "block_order": [
+        "slider_wxRtw4"
+      ],
+      "disabled": true,
+      "name": "t:sections.n_expert-board.name",
+      "settings": {
+        "use_own_file": false,
+        "heading": "",
+        "text": ""
+      }
+    },
     "n_experts_grid_Zk9bHt": {
       "type": "n_experts-grid",
       "blocks": {
@@ -527,7 +550,6 @@
         },
         "expert_stephens": {
           "type": "expert",
-          "disabled": true,
           "settings": {
             "image": "shopify://shop_images/stephens-2.webp",
             "name": "Dr. Alexis Stephens",
@@ -536,7 +558,6 @@
         },
         "expert_tripati": {
           "type": "expert",
-          "disabled": true,
           "settings": {
             "image": "shopify://shop_images/tripati-2.webp",
             "name": "Dr. Prem Tripati",
@@ -562,7 +583,7 @@
         "section_id": "",
         "use_own_file": false,
         "awards": true,
-        "slider": false,
+        "slider": true,
         "heading": "Award winning, critically-acclaimed, & backed by experts",
         "text": ""
       }
@@ -673,6 +694,7 @@
     "n_promo_strip_Hx7cVq",
     "n_mi_buy_Lp3dWc",
     "n_trusted_reviews_ecfpDp",
+    "n_expert_board_aAhc9A",
     "n_experts_grid_Zk9bHt",
     "n_across_image_banner_Vx6nQp",
     "n_our_story_Tm4sRd",
