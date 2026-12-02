@@ -980,29 +980,6 @@
         "sub_text": ""
       }
     },
-    "n_expert_board_eVyGKn": {
-      "type": "n_expert-board",
-      "blocks": {
-        "slider_UqqDNQ": {
-          "type": "slider",
-          "settings": {
-            "heading": "<p>Dr. Shah</p>",
-            "text": "<p>Board Certified Dermatologist</p>",
-            "image": "shopify://shop_images/shah_55a79f40-8353-4a7d-ad53-704ff2ef065e.webp"
-          }
-        }
-      },
-      "block_order": [
-        "slider_UqqDNQ"
-      ],
-      "disabled": true,
-      "name": "t:sections.n_expert-board.name",
-      "settings": {
-        "use_own_file": false,
-        "heading": "",
-        "text": ""
-      }
-    },
     "n_experts_grid_v5": {
       "type": "n_experts-grid",
       "blocks": {
@@ -1041,7 +1018,6 @@
         },
         "expert_5": {
           "type": "expert",
-          "disabled": true,
           "settings": {
             "image": "shopify://shop_images/stephens_fab58e4c-3158-45cc-9c9f-38a3e8083899.webp",
             "name": "Dr. Alexis Stephens",
@@ -1050,7 +1026,6 @@
         },
         "expert_6": {
           "type": "expert",
-          "disabled": true,
           "settings": {
             "image": "shopify://shop_images/tripati.webp",
             "name": "Dr. Prem Tripati",
@@ -1071,7 +1046,7 @@
         "section_id": "",
         "use_own_file": false,
         "awards": false,
-        "slider": false,
+        "slider": true,
         "heading": "Trusted and Recommended by Skin Experts",
         "text": "<p>Backed by skin experts. Designed to target visible signs of aging at home.</p>"
       }
@@ -1354,7 +1329,6 @@
     "n_mi_overview_v5",
     "purchase_form_PwCCh6",
     "n_mi_ingredients_v5",
-    "n_expert_board_eVyGKn",
     "n_experts_grid_v5",
     "n_press_reviews_sJ1kCv",
     "n_easy_steps_mN3vBe",
