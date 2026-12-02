@@ -1016,7 +1016,6 @@
         },
         "expert_5": {
           "type": "expert",
-          "disabled": true,
           "settings": {
             "image": "shopify://shop_images/stephens_fab58e4c-3158-45cc-9c9f-38a3e8083899.webp",
             "name": "Dr. Alexis Stephens",
@@ -1025,7 +1024,6 @@
         },
         "expert_6": {
           "type": "expert",
-          "disabled": true,
           "settings": {
             "image": "shopify://shop_images/tripati.webp",
             "name": "Dr. Prem Tripati",
@@ -1046,7 +1044,7 @@
         "section_id": "",
         "use_own_file": false,
         "awards": false,
-        "slider": false,
+        "slider": true,
         "heading": "Trusted and Recommended by Skin Experts",
         "text": "<p>Backed by skin experts. Designed to target visible signs of aging at home.</p>"
       }
