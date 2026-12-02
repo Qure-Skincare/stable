@@ -686,9 +686,10 @@
       "blocks": {
         "slider_wDMYtK": {
           "type": "slider",
+          "disabled": true,
           "settings": {
             "heading": "<p>\"I like using this between my in-office treatments and it’s easy to use, even for beginners.\"</p>",
-            "text": "<p>Dr. Alekandra Brown</p><p>[checkmark]Board-Certified Dermatologist</p>",
+            "text": "<p>Dr. Aleksandra Brown</p><p>[checkmark]Board-Certified Dermatologist</p>",
             "youtube_url": false,
             "video_url": "rehxqby0fq",
             "image": "shopify://shop_images/home-trusted_img_1.webp"
