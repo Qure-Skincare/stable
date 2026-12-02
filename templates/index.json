@@ -559,7 +559,7 @@
       "settings": {
         "section_id": "",
         "use_own_file": false,
-        "awards": true,
+        "awards": false,
         "slider": true,
         "heading": "Award winning, critically-acclaimed, & backed by experts",
         "text": ""
