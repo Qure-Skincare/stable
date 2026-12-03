@@ -106,6 +106,7 @@
           "type": "product_type",
           "settings": {
             "heading": "One time purchase",
+            "subheading": "",
             "preselected": false
           }
         },
@@ -152,6 +153,7 @@
           "type": "product_type",
           "settings": {
             "heading": "Subscribe & Save",
+            "subheading": "",
             "preselected": true
           }
         },
@@ -204,6 +206,7 @@
         "hide_types": true,
         "hide_variants": false,
         "color_types": false,
+        "supply_first": false,
         "subscription_product": "true",
         "subscription_discount_max_percent": 10,
         "delivery_switcher_position": "footer",
@@ -224,6 +227,7 @@
           "settings": {
             "section_id": "",
             "component": "none",
+            "open": false,
             "heading": "Suitable for all skin types",
             "text": "<p>Formulated for dry, sensitive, and stressed skin, whether after Micro-Infusion or whenever skin needs extra comfort.</p>",
             "icon": "verified-shield"
@@ -234,6 +238,7 @@
           "settings": {
             "section_id": "",
             "component": "none",
+            "open": false,
             "heading": "Deep hydration",
             "text": "<p>Polyglutamic Acid helps lock in moisture and leave skin feeling hydrated long after the mask is removed.</p>",
             "icon": "droplet-2"
@@ -244,6 +249,7 @@
           "settings": {
             "section_id": "",
             "component": "none",
+            "open": false,
             "heading": "Visible redness relief",
             "text": "<p>With Centella Asiatica to help calm the appearance of visible redness and leave skin feeling soothed.</p>",
             "icon": "waves-2"
@@ -254,6 +260,7 @@
           "settings": {
             "section_id": "",
             "component": "none",
+            "open": false,
             "heading": "Fits into your routine",
             "text": "<p>Reach for it after a long flight, whenever skin feels dry or stressed, or after your next Micro-Infusion treatment.</p>",
             "icon": "wand"
@@ -715,8 +722,22 @@
             "text": ""
           }
         },
+        "review_yHBrAb": {
+          "type": "review",
+          "settings": {
+            "image_before": "shopify://shop_images/Split_Screen_Card_4de1eedb-136b-46ea-a302-2a24703e042a.png",
+            "before_text": "Before Recovery+ Sheet Mask",
+            "image_after": "shopify://shop_images/Split_Screen_Card-1.png",
+            "after_text": "After Recovery+ Sheet Mask",
+            "username": "Ursula H.",
+            "verified_customer": "Verified customer",
+            "heading": "",
+            "text": ""
+          }
+        },
         "review_3": {
           "type": "review",
+          "disabled": true,
           "settings": {
             "image_before": "shopify://shop_images/Dee_M._Left.png",
             "before_text": "Before Recovery+ Sheet Mask",
@@ -747,6 +768,7 @@
       "block_order": [
         "review_1",
         "review_2",
+        "review_yHBrAb",
         "review_3",
         "review_4"
       ],
