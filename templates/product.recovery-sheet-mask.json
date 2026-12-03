@@ -737,7 +737,6 @@
         },
         "review_3": {
           "type": "review",
-          "disabled": true,
           "settings": {
             "image_before": "shopify://shop_images/Dee_M._Left.png",
             "before_text": "Before Recovery+ Sheet Mask",
