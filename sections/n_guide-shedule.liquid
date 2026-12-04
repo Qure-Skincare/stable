@@ -26,18 +26,26 @@
                 class="accordion-collapse{% if section.settings.active %} show{% endif %}"
             >
                 <article>
-                    {% if section.blocks.size > 0 %}
-                        <div class="c-app-stores">
-                            {% for block in section.blocks %}
-                                {% if block.type == 'link' %}
-                                    <a href="{{ block.settings.link_url }}" target="_blank" rel="nofollow">
-                                        <img loading="lazy" src="{{ block.settings.image | image_url }}" alt="{{ block.settings.image.alt | escape }}">
-                                    </a>
-                                {% endif %}
-                            {% endfor %}
-                        </div>
+                    {% capture app_stores %}
+                        {% if section.blocks.size > 0 %}
+                            <div class="c-app-stores">
+                                {% for block in section.blocks %}
+                                    {% if block.type == 'link' %}
+                                        <a href="{{ block.settings.link_url }}" target="_blank" rel="nofollow">
+                                            <img loading="lazy" src="{{ block.settings.image | image_url }}" alt="{{ block.settings.image.alt | escape }}">
+                                        </a>
+                                    {% endif %}
+                                {% endfor %}
+                            </div>
+                        {% endif %}
+                    {% endcapture %}
+                    {% assign shedule_text = section.settings.text | replace: '<p>[gap]', '<p class="guide-content__gap">' %}
+                    {% if shedule_text contains '<p>[app_stores]</p>' %}
+                        {{ shedule_text | replace: '<p>[app_stores]</p>', app_stores }}
+                    {% else %}
+                        {{ app_stores }}
+                        {{ shedule_text }}
                     {% endif %}
-                    {{ section.settings.text }}
                 </article>
             </div>
         </div>

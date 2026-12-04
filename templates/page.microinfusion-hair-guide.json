@@ -1,0 +1,589 @@
+{
+  "sections": {
+    "banner": {
+      "type": "n_across-image-banner",
+      "blocks": {
+        "image_bottles": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/mi-hair-guide-bottles.webp"
+          }
+        }
+      },
+      "block_order": [
+        "image_bottles"
+      ],
+      "settings": {
+        "use_own_file": false,
+        "modifier": "hero_reverse",
+        "rating": "",
+        "rating_text": "",
+        "heading": "<h1>Micro-Infusion Pro Hair System User Guide</h1>",
+        "text": "<h6>IMPORTANT NOTICE:</h6><p>Please read this guideline carefully before proceeding with Micro-Infusion Pro treatment.</p>",
+        "sub_text": "",
+        "image": "shopify://shop_images/mi-hair-guide-banner.webp",
+        "image_mobile": "shopify://shop_images/mi-hair-guide-banner-mob.webp",
+        "video_url": "",
+        "button_label": "",
+        "button_url": ""
+      }
+    },
+    "intro": {
+      "type": "n_intro",
+      "blocks": {},
+      "block_order": [],
+      "settings": {
+        "use_own_file": false,
+        "modifier": "none",
+        "text": "<p><strong>Your Qure™ Micro-Infusion Pro Hair System</strong> combines precision micro-stamping and targeted serum application in one ready-to-use device.</p><p>This guide will walk you through each step so you can perform your weekly scalp treatment safely and confidently.</p>"
+      }
+    },
+    "menu": {
+      "type": "n_guide-menu",
+      "blocks": {
+        "menu_item_1": {
+          "type": "menu_item",
+          "settings": {
+            "item": "Before Your Treatment",
+            "must_read": false
+          }
+        },
+        "menu_item_2": {
+          "type": "menu_item",
+          "settings": {
+            "item": "Quick Start Guide",
+            "must_read": false
+          }
+        },
+        "menu_item_3": {
+          "type": "menu_item",
+          "settings": {
+            "item": "Post-Treatment Care & Tips",
+            "must_read": false
+          }
+        },
+        "menu_item_4": {
+          "type": "menu_item",
+          "settings": {
+            "item": "Learn About Your Device",
+            "must_read": false
+          }
+        },
+        "menu_item_5": {
+          "type": "menu_item",
+          "settings": {
+            "item": "Serum Ingredients & Information",
+            "must_read": false
+          }
+        },
+        "menu_item_6": {
+          "type": "menu_item",
+          "settings": {
+            "item": "Where to Use",
+            "must_read": false
+          }
+        },
+        "menu_item_7": {
+          "type": "menu_item",
+          "settings": {
+            "item": "Schedule & Set Reminders",
+            "must_read": false
+          }
+        },
+        "menu_item_8": {
+          "type": "menu_item",
+          "settings": {
+            "item": "Safety Precautions",
+            "must_read": false
+          }
+        },
+        "menu_item_9": {
+          "type": "menu_item",
+          "settings": {
+            "item": "FAQs",
+            "must_read": false
+          }
+        }
+      },
+      "block_order": [
+        "menu_item_1",
+        "menu_item_2",
+        "menu_item_3",
+        "menu_item_4",
+        "menu_item_5",
+        "menu_item_6",
+        "menu_item_7",
+        "menu_item_8",
+        "menu_item_9"
+      ],
+      "settings": {
+        "use_own_file": false
+      }
+    },
+    "before_treatment": {
+      "type": "n_guide-content",
+      "blocks": {
+        "quote_numbing": {
+          "type": "quote",
+          "settings": {
+            "style": "red",
+            "text": "<p><strong>Numbing Cream</strong><br/>We do not recommend using numbing cream before or during Micro-Infusion Pro Hair.</p><p>If treatment feels uncomfortable, use lighter, gentler stamping motions and avoid excessive pressure.</p><p>Stop treatment if discomfort continues.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "quote_numbing"
+      ],
+      "settings": {
+        "use_own_file": false,
+        "active": true,
+        "must_read": false,
+        "heading": "Before Your Treatment",
+        "slides_per_view": "",
+        "text": "<h2>Before Your Treatment</h2><ul><li>Wash your hair and scalp thoroughly.</li><li>Make sure the scalp is clean and free from oils, dry shampoo, styling products and other leave-on products.</li><li>Wash and sanitize your hands before handling the device.</li><li>Use clean fingers or a clean comb to section the hair during treatment.</li></ul><p>We recommend performing your treatment <strong>at night.</strong> This allows the Micro-Infusion Hair Serum to remain on your scalp overnight and gives the scalp time to settle after treatment.</p><p>[quote_1]</p>"
+      }
+    },
+    "quick_start": {
+      "type": "n_guide-content-step",
+      "blocks": {
+        "step_1": {
+          "type": "step_by_step",
+          "settings": {
+            "modifier": "text_with_image",
+            "image": "shopify://shop_images/mi-hair-guide-step-1.webp",
+            "image_mobile": "shopify://shop_images/mi-hair-guide-step-1-mob.webp",
+            "text": "<h6>Step 1 [small]Remove from packaging[/small]</h6><p>Remove the device from its sterile packaging and take off the protective cap.</p><p><strong>No setup required.</strong> The needle head and serum vial are already integrated into your Micro-Infusion Pro Hair device.</p>"
+          }
+        },
+        "step_2": {
+          "type": "step_by_step",
+          "settings": {
+            "modifier": "text_with_image",
+            "image": "shopify://shop_images/mi-hair-guide-step-2.webp",
+            "image_mobile": "shopify://shop_images/mi-hair-guide-step-2-mob.webp",
+            "text": "<h6>Step 2 [small]Begin the treatment[/small]</h6><p>Part the hair into sections to clearly expose the scalp.<br/><br/>Place the device straight against the exposed scalp and gently press straight down to begin.</p><p><strong>Serum taking a while to appear? This is normal.</strong></p><p>Micro-Infusion Pro Hair uses an airless pump system.<br/><br/><strong>It may take up to 15-20 pumps before serum begins to dispense.</strong> This is completely normal and does not mean your device is faulty.<br/><br/>Continue gently stamping until serum begins to appear around the needle head.</p><p>If serum flow appears slow, continue stamping gently.<br/><strong>Do not shake the device or apply excessive pressure to make the serum flow.</strong></p>"
+          }
+        },
+        "step_3": {
+          "type": "step_by_step",
+          "settings": {
+            "modifier": "text_with_image",
+            "image": "shopify://shop_images/mi-hair-guide-step-3.webp",
+            "image_mobile": "shopify://shop_images/mi-hair-guide-step-3-mob.webp",
+            "text": "<h6>Step 3 [small]Stamp the entire scalp[/small]</h6><p>Continue parting the hair into sections so the device can make direct contact with the scalp.</p><p>Work systematically across the entire scalp.</p><p>Stamp straight down using gentle pressure, then lift before moving to the next area.</p><p><strong>Do not drag or slide the device across the scalp.</strong><br/><br/>Slightly overlap each stamp for even coverage.<br/><br/>Complete <strong>2–3 stamping</strong> passes across the entire scalp.<br/><br/>Avoid stamping directly over broken, irritated or inflamed areas. Use lighter pressure on more sensitive areas.</p>"
+          }
+        },
+        "step_4": {
+          "type": "step_by_step",
+          "settings": {
+            "modifier": "text_with_image",
+            "image": "shopify://shop_images/mi-hair-guide-step-4.webp",
+            "image_mobile": "shopify://shop_images/mi-hair-guide-step-4-mob.webp",
+            "text": "<h6>Step 4 [small]Apply any remaining serum[/small]</h6><p>After completing 2–3 stamping passes:</p><ol><li>Place the protective cap back onto the needle head.</li><li>Carefully unscrew the needle head from the device.</li><li>Pour any remaining serum into clean hands.</li><li>Gently massage the serum into the scalp.</li><li>Leave on overnight.</li></ol>"
+          }
+        },
+        "step_5": {
+          "type": "step_by_step",
+          "settings": {
+            "modifier": "text_with_image",
+            "image": "shopify://shop_images/mi-hair-guide-step-5.webp",
+            "image_mobile": "shopify://shop_images/mi-hair-guide-step-5-mob.webp",
+            "text": "<h6>Step 5 [small]Dispose after use[/small]</h6><p>Each Micro-Infusion Pro Hair device is designed for <strong>one treatment only.</strong></p><p>After treatment:</p><ol><li>Place the protective cap securely back onto the needle head.</li><li>Reattach the needle head to the device so the complete device is back in one piece.</li><li>Place the entire used device into a sharps container.</li><li>Dispose of the sharps container according to your local sharps-disposal requirements.</li></ol><p><strong>Do not place the used Micro-Infusion Pro in household waste or recycling.</strong><br/><br/>Never reuse the device or needle head.</p>"
+          }
+        },
+        "wistia_how_to": {
+          "type": "wistia_video",
+          "settings": {
+            "desktop": true,
+            "mobile_after_text": true,
+            "wistia_url": "k7ea0kwncc",
+            "image": "shopify://shop_images/mi-hair-guide-video-poster.webp",
+            "label_text": "Watch: How To Use"
+          }
+        }
+      },
+      "block_order": [
+        "step_1",
+        "step_2",
+        "step_3",
+        "step_4",
+        "step_5",
+        "wistia_how_to"
+      ],
+      "settings": {
+        "use_own_file": false,
+        "active": false,
+        "must_read": false,
+        "heading": "Quick Start Guide",
+        "text": "<h2>Quick Start Guide</h2><p>[wistia_video]</p>"
+      }
+    },
+    "care_tips": {
+      "type": "n_guide-content",
+      "blocks": {
+        "quote_routine": {
+          "type": "quote",
+          "settings": {
+            "style": "blue",
+            "text": "<p>For a complete Qure hair routine, pair your weekly Micro-Infusion Pro Hair treatment with:</p><p><a href=\"/products/hair-renewal-serum\" title=\"Qure Hair Renewal Serum\">Qure Hair Renewal Serum</a><br/>Use nightly between weekly Micro-Infusion treatments. Apply a few drops and gently massage into the scalp.</p><p><a href=\"/products/hair-growth-helmet\" title=\"Q-Renew LLLT Hair Growth Helmet\">Q-Renew LLLT Hair Growth Helmet</a><br/>Use as directed as part of your regular hair-care routine. Use the helmet on a clean scalp before applying leave-on serums.</p><p>On your weekly Micro-Infusion day, the <a href=\"/products/hair-growth-helmet\" title=\"Q-Renew LLLT Hair Growth Helmet\">Q-Renew LLLT Hair Growth Helmet</a> can be used before your Micro-Infusion Pro Hair treatment.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "quote_routine"
+      ],
+      "settings": {
+        "use_own_file": false,
+        "active": false,
+        "must_read": false,
+        "heading": "Post-Treatment Care & Tips",
+        "slides_per_view": "",
+        "text": "<h2>Post-Treatment Care & Tips</h2><h6>Immediately after treatment.</h6><ul><li>Leave the Micro-Infusion Hair Serum on the scalp overnight.</li><li>Avoid touching, rubbing or scratching the treated scalp.</li><li>Do not apply additional scalp products immediately after treatment.</li><li>Avoid excessive heat and sweating.</li><li>Avoid hot showers, saunas and steam rooms.</li><li>Protect exposed areas of the scalp from direct sunlight.</li></ul><p>Mild redness, warmth, tingling or sensitivity may occur immediately after treatment and should gradually settle.</p><h6>The morning after:</h6><ul><li>Do not wash your hair or scalp for at least 24 hours after treatment.</li><li>Avoid unnecessary styling products or leave-on scalp products.</li><li>Avoid scratching, rubbing or picking at the scalp.</li><li>Avoid excessive sweating and heat while the scalp is settling.</li></ul><p>Once 24 hours have passed, gradually resume your normal hair and scalp routine provided the scalp feels comfortable.</p><p>[hr]</p><h6>[trim]After 24 hours:</h6><p>Resume your regular gentle hair-care routine once the scalp feels comfortable.<br/>Avoid harsh scalp exfoliation or anything that causes stinging, burning or irritation while the scalp is still sensitive.</p><p>[quote_1]</p><p>[hr]</p>"
+      }
+    },
+    "device": {
+      "type": "n_guide-content-image-block",
+      "blocks": {
+        "device_diagram": {
+          "type": "device",
+          "settings": {
+            "image": "shopify://shop_images/mi-hair-guide-device-diagram.svg",
+            "text": "<h6>How it works:</h6><ol><li>As you stamp, the integrated airless pump gradually dispenses Micro-Infusion Hair Serum around the micro-needles at the scalp surface.</li><li>Parting the hair into sections allows the device to make direct contact with the scalp and helps you work systematically across the entire treatment area.</li><li>Micro-Infusion Pro Hair combines precision micro-stamping and serum application in one weekly treatment.</li></ol>"
+          }
+        }
+      },
+      "block_order": [
+        "device_diagram"
+      ],
+      "settings": {
+        "use_own_file": false,
+        "active": false,
+        "must_read": false,
+        "heading": "Learn About Your Device",
+        "text": "<h2>Learn About Your Device</h2><p>The Qure™ Micro-Infusion Pro Hair System features:</p><ul><li><strong>20 × 0.5 mm micro-needles</strong></li><li><strong>24K gold-plated micro-needles</strong></li><li><strong>4 mL Micro-Infusion Hair Serum</strong></li><li>Integrated, pre-attached needle head and serum vial</li><li>Airless pump system</li><li>Sterile, single-use design</li><li>No assembly required</li></ul><p>The system is designed to make scalp treatment simple and consistent while automatically dispensing serum during stamping.</p>"
+      }
+    },
+    "serum": {
+      "type": "n_guide-content-image-block",
+      "blocks": {
+        "popup_header": {
+          "type": "popup_header",
+          "settings": {
+            "heading": "View full ingredient lists"
+          }
+        },
+        "popup_hair_serum": {
+          "type": "popup",
+          "settings": {
+            "heading": "",
+            "text": "<p>Water (Aqua), Propylene Glycol, PEG-40 Hydrogenated Castor Oil, Niacinamide, Pyrrolidinyl Diaminopyrimidine Oxide, Butylene Glycol, Glycerin, Ethylhexylglycerin, Cyclodextrin, Caffeine, Curcuma Longa (Turmeric) Root Extract, Copper Tripeptide-1, Dihydroxypropyl Arginine HCl, Xanthan Gum, Phenoxyethanol, Pisum Sativum (Pea) Sprout Extract, Larix Europaea Wood Extract, Sodium Benzoate, Glycine, Sodium Metabisulfite, Dextran, Camellia Sinensis Leaf Extract, Zinc Chloride, Trifolium Pratense (Clover) Flower Extract, Acetyl Tetrapeptide-3.</p>"
+          }
+        },
+        "popup_quote": {
+          "type": "popup_quote",
+          "settings": {
+            "text": "<p>Please note that due to innovative updates and changing regulatory guidelines, the ingredient lists provided here may differ slightly from those on our packaging and distributor websites.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "popup_header",
+        "popup_hair_serum",
+        "popup_quote"
+      ],
+      "settings": {
+        "use_own_file": false,
+        "active": false,
+        "must_read": false,
+        "heading": "Serum Ingredients & Information",
+        "text": "<h2>Serum Ingredients & Information</h2><p>Only use the <strong>Micro-Infusion Hair Serum</strong> supplied inside your Micro-Infusion Pro Hair device during treatment.</p><p>The serum is specifically formulated and tested for use with the system, including the correct consistency and viscosity to support serum flow, needle-head compatibility and overall device performance.</p><p>Do not add another serum or scalp product to the device.<br/>Refer to your product packaging for the complete ingredient list.</p>"
+      }
+    },
+    "where": {
+      "type": "n_guide-content-image-block",
+      "blocks": {
+        "zones_text": {
+          "type": "zones_text",
+          "settings": {
+            "text": "<p>Micro-Infusion Pro Hair is designed for treatment across the <strong>entire scalp.</strong></p><p>Part the hair into sections and work systematically so the device can make direct contact with the scalp.</p>"
+          }
+        },
+        "zone_1": {
+          "type": "zone",
+          "settings": {
+            "image": "shopify://shop_images/mi-hair-guide-zone-1.webp",
+            "label": "Crown thinning"
+          }
+        },
+        "zone_2": {
+          "type": "zone",
+          "settings": {
+            "image": "shopify://shop_images/mi-hair-guide-zone-2.webp",
+            "label": "Receding hairline"
+          }
+        },
+        "zone_3": {
+          "type": "zone",
+          "settings": {
+            "image": "shopify://shop_images/mi-hair-guide-zone-3.webp",
+            "label": "Scalp dryness"
+          }
+        },
+        "zone_4": {
+          "type": "zone",
+          "settings": {
+            "image": "shopify://shop_images/mi-hair-guide-zone-4.webp",
+            "label": "Hair shedding"
+          }
+        },
+        "zone_5": {
+          "type": "zone",
+          "settings": {
+            "image": "shopify://shop_images/mi-hair-guide-zone-5.webp",
+            "label": "Scalp dryness"
+          }
+        },
+        "zone_6": {
+          "type": "zone",
+          "settings": {
+            "image": "shopify://shop_images/mi-hair-guide-zone-6.webp",
+            "label": "Overall density"
+          }
+        },
+        "quote_avoid": {
+          "type": "quote",
+          "settings": {
+            "style": "red",
+            "text": "<p><strong>Do not stamp directly over:<br/>Open wounds, Broken skin, Active scalp infections, Inflamed areas, Irritated areas</strong></p><p>If an area feels particularly sensitive, use lighter pressure or avoid that area.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "zones_text",
+        "zone_1",
+        "zone_2",
+        "zone_3",
+        "zone_4",
+        "zone_5",
+        "zone_6",
+        "quote_avoid"
+      ],
+      "settings": {
+        "use_own_file": false,
+        "active": false,
+        "must_read": false,
+        "heading": "Where to Use",
+        "text": "<h2>Where to Use</h2>"
+      }
+    },
+    "schedule": {
+      "type": "n_guide-shedule",
+      "blocks": {
+        "link_app_store": {
+          "type": "link",
+          "settings": {
+            "link_url": "https://apps.apple.com/us/app/qure-skincare/id1670113821",
+            "image": "shopify://shop_images/app_store_200x_ac25bdd1-4c0d-4f5c-9133-6481e5c7d85a.svg"
+          }
+        },
+        "link_google_play": {
+          "type": "link",
+          "settings": {
+            "link_url": "https://play.google.com/store/apps/details?id=com.lighttreeventures.qure&ref=d6cb54b2-d73b-423e-8d66-3b5b3a661340&pli=1",
+            "image": "shopify://shop_images/google_play_200x_bbd57f1c-4ffd-4010-9f3c-62438d152aa6.svg"
+          }
+        }
+      },
+      "block_order": [
+        "link_app_store",
+        "link_google_play"
+      ],
+      "settings": {
+        "active": false,
+        "must_read": false,
+        "heading": "Schedule & Set Reminders",
+        "text": "<h2>Schedule & Set Reminders</h2><p>[app_stores]</p><p><strong>How often to use Micro-Infusion Pro:</strong></p><p>Perform one Micro-Infusion Pro Hair treatment once every 1-2 weeks.<br/>Do not perform more than one treatment within a 7-day period.</p><p>[gap]The Qure app supports your Micro-Infusion Pro routine by keeping everything simple.</p><p>It helps you track treatments and stay consistent over time, without needing to think about timing or schedules.</p>"
+      }
+    },
+    "safety": {
+      "type": "n_guide-content",
+      "blocks": {
+        "quote_discontinue": {
+          "type": "quote",
+          "settings": {
+            "style": "red",
+            "text": "<p>Discontinue treatment if significant irritation occurs and consult a medical professional if needed.<br/>Keep out of reach of children.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "quote_discontinue"
+      ],
+      "settings": {
+        "use_own_file": false,
+        "active": false,
+        "must_read": false,
+        "heading": "Safety Precautions",
+        "slides_per_view": "",
+        "text": "<h2>Safety Precautions</h2><p>The Qure™ Micro-Infusion Pro Hair System is designed for personal at-home use only.</p><h6>[trim]<strong>Do not use Micro-Infusion Pro Hair:</strong></h6><ul><li>On open wounds or broken skin</li><li>On active scalp infections or significantly irritated areas</li><li>More than once per week</li><li>With another serum or scalp formula inside the device</li><li>If the sterile packaging has already been opened or damaged</li><li>With a previously used device or needle head</li></ul><h6>[trim]<strong>Consult your doctor or dermatologist before treatment if:</strong></h6><ul><li>You have a significant scalp or skin condition.</li><li>You have a history of significant reactions following cosmetic treatments.</li><li>You have a condition that may affect normal healing.</li><li>You use prescription scalp treatments and are unsure whether they can be used alongside Micro-Infusion.</li><li>You are pregnant or breastfeeding.</li></ul><p>[quote_1]</p><p>[hr]</p>"
+      }
+    },
+    "faq": {
+      "type": "n_guide-faq",
+      "blocks": {
+        "faq_item_1": {
+          "type": "faq_item",
+          "settings": {
+            "heading": "Why isn't serum coming out immediately?",
+            "text": "<p><strong>This is normal and does not mean your device is faulty.</strong></p><p>Micro-Infusion Pro Hair uses an airless pump system.</p><p>When you first begin treatment, it may take several presses for the pump to activate and for serum to reach the needle head.</p><p>Continue gently stamping until serum begins to dispense.</p><p>If serum flow appears slow, continue stamping gently.</p><p>Do not shake the device or press harder to force the serum out.</p>"
+          }
+        },
+        "faq_item_2": {
+          "type": "faq_item",
+          "settings": {
+            "heading": "Do I need to assemble Micro-Infusion Pro Hair?",
+            "text": "<p>No.</p><p>The needle head and serum vial are already integrated into the device.</p><p>Simply remove the device from its sterile packaging, take off the protective cap and begin your treatment.</p>"
+          }
+        },
+        "faq_item_3": {
+          "type": "faq_item",
+          "settings": {
+            "heading": "How often should I use Micro-Infusion Pro Hair?",
+            "text": "<p>Perform one treatment <strong>every 1-2 weeks.</strong></p>"
+          }
+        },
+        "faq_item_4": {
+          "type": "faq_item",
+          "settings": {
+            "heading": "Should I wash my hair before treatment?",
+            "text": "<p>Yes.</p><p>Start with a <strong>clean scalp</strong> that is free from oils, dry shampoo, styling products and other leave-on products.</p>"
+          }
+        },
+        "faq_item_5": {
+          "type": "faq_item",
+          "settings": {
+            "heading": "How do I use Micro-Infusion Pro Hair with long or thick hair?",
+            "text": "<p>Part your hair into sections to expose the scalp.</p><p>Hold the hair aside and stamp directly onto the exposed scalp, then create a new part and continue systematically across the entire scalp.</p>"
+          }
+        },
+        "faq_item_6": {
+          "type": "faq_item",
+          "settings": {
+            "heading": "Should I treat my entire scalp or only thinning areas?",
+            "text": "<p>Micro-Infusion Pro Hair is designed to be used across the <strong>entire scalp.</strong></p><p>Work section by section for even coverage.</p>"
+          }
+        },
+        "faq_item_7": {
+          "type": "faq_item",
+          "settings": {
+            "heading": "How many passes should I complete?",
+            "text": "<p><strong>Complete 2–3 stamping passes across the entire scalp.</strong></p><p>Slightly overlap each stamp for even coverage.</p>"
+          }
+        },
+        "faq_item_8": {
+          "type": "faq_item",
+          "settings": {
+            "heading": "What should I do with any serum left after treatment?",
+            "text": "<p>After completing your 2–3 stamping passes, place the protective cap back onto the needle head and carefully unscrew it from the device.</p><p>Pour any remaining serum into clean hands and gently massage it into the scalp.</p><p>Leave on overnight.</p>"
+          }
+        },
+        "faq_item_9": {
+          "type": "faq_item",
+          "settings": {
+            "heading": "Can I reuse my Micro-Infusion Pro Hair?",
+            "text": "<p>No.</p><p>Each Micro-Infusion Pro Hair device is sterile and designed for single use only.</p><p>Never reuse the device or needle head.</p>"
+          }
+        },
+        "faq_item_10": {
+          "type": "faq_item",
+          "settings": {
+            "heading": "Can I use another serum with Micro-Infusion Pro Hair?",
+            "text": "<p>No.</p><p>Only use the Micro-Infusion Hair Serum supplied inside the device during treatment.</p><p>The serum is specifically tested with the Micro-Infusion Pro Hair System for the correct consistency and viscosity, as well as serum flow, needle-head compatibility and overall device performance.</p><p>Other serums have not been tested with the system and may not flow or perform correctly with the device.</p>"
+          }
+        },
+        "faq_item_11": {
+          "type": "faq_item",
+          "settings": {
+            "heading": "When can I wash my hair after treatment?",
+            "text": "<p>Wait at least <strong>24 hours after treatment</strong> before washing your hair or scalp.</p>"
+          }
+        },
+        "faq_item_12": {
+          "type": "faq_item",
+          "settings": {
+            "heading": "When can I use Hair Renewal Serum?",
+            "text": "<p>Hair Renewal Serum is a separate companion product designed to complement your weekly Micro-Infusion routine.</p><p>Use it nightly <strong>between Micro-Infusion treatments</strong>, once at least 24 hours have passed and your scalp feels comfortable.</p>"
+          }
+        },
+        "faq_item_13": {
+          "type": "faq_item",
+          "settings": {
+            "heading": "Can I use the Q-Renew LLLT Hair Growth Helmet too?",
+            "text": "<p>Yes.</p><p>Use the <strong>Q-Renew LLLT Hair Growth Helmet</strong> as directed as part of your regular hair-care routine.</p><p>Use the helmet on a <strong>clean scalp before applying leave-on serums</strong>.</p><p>On your weekly Micro-Infusion day, the helmet can be used <strong>before your Micro-Infusion Pro Hair treatment.</strong></p>"
+          }
+        },
+        "faq_item_14": {
+          "type": "faq_item",
+          "settings": {
+            "heading": "Do I need numbing cream?",
+            "text": "<p>No.</p><p>We do not recommend using numbing cream before or during Micro-Infusion Pro Hair.</p><p>Use gentle, controlled pressure throughout your treatment.</p>"
+          }
+        },
+        "faq_item_15": {
+          "type": "faq_item",
+          "settings": {
+            "heading": "What should I expect after treatment?",
+            "text": "<p>Temporary mild redness, warmth, tingling or sensitivity may occur after treatment and should gradually settle.</p><p>With consistent use over time, Micro-Infusion Pro Hair is designed to support:</p><ul><li>The appearance of fuller, denser-looking hair</li><li>The appearance of scalp vitality</li><li>A balanced, healthy-looking scalp</li><li>Resilient, healthy-looking hair</li></ul><p>Individual results may vary.</p>"
+          }
+        },
+        "faq_ask_plate": {
+          "type": "faq_ask_plate",
+          "settings": {
+            "heading": "Don't see your question?",
+            "button_label": "Ask us",
+            "button_url": "#"
+          }
+        }
+      },
+      "block_order": [
+        "faq_item_1",
+        "faq_item_2",
+        "faq_item_3",
+        "faq_item_4",
+        "faq_item_5",
+        "faq_item_6",
+        "faq_item_7",
+        "faq_item_8",
+        "faq_item_9",
+        "faq_item_10",
+        "faq_item_11",
+        "faq_item_12",
+        "faq_item_13",
+        "faq_item_14",
+        "faq_item_15",
+        "faq_ask_plate"
+      ],
+      "settings": {
+        "use_own_file": false,
+        "active": false,
+        "must_read": false,
+        "heading": "FAQs",
+        "text": "<h2>Frequently Asked Questions</h2>"
+      }
+    }
+  },
+  "order": [
+    "banner",
+    "intro",
+    "menu",
+    "before_treatment",
+    "quick_start",
+    "care_tips",
+    "device",
+    "serum",
+    "where",
+    "schedule",
+    "safety",
+    "faq"
+  ]
+}
