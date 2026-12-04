@@ -82,6 +82,11 @@
     {% endif %}
     
     {% if wistia_video_is_shown == true %}
+        {% for block in section.blocks %}
+            {% if block.type == 'wistia_video' and block.settings.mobile_after_text %}
+                {% assign processed_text = processed_text | replace: '<p>[wistia_video]</p>', '<p>[wistia_video]' %}
+            {% endif %}
+        {% endfor %}
         {% if wistia_video_content != blank %}
             {% assign processed_text = processed_text | replace: '<p>[wistia_video]', wistia_video_content %}
         {% else %}
@@ -97,7 +102,7 @@
         {% endif %}
     {% endif %}
     
-    {% assign processed_text = processed_text | replace: '<p>[hr]</p>', '<hr />' %}
+    {% assign processed_text = processed_text | replace: '<p>[hr]</p>', '<hr />' | replace: '<h6>[trim]', '<h6 class="guide-content__trim">' | replace: '<p>[gap]', '<p class="guide-content__gap">' %}
 
     {% comment %} `[icon:name]` inside a paragraph prints `<i class="e-icon e-icon-name"></i>` {% endcomment %}
     {% if processed_text contains '[icon:' %}
