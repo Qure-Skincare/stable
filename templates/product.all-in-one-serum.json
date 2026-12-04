@@ -903,7 +903,7 @@
         "background_color": "none",
         "section_id": "",
         "heading": "<h2>Designed to last and built to refill</h2>",
-        "text": "<p>Our new refillable system means less waste and better value over time.</p><p>[normal]</p><ol><li>Remove the lid of your base by pushing the button on the base.</li><li>Pull the top off and slide out the the empty refill container.</li><li>Slide in your new refill container and slide the top over the refill.</li></ol></p>",
+        "text": "<p>Our new refillable system means less waste and better value over time.</p><p>[normal]</p><ol><li>Remove the lid of your base by pushing the button on the base.</li><li>Pull the top off and slide out the empty refill container.</li><li>Slide in your new refill container and slide the top over the refill.</li></ol><p></p>",
         "button_label": "",
         "button_url": "",
         "wistia_url": "tj97vrxlon",
@@ -939,7 +939,7 @@
           "type": "accordion",
           "settings": {
             "heading": "When should I use the All-In-One Serum?",
-            "text": "<p>The All-In-One Serum should be used once daily, after cleansing and before moisturizer. It’s suitable for both morning and evening routines.</p><p>To maximize the effectiveness, apply after your Q-Rejuvalight Pro LED Mask treatment.</p>"
+            "text": "<p>The All-In-One Serum should be used once daily in the evening as part of your nighttime routine.</p><p>To maximize the effectiveness, apply after your Q-Rejuvalight Pro LED Mask treatment.</p>"
           }
         },
         "accordion_ingredients_aio": {

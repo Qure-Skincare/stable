@@ -991,9 +991,10 @@
         },
         "expert_3": {
           "type": "expert",
+          "disabled": true,
           "settings": {
             "image": "shopify://shop_images/brown.webp",
-            "name": "Dr. Alekandra Brown",
+            "name": "Dr. Aleksandra Brown",
             "role": "Board Certified Dermatologist"
           }
         },
@@ -1035,7 +1036,7 @@
         "section_id": "",
         "use_own_file": false,
         "awards": false,
-        "slider": false,
+        "slider": true,
         "heading": "Trusted and Recommended by Skin Experts",
         "text": "<p>Backed by skin experts. Designed to target visible signs of aging at home.</p>"
       }

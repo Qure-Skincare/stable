@@ -163,6 +163,7 @@
           "type": "product_type",
           "settings": {
             "heading": "Shower filter refill variants",
+            "subheading": "",
             "preselected": false
           }
         },
@@ -250,6 +251,7 @@
         "hide_types": true,
         "hide_variants": true,
         "color_types": false,
+        "supply_first": false,
         "subscription_product": "false",
         "subscription_discount_max_percent": 70,
         "delivery_switcher_position": "header",
@@ -296,6 +298,7 @@
           "type": "product_type",
           "settings": {
             "heading": "Handheld shower filter refill variants",
+            "subheading": "",
             "preselected": false
           }
         },
@@ -323,7 +326,7 @@
             "text": "",
             "image": "shopify://shop_images/HandheldShowerFilterRefill-01.jpg",
             "product_discount_percent": 0,
-            "soldout": false,
+            "soldout": true,
             "preorder": false,
             "total_treatments": 0,
             "left_items": 0,
@@ -347,6 +350,7 @@
         "hide_types": true,
         "hide_variants": true,
         "color_types": false,
+        "supply_first": false,
         "subscription_product": "false",
         "subscription_discount_max_percent": 70,
         "delivery_switcher_position": "header",
@@ -695,6 +699,7 @@
         "heading": "",
         "disclaimer": "",
         "text": "<h2>The results are crystal clear</h2>",
+        "heading_mobile": "",
         "button_label": "",
         "button_url": ""
       }
@@ -775,6 +780,7 @@
           "settings": {
             "section_id": "carbon-fiber",
             "component": "none",
+            "open": false,
             "heading": "Carbon Fiber Layer",
             "text": "<p>Removes up to 99% of chlorine which can reduce dry and irritated feeling skin leaving skin and hair looking healthier.</p>",
             "icon": "carbon"
@@ -785,6 +791,7 @@
           "settings": {
             "section_id": "kdf-filter",
             "component": "reverse",
+            "open": false,
             "heading": "KDF-55 Layer",
             "text": "<p>Helps reduce heavy metals such as lead and mercury, supporting cleaner shower water.</p>",
             "icon": "pp-filter"
@@ -795,6 +802,7 @@
           "settings": {
             "section_id": "fof-filter",
             "component": "none",
+            "open": false,
             "heading": "FOF (Filter of Future)",
             "text": "<p>Helps limit limescale buildup by reducing hard water mineral accumulation, which can support improved water flow over time.</p>",
             "icon": "nok-filter"
