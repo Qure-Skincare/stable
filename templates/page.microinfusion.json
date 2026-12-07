@@ -919,6 +919,20 @@
             "product_text": "",
             "product_title": ""
           }
+        },
+        "slider_BVJxEd": {
+          "type": "slider",
+          "settings": {
+            "image": "shopify://shop_images/Image_1_9232b7f9-37b3-401b-a343-7c5525032a16.webp",
+            "flag": "shopify://shop_images/usa_flag.svg",
+            "username": "Elethia J.",
+            "verified_customer": "Verified customer",
+            "badge": "Fine Lines & Wrinkles",
+            "text": "<p>“I purchased the 6-month mixed micro-infusion supply and have been using the rejuvenating product targeted at my lines and wrinkles. I just finished my 6th treatment, and the results are fantastic. My face has noticeably softened, and the overall progress has been awesome. I look forward to the next 3 months of more results!”</p>",
+            "product_url": "",
+            "product_text": "",
+            "product_title": ""
+          }
         }
       },
       "block_order": [
@@ -938,7 +952,8 @@
         "slider_cdVmwE",
         "slider_GwmLL3",
         "slider_w8hqzj",
-        "slider_AFP8xc"
+        "slider_AFP8xc",
+        "slider_BVJxEd"
       ],
       "name": "t:sections.n_trusted-reviews.name",
       "settings": {
