@@ -30,6 +30,51 @@
             >
                 <article>
                     {% include 'n_guide-content-replace', section: section %}
+
+                    {% for block in section.blocks %}
+                        {% if block.type == 'device' %}
+                            <div class="guide-device">
+                                {% if block.settings.text != blank %}
+                                    <div class="guide-device__text">
+                                        {{ block.settings.text | replace: '<h6>', '<h6 class="guide-content__trim">' }}
+                                    </div>
+                                {% endif %}
+                                {% if block.settings.image != blank %}
+                                    <picture>
+                                        <img loading="lazy" src="{{ block.settings.image | image_url }}" alt="{{ block.settings.image.alt | escape }}" width="{{ block.settings.image.width }}" height="{{ block.settings.image.height }}" />
+                                    </picture>
+                                {% endif %}
+                            </div>
+                        {% endif %}
+                    {% endfor %}
+
+                    {% assign zone_blocks = section.blocks | where: 'type', 'zone' %}
+                    {% if zone_blocks.size > 0 %}
+                        <div class="guide-where">
+                            {% for block in section.blocks %}
+                                {% if block.type == 'zones_text' and block.settings.text != blank %}
+                                    <div class="guide-where__text">
+                                        {{ block.settings.text }}
+                                    </div>
+                                {% endif %}
+                            {% endfor %}
+                            <ul class="guide-where__zones">
+                                {% for block in zone_blocks %}
+                                    <li {{ block.shopify_attributes }}>
+                                        {% if block.settings.image != blank %}
+                                            <img loading="lazy" src="{{ block.settings.image | image_url: width: 202 }}" alt="{{ block.settings.image.alt | escape }}" width="101" height="101" />
+                                        {% endif %}
+                                        {% if block.settings.label != blank %}
+                                            <span>{{ block.settings.label }}</span>
+                                        {% endif %}
+                                    </li>
+                                {% endfor %}
+                            </ul>
+                            {% unless quote_content_is_shown %}
+                                {{ quote_content }}
+                            {% endunless %}
+                        </div>
+                    {% endif %}
                 </article>
 
                 {% assign has_image_with_text = false %}
@@ -120,7 +165,38 @@
                     {% endif %}
                 {% endfor %}
 
-                {% if has_popup %}
+                {% if has_popup and has_left_position == false %}
+                    <div class="serum-ingredients-list">
+                        {% for block in section.blocks %}
+                            {% if block.type == 'popup_header' and block.settings.heading != blank %}
+                                <a href="javascript:;" onclick="serumIngredientsPopup.showModal()"><span>{{ block.settings.heading }}</span> <i class="e-icon e-icon-plus"></i></a>
+                            {% endif %}
+                        {% endfor %}
+                    </div>
+                    <dialog class="c-dialog" id="serumIngredientsPopup">
+                        <div class="c-dialog__content">
+                            <div class="serum-ingredients-details">
+                                {% for block in section.blocks %}
+                                    {% if block.type == 'popup' and block.settings.text != blank %}
+                                        <article>
+                                            {{ block.settings.text }}
+                                        </article>
+                                    {% endif %}
+                                {% endfor %}
+                                {% for block in section.blocks %}
+                                    {% if block.type == 'popup_quote' and block.settings.text != blank %}
+                                        <div class="c-note">
+                                            {{ block.settings.text }}
+                                        </div>
+                                    {% endif %}
+                                {% endfor %}
+                            </div>
+                        </div>
+                        <button class="c-dialog__close" type="button" onclick="serumIngredientsPopup.close()" aria-label="Close">
+                            <i class="e-icon e-icon-cross"></i>
+                        </button>
+                    </dialog>
+                {% elsif has_popup %}
                     <div class="modal c-modal c-modal--light" id="serum-ingredients-popup">
                         <div class="modal-dialog">
                             <div class="modal-content">
@@ -360,6 +436,51 @@
                     "type": "richtext",
                     "id": "text",
                     "label": "t:common.text"
+                }
+            ]
+        },
+        {
+            "type": "device",
+            "name": "t:common.device",
+            "limit": 1,
+            "settings": [
+                {
+                    "type": "richtext",
+                    "id": "text",
+                    "label": "t:common.text"
+                },
+                {
+                    "type": "image_picker",
+                    "id": "image",
+                    "label": "t:common.image"
+                }
+            ]
+        },
+        {
+            "type": "zones_text",
+            "name": "t:common.zones-text",
+            "limit": 1,
+            "settings": [
+                {
+                    "type": "richtext",
+                    "id": "text",
+                    "label": "t:common.text"
+                }
+            ]
+        },
+        {
+            "type": "zone",
+            "name": "t:common.zone",
+            "settings": [
+                {
+                    "type": "image_picker",
+                    "id": "image",
+                    "label": "t:common.image"
+                },
+                {
+                    "type": "text",
+                    "id": "label",
+                    "label": "t:common.label-text"
                 }
             ]
         }

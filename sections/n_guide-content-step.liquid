@@ -32,6 +32,26 @@
                     {% include 'n_guide-content-replace', section: section %}
                 </article>
 
+                {% for block in section.blocks %}
+                    {% if block.type == 'wistia_video' and block.settings.mobile_after_text %}
+                        {% if block.settings.wistia_url != blank and block.settings.image != blank %}
+                            <div class="c-wistia c-wistia--custom guide-content__video d-lg-none">
+                                {% capture wistia_thumbnail %}
+                                    <div class="c-wistia__custom">
+                                        <figure>
+                                            <img loading="lazy" src="{{ block.settings.image | image_url }}" alt="{{ block.settings.image.alt | escape }}" />
+                                            {% if block.settings.label_text != blank %}
+                                                <figcaption>{{ block.settings.label_text }}</figcaption>
+                                            {% endif %}
+                                        </figure>
+                                    </div>
+                                {% endcapture %}
+                                {% render 'n-wistia-facade', media_id: block.settings.wistia_url, content: wistia_thumbnail %}
+                            </div>
+                        {% endif %}
+                    {% endif %}
+                {% endfor %}
+
                 <div class="c-step-by-step">
                     {% assign has_numbered_list = false %}
                     {% assign has_text_with_image = false %}
@@ -85,12 +105,17 @@
                                                 <div class="c-step-by-step__item"{% if block.settings.image != blank %} data-index="{{ step_counter }}"{% endif %}>
                                                     {% if block.settings.image != blank %}
                                                         <picture>
-                                                            <img loading="lazy" src="{{ block.settings.image | image_url }}" alt="{{ block.settings.image.alt | escape }}" />
+                                                            {% if block.settings.image_mobile != blank %}
+                                                                <source media="(min-width: 768px)" srcset="{{ block.settings.image | image_url }}" />
+                                                                <img loading="lazy" src="{{ block.settings.image_mobile | image_url }}" alt="{{ block.settings.image.alt | escape }}" />
+                                                            {% else %}
+                                                                <img loading="lazy" src="{{ block.settings.image | image_url }}" alt="{{ block.settings.image.alt | escape }}" />
+                                                            {% endif %}
                                                         </picture>
                                                     {% endif %}
                                                     <article>
                                                         {% if block.settings.text != blank %}
-                                                            {{ block.settings.text | replace: '<p>[note_green]', '<div class="c-note">' | replace: '[/note]</p>', '</div>' }}
+                                                            {{ block.settings.text | replace: '<p>[note_green]', '<div class="c-note">' | replace: '[/note]</p>', '</div>' | replace: '[small]', '<small>' | replace: '[/small]', '</small>' }}
                                                         {% endif %}
                                                     </article>
                                                 </div>
@@ -196,6 +221,11 @@
                     "label": "t:common.image"
                 },
                 {
+                    "type": "image_picker",
+                    "id": "image_mobile",
+                    "label": "t:common.mobile-image"
+                },
+                {
                     "type": "richtext",
                     "id": "text",
                     "label": "t:common.text"
@@ -257,6 +287,12 @@
                     "id": "desktop",
                     "label": "t:common.desktop",
                     "default": true
+                },
+                {
+                    "type": "checkbox",
+                    "id": "mobile_after_text",
+                    "label": "t:common.mobile-after-text",
+                    "default": false
                 },
                 {
                     "type": "text",
