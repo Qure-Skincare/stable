@@ -1,3 +1,12 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
 {
   "sections": {
     "banner": {
@@ -25,13 +34,12 @@
         "image_mobile": "shopify://shop_images/mi-hair-guide-banner-mob.webp",
         "video_url": "",
         "button_label": "",
+        "button_label_mobile": "",
         "button_url": ""
       }
     },
     "intro": {
       "type": "n_intro",
-      "blocks": {},
-      "block_order": [],
       "settings": {
         "use_own_file": false,
         "modifier": "none",
@@ -139,8 +147,8 @@
         "active": true,
         "must_read": false,
         "heading": "Before Your Treatment",
-        "slides_per_view": "",
-        "text": "<h2>Before Your Treatment</h2><ul><li>Wash your hair and scalp thoroughly.</li><li>Make sure the scalp is clean and free from oils, dry shampoo, styling products and other leave-on products.</li><li>Wash and sanitize your hands before handling the device.</li><li>Use clean fingers or a clean comb to section the hair during treatment.</li></ul><p>We recommend performing your treatment <strong>at night.</strong> This allows the Micro-Infusion Hair Serum to remain on your scalp overnight and gives the scalp time to settle after treatment.</p><p>[quote_1]</p>"
+        "text": "<h2>Before Your Treatment</h2><ul><li>Wash your hair and scalp thoroughly.</li><li>Make sure the scalp is clean and free from oils, dry shampoo, styling products and other leave-on products.</li><li>Wash and sanitize your hands before handling the device.</li><li>Use clean fingers or a clean comb to section the hair during treatment.</li></ul><p>We recommend performing your treatment <strong>at night.</strong> This allows the Micro-Infusion Hair Serum to remain on your scalp overnight and gives the scalp time to settle after treatment.</p><p>[quote_1]</p>",
+        "slides_per_view": ""
       }
     },
     "quick_start": {
@@ -225,7 +233,7 @@
           "type": "quote",
           "settings": {
             "style": "blue",
-            "text": "<p>For a complete Qure hair routine, pair your weekly Micro-Infusion Pro Hair treatment with:</p><p><a href=\"/products/hair-renewal-serum\" title=\"Qure Hair Renewal Serum\">Qure Hair Renewal Serum</a><br/>Use nightly between weekly Micro-Infusion treatments. Apply a few drops and gently massage into the scalp.</p><p><a href=\"/products/hair-growth-helmet\" title=\"Q-Renew LLLT Hair Growth Helmet\">Q-Renew LLLT Hair Growth Helmet</a><br/>Use as directed as part of your regular hair-care routine. Use the helmet on a clean scalp before applying leave-on serums.</p><p>On your weekly Micro-Infusion day, the <a href=\"/products/hair-growth-helmet\" title=\"Q-Renew LLLT Hair Growth Helmet\">Q-Renew LLLT Hair Growth Helmet</a> can be used before your Micro-Infusion Pro Hair treatment.</p>"
+            "text": "<p>For a complete Qure hair routine, pair your weekly Micro-Infusion Pro Hair treatment with:</p><p><a href=\"/products/hair-renewal-serum\" title=\"Qure Hair Renewal Serum\">Qure Hair Renewal Serum</a><br/>Use nightly between bi-weekly Micro-Infusion treatments. Apply a few drops and gently massage into the scalp.</p><p><a href=\"/products/hair-growth-helmet\" title=\"Q-Renew LLLT Hair Growth Helmet\">Q-Renew LLLT Hair Growth Helmet</a><br/>Use as directed as part of your regular hair-care routine. Use the helmet on a clean scalp before applying leave-on serums.</p><p>On your weekly Micro-Infusion day, the <a href=\"/products/hair-growth-helmet\" title=\"Q-Renew LLLT Hair Growth Helmet\">Q-Renew LLLT Hair Growth Helmet</a> can be used before your Micro-Infusion Pro Hair treatment.</p>"
           }
         }
       },
@@ -237,8 +245,8 @@
         "active": false,
         "must_read": false,
         "heading": "Post-Treatment Care & Tips",
-        "slides_per_view": "",
-        "text": "<h2>Post-Treatment Care & Tips</h2><h6>Immediately after treatment.</h6><ul><li>Leave the Micro-Infusion Hair Serum on the scalp overnight.</li><li>Avoid touching, rubbing or scratching the treated scalp.</li><li>Do not apply additional scalp products immediately after treatment.</li><li>Avoid excessive heat and sweating.</li><li>Avoid hot showers, saunas and steam rooms.</li><li>Protect exposed areas of the scalp from direct sunlight.</li></ul><p>Mild redness, warmth, tingling or sensitivity may occur immediately after treatment and should gradually settle.</p><h6>The morning after:</h6><ul><li>Do not wash your hair or scalp for at least 24 hours after treatment.</li><li>Avoid unnecessary styling products or leave-on scalp products.</li><li>Avoid scratching, rubbing or picking at the scalp.</li><li>Avoid excessive sweating and heat while the scalp is settling.</li></ul><p>Once 24 hours have passed, gradually resume your normal hair and scalp routine provided the scalp feels comfortable.</p><p>[hr]</p><h6>[trim]After 24 hours:</h6><p>Resume your regular gentle hair-care routine once the scalp feels comfortable.<br/>Avoid harsh scalp exfoliation or anything that causes stinging, burning or irritation while the scalp is still sensitive.</p><p>[quote_1]</p><p>[hr]</p>"
+        "text": "<h2>Post-Treatment Care & Tips</h2><h6>Immediately after treatment.</h6><ul><li>Leave the Micro-Infusion Hair Serum on the scalp overnight.</li><li>Avoid touching, rubbing or scratching the treated scalp.</li><li>Do not apply additional scalp products immediately after treatment.</li><li>Avoid excessive heat and sweating.</li><li>Avoid hot showers, saunas and steam rooms.</li><li>Protect exposed areas of the scalp from direct sunlight.</li></ul><p>Mild redness, warmth, tingling or sensitivity may occur immediately after treatment and should gradually settle.</p><h6>The morning after:</h6><ul><li>Do not wash your hair or scalp for at least 24 hours after treatment.</li><li>Avoid unnecessary styling products or leave-on scalp products.</li><li>Avoid scratching, rubbing or picking at the scalp.</li><li>Avoid excessive sweating and heat while the scalp is settling.</li></ul><p>Once 24 hours have passed, gradually resume your normal hair and scalp routine provided the scalp feels comfortable.</p><p>[hr]</p><h6>[trim]After 24 hours:</h6><p>Resume your regular gentle hair-care routine once the scalp feels comfortable.<br/>Avoid harsh scalp exfoliation or anything that causes stinging, burning or irritation while the scalp is still sensitive.</p><p>[quote_1]</p><p>[hr]</p>",
+        "slides_per_view": ""
       }
     },
     "device": {
@@ -247,8 +255,8 @@
         "device_diagram": {
           "type": "device",
           "settings": {
-            "image": "shopify://shop_images/mi-hair-guide-device-diagram.svg",
-            "text": "<h6>How it works:</h6><ol><li>As you stamp, the integrated airless pump gradually dispenses Micro-Infusion Hair Serum around the micro-needles at the scalp surface.</li><li>Parting the hair into sections allows the device to make direct contact with the scalp and helps you work systematically across the entire treatment area.</li><li>Micro-Infusion Pro Hair combines precision micro-stamping and serum application in one weekly treatment.</li></ol>"
+            "text": "<h6>How it works:</h6><ol><li>As you stamp, the integrated airless pump gradually dispenses Micro-Infusion Hair Serum around the micro-needles at the scalp surface.</li><li>Parting the hair into sections allows the device to make direct contact with the scalp and helps you work systematically across the entire treatment area.</li><li>Micro-Infusion Pro Hair combines precision micro-stamping and serum application in one weekly treatment.</li></ol>",
+            "image": "shopify://shop_images/mi-hair-guide-device-diagram.svg"
           }
         }
       },
@@ -424,8 +432,8 @@
         "active": false,
         "must_read": false,
         "heading": "Safety Precautions",
-        "slides_per_view": "",
-        "text": "<h2>Safety Precautions</h2><p>The Qure™ Micro-Infusion Pro Hair System is designed for personal at-home use only.</p><h6>[trim]<strong>Do not use Micro-Infusion Pro Hair:</strong></h6><ul><li>On open wounds or broken skin</li><li>On active scalp infections or significantly irritated areas</li><li>More than once per week</li><li>With another serum or scalp formula inside the device</li><li>If the sterile packaging has already been opened or damaged</li><li>With a previously used device or needle head</li></ul><h6>[trim]<strong>Consult your doctor or dermatologist before treatment if:</strong></h6><ul><li>You have a significant scalp or skin condition.</li><li>You have a history of significant reactions following cosmetic treatments.</li><li>You have a condition that may affect normal healing.</li><li>You use prescription scalp treatments and are unsure whether they can be used alongside Micro-Infusion.</li><li>You are pregnant or breastfeeding.</li></ul><p>[quote_1]</p><p>[hr]</p>"
+        "text": "<h2>Safety Precautions</h2><p>The Qure™ Micro-Infusion Pro Hair System is designed for personal at-home use only.</p><h6>[trim]<strong>Do not use Micro-Infusion Pro Hair:</strong></h6><ul><li>On open wounds or broken skin</li><li>On active scalp infections or significantly irritated areas</li><li>More than once per week</li><li>With another serum or scalp formula inside the device</li><li>If the sterile packaging has already been opened or damaged</li><li>With a previously used device or needle head</li></ul><h6>[trim]<strong>Consult your doctor or dermatologist before treatment if:</strong></h6><ul><li>You have a significant scalp or skin condition.</li><li>You have a history of significant reactions following cosmetic treatments.</li><li>You have a condition that may affect normal healing.</li><li>You use prescription scalp treatments and are unsure whether they can be used alongside Micro-Infusion.</li><li>You are pregnant or breastfeeding.</li></ul><p>[quote_1]</p><p>[hr]</p>",
+        "slides_per_view": ""
       }
     },
     "faq": {
