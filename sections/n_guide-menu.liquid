@@ -49,6 +49,37 @@
     document.addEventListener("DOMContentLoaded", function () {
         loadScriptOnce('guide-menu', 'https://qureskincaredns-stable.com/sections/guide-menu/guide-menu.js');
     });
+
+    // Open the guide section named in the URL hash: #quick-start-guide (or #quick-start-guide-tab).
+    // Runs on window load, after guide-content.js has collapsed the mobile accordions.
+    (function () {
+        function openGuideSection() {
+            var id = decodeURIComponent(window.location.hash.slice(1)).toLowerCase().replace(/-tab$/, '');
+            if (!id) return;
+
+            var section = document.getElementById(id + '-tab');
+            if (!section || !section.classList.contains('guide-content')) return;
+
+            var tabBtn = document.querySelector('.guide-menu .tabs button[data-bs-target="#' + CSS.escape(id + '-tab') + '"]');
+            if (tabBtn && tabBtn.offsetParent) {
+                tabBtn.click();
+            } else {
+                var accordionBtn = section.querySelector('.accordion-button');
+                if (accordionBtn && accordionBtn.getAttribute('aria-expanded') !== 'true') accordionBtn.click();
+            }
+
+            var offset = 115 + (document.getElementById('announcement-bar') ? 35 : 0);
+            var top = section.getBoundingClientRect().top + window.pageYOffset - offset;
+            window.scrollTo({ top: Math.max(top, 0), behavior: 'smooth' });
+        }
+
+        if (document.readyState === 'complete') {
+            openGuideSection();
+        } else {
+            window.addEventListener('load', openGuideSection);
+        }
+        window.addEventListener('hashchange', openGuideSection);
+    })();
 </script>
      
 <!-- GUIDE MENU END -->
