@@ -962,6 +962,14 @@
         "text": "<h2>Confident skin starts here</h2>"
       }
     },
+    "n_yotpo_reviews_qxGU6C": {
+      "type": "n_yotpo-reviews",
+      "name": "t:sections.n_yotpo-reviews.name",
+      "settings": {
+        "product": "recovery-sheet-mask",
+        "instance_id": "1386845"
+      }
+    },
     "n_faq_recovery_mask": {
       "type": "n_faq",
       "blocks": {
@@ -1072,6 +1080,7 @@
     "n_before_after_slider_recovery_mask",
     "n_complete_system_recovery_mask",
     "n_customers_video_recovery_mask",
+    "n_yotpo_reviews_qxGU6C",
     "n_faq_recovery_mask",
     "sticky_cta_recovery_mask",
     "n_yotpo_reviews_hw6h9h"
