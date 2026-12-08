@@ -546,6 +546,28 @@
         "button_label": "Join Our Community",
         "button_url": "https://m.facebook.com/groups/140594262121805/?ref=d6cb54b2-d73b-423e-8d66-3b5b3a661340"
       }
+    },
+    "n_promo_strip_mi_hair": {
+      "type": "n_promo-strip",
+      "disabled": true,
+      "name": "t:sections.n_promo-strip.name",
+      "settings": {
+        "modifier": "mi-hair",
+        "image": "shopify://shop_images/mi-hair-photo.webp",
+        "image_mobile": "shopify://shop_images/mi-hair-photo-mob.webp",
+        "gift_image": "shopify://shop_images/mi-hair-serum.webp",
+        "pill_text": "",
+        "text": "<h3>Target Thinning Hair in Just 4&nbsp;Minutes</h3>",
+        "button_label": "Shop Now",
+        "button_url": "shopify://products/microinfusion-hair",
+        "video_url": "",
+        "badge_text": "Free",
+        "price": "$149",
+        "gift_text": "",
+        "offer_badge_top": "",
+        "offer_badge_value": "",
+        "offer_badge_bottom": ""
+      }
     }
   },
   "order": [
@@ -554,6 +576,7 @@
     "n_top_products_Qr7mXa",
     "n_promo_strip_Hx7cVq",
     "n_mi_buy_Lp3dWc",
+    "n_promo_strip_mi_hair",
     "n_trusted_reviews_ecfpDp",
     "n_experts_grid_Zk9bHt",
     "n_across_image_banner_Vx6nQp",

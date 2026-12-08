@@ -4,100 +4,134 @@
 
 <!-- PROMO STRIP -->
 <section class="promo-strip{% if section.settings.modifier != 'none' %} promo-strip--{{ section.settings.modifier }}{% endif %}">
-    {% if section.settings.video_url != blank %}
-        {% assign video_poster = section.settings.image_mobile | default: section.settings.image %}
-        <video loop="" muted="" playsinline=""{% if video_poster != blank %} poster="{{ video_poster | image_url: width: 800 }}"{% endif %}>
-            <source src="{{ section.settings.video_url }}" type="video/{{ section.settings.video_url | split: '.' | last | downcase }}" />
-        </video>
-        <script class="__init">
-            // No autoplay attribute on purpose: with it iOS in Low Power Mode draws its own Play button over the video.
-            // The video is started here instead; if the browser refuses, the poster stays and the first user gesture starts it.
-            // class="__init" keeps this script out of the sapp delay queue, so it runs right after the video is parsed.
-            (() => {
-                const video = document.currentScript.parentElement.querySelector('video');
-                if (!video) return;
-                const gestures = ['touchstart', 'pointerdown', 'touchend', 'pointerup', 'click', 'keydown'];
-                const start = () => {
-                    video.muted = true;
-                    const attempt = video.play();
-                    if (attempt) attempt.catch(() => {});
-                };
-                const onGesture = () => {
-                    if (video.paused) start();
-                };
-                gestures.forEach((name) => document.addEventListener(name, onGesture, { capture: true, passive: true }));
-                video.addEventListener('playing', () => gestures.forEach((name) => document.removeEventListener(name, onGesture, true)), { once: true });
-                start();
-            })();
-        </script>
-    {% else %}
-        <picture>
-            {% if section.settings.image != blank %}
-                <source media="(min-width:768px)" srcset="{{ section.settings.image | image_url }}" />
-            {% endif %}
-            {% if section.settings.image_mobile != blank %}
-                <img loading="lazy" src="{{ section.settings.image_mobile | image_url }}" alt="{{ section.settings.image_mobile.alt | escape }}" />
-            {% endif %}
-        </picture>
-    {% endif %}
-    <div class="container">
-        <article>
-            {% if section.blocks.size > 0 %}
-                <div class="bundles-list">
-                    {% if section.settings.offer_badge_value != blank %}
-                        <div class="e-bf-badge e-bf-badge--exclusive e-bf-badge--md">
-                            <img src="https://qureskincaredns-stable.com/assets/images/bf-26/bf-badge-exclusive.svg" alt="" />
-                            <div class="e-bf-badge__content">
-                                {% if section.settings.offer_badge_top != blank %}
-                                    <span>{{ section.settings.offer_badge_top }}</span>
-                                {% endif %}
-                                <strong>{{ section.settings.offer_badge_value }}</strong>
-                                {% if section.settings.offer_badge_bottom != blank %}
-                                    <span>{{ section.settings.offer_badge_bottom }}</span>
-                                {% endif %}
-                            </div>
-                        </div>
+    {% if section.settings.modifier == 'mi-hair' %}
+        {% comment %} Photo and offer sit inside the container: the CDN styles place them against the title and button {% endcomment %}
+        <div class="container">
+            {% if section.settings.image != blank or section.settings.image_mobile != blank %}
+                {% assign photo_mobile = section.settings.image_mobile | default: section.settings.image %}
+                <picture class="mi-hair-photo">
+                    {% if section.settings.image != blank %}
+                        <source media="(min-width:768px)" srcset="{{ section.settings.image | image_url: width: 1240 }}" />
                     {% endif %}
-                    <ul>
-                        {% for block in section.blocks %}
-                            <li {{ block.shopify_attributes }}>
-                                {% capture bundle_image %}
-                                    {% if block.settings.image != blank %}
-                                        {{ block.settings.image | image_url: width: 1140 | image_tag: loading: 'lazy', widths: '380, 570, 760, 1140', sizes: '(min-width: 992px) 30vw, 50vw' }}
-                                    {% elsif block.settings.image_url != blank %}
-                                        <img src="{{ block.settings.image_url }}" alt="{{ block.settings.alt | escape }}" loading="lazy" />
-                                    {% endif %}
-                                {% endcapture %}
-                                {% if block.settings.url != blank %}
-                                    <a href="{{ block.settings.url }}">{{ bundle_image }}</a>
-                                {% else %}
-                                    {{ bundle_image }}
-                                {% endif %}
-                            </li>
-                        {% endfor %}
-                    </ul>
-                </div>
+                    <img loading="lazy" src="{{ photo_mobile | image_url: width: 450 }}" alt="{{ photo_mobile.alt | escape }}" />
+                </picture>
             {% endif %}
-            {% if section.settings.pill_text != blank %}
-                <div class="e-pill-save">{{ section.settings.pill_text }}</div>
-            {% endif %}
-            {{ section.settings.text | replace: '[ribbon_icon]', '<i class="e-icon e-icon-ribbon"></i>' | replace: '[span]', '<span>' | replace: '[/span]', '</span>' }}
-            {% if section.settings.button_label != blank and section.settings.button_url != blank %}
-                <a class="btn {% if section.settings.modifier == 'bf-bundles' %}btn--primary-white{% else %}btn--primary{% endif %}" href="{{ section.settings.button_url }}">{{ section.settings.button_label }}</a>
-            {% endif %}
-        </article>
-    </div>
-    {% if section.settings.gift_image != blank %}
-        <div class="free-gift">
-            {% if section.settings.badge_text != blank %}
-                <div class="e-pill-badge e-pill-badge--fill">{{ section.settings.badge_text }}</div>
-            {% endif %}
-            {% if section.settings.price != blank %}
-                <div class="e-pill-badge e-pill-badge--ghost">{{ section.settings.price }}</div>
-            {% endif %}
-            <img loading="lazy" src="{{ section.settings.gift_image | image_url }}" alt="{{ section.settings.gift_image.alt | escape }}" />
-            {{ section.settings.gift_text }}
+            <article>
+                {{ section.settings.text }}
+                {% if section.settings.button_label != blank and section.settings.button_url != blank %}
+                    <a class="btn btn--primary" href="{{ section.settings.button_url }}">{{ section.settings.button_label }}</a>
+                {% endif %}
+                {% if section.settings.price != blank or section.settings.badge_text != blank or section.settings.gift_image != blank %}
+                    <div class="mi-hair-offer">
+                        {% if section.settings.price != blank or section.settings.badge_text != blank %}
+                            <span>{% if section.settings.price != blank %}<s>{{ section.settings.price }}</s> {% endif %}{{ section.settings.badge_text }}</span>
+                        {% endif %}
+                        {% if section.settings.gift_image != blank %}
+                            <picture>
+                                <source media="(min-width:768px)" srcset="{{ section.settings.gift_image | image_url: width: 140 }}" />
+                                <img loading="lazy" src="{{ section.settings.gift_image | image_url: width: 84 }}" alt="{{ section.settings.gift_image.alt | escape }}" />
+                            </picture>
+                        {% endif %}
+                    </div>
+                {% endif %}
+            </article>
         </div>
+    {% else %}
+        {% if section.settings.video_url != blank %}
+            {% assign video_poster = section.settings.image_mobile | default: section.settings.image %}
+            <video loop="" muted="" playsinline=""{% if video_poster != blank %} poster="{{ video_poster | image_url: width: 800 }}"{% endif %}>
+                <source src="{{ section.settings.video_url }}" type="video/{{ section.settings.video_url | split: '.' | last | downcase }}" />
+            </video>
+            <script class="__init">
+                // No autoplay attribute on purpose: with it iOS in Low Power Mode draws its own Play button over the video.
+                // The video is started here instead; if the browser refuses, the poster stays and the first user gesture starts it.
+                // class="__init" keeps this script out of the sapp delay queue, so it runs right after the video is parsed.
+                (() => {
+                    const video = document.currentScript.parentElement.querySelector('video');
+                    if (!video) return;
+                    const gestures = ['touchstart', 'pointerdown', 'touchend', 'pointerup', 'click', 'keydown'];
+                    const start = () => {
+                        video.muted = true;
+                        const attempt = video.play();
+                        if (attempt) attempt.catch(() => {});
+                    };
+                    const onGesture = () => {
+                        if (video.paused) start();
+                    };
+                    gestures.forEach((name) => document.addEventListener(name, onGesture, { capture: true, passive: true }));
+                    video.addEventListener('playing', () => gestures.forEach((name) => document.removeEventListener(name, onGesture, true)), { once: true });
+                    start();
+                })();
+            </script>
+        {% else %}
+            <picture>
+                {% if section.settings.image != blank %}
+                    <source media="(min-width:768px)" srcset="{{ section.settings.image | image_url }}" />
+                {% endif %}
+                {% if section.settings.image_mobile != blank %}
+                    <img loading="lazy" src="{{ section.settings.image_mobile | image_url }}" alt="{{ section.settings.image_mobile.alt | escape }}" />
+                {% endif %}
+            </picture>
+        {% endif %}
+        <div class="container">
+            <article>
+                {% if section.blocks.size > 0 %}
+                    <div class="bundles-list">
+                        {% if section.settings.offer_badge_value != blank %}
+                            <div class="e-bf-badge e-bf-badge--exclusive e-bf-badge--md">
+                                <img src="https://qureskincaredns-stable.com/assets/images/bf-26/bf-badge-exclusive.svg" alt="" />
+                                <div class="e-bf-badge__content">
+                                    {% if section.settings.offer_badge_top != blank %}
+                                        <span>{{ section.settings.offer_badge_top }}</span>
+                                    {% endif %}
+                                    <strong>{{ section.settings.offer_badge_value }}</strong>
+                                    {% if section.settings.offer_badge_bottom != blank %}
+                                        <span>{{ section.settings.offer_badge_bottom }}</span>
+                                    {% endif %}
+                                </div>
+                            </div>
+                        {% endif %}
+                        <ul>
+                            {% for block in section.blocks %}
+                                <li {{ block.shopify_attributes }}>
+                                    {% capture bundle_image %}
+                                        {% if block.settings.image != blank %}
+                                            {{ block.settings.image | image_url: width: 1140 | image_tag: loading: 'lazy', widths: '380, 570, 760, 1140', sizes: '(min-width: 992px) 30vw, 50vw' }}
+                                        {% elsif block.settings.image_url != blank %}
+                                            <img src="{{ block.settings.image_url }}" alt="{{ block.settings.alt | escape }}" loading="lazy" />
+                                        {% endif %}
+                                    {% endcapture %}
+                                    {% if block.settings.url != blank %}
+                                        <a href="{{ block.settings.url }}">{{ bundle_image }}</a>
+                                    {% else %}
+                                        {{ bundle_image }}
+                                    {% endif %}
+                                </li>
+                            {% endfor %}
+                        </ul>
+                    </div>
+                {% endif %}
+                {% if section.settings.pill_text != blank %}
+                    <div class="e-pill-save">{{ section.settings.pill_text }}</div>
+                {% endif %}
+                {{ section.settings.text | replace: '[ribbon_icon]', '<i class="e-icon e-icon-ribbon"></i>' | replace: '[span]', '<span>' | replace: '[/span]', '</span>' }}
+                {% if section.settings.button_label != blank and section.settings.button_url != blank %}
+                    <a class="btn {% if section.settings.modifier == 'bf-bundles' %}btn--primary-white{% else %}btn--primary{% endif %}" href="{{ section.settings.button_url }}">{{ section.settings.button_label }}</a>
+                {% endif %}
+            </article>
+        </div>
+        {% if section.settings.gift_image != blank %}
+            <div class="free-gift">
+                {% if section.settings.badge_text != blank %}
+                    <div class="e-pill-badge e-pill-badge--fill">{{ section.settings.badge_text }}</div>
+                {% endif %}
+                {% if section.settings.price != blank %}
+                    <div class="e-pill-badge e-pill-badge--ghost">{{ section.settings.price }}</div>
+                {% endif %}
+                <img loading="lazy" src="{{ section.settings.gift_image | image_url }}" alt="{{ section.settings.gift_image.alt | escape }}" />
+                {{ section.settings.gift_text }}
+            </div>
+        {% endif %}
     {% endif %}
 </section>
 <!-- PROMO STRIP END -->
@@ -131,6 +165,10 @@
                 {
                     "value": "bf-bundles",
                     "label": "t:sections.n_promo-strip.settings.modifier-options.bf-bundles"
+                },
+                {
+                    "value": "mi-hair",
+                    "label": "t:sections.n_promo-strip.settings.modifier-options.mi-hair"
                 }
             ]
         },
