@@ -39,69 +39,6 @@
         "button_url": "/pages/exclusive-holiday-bundle-deal-new"
       }
     },
-    "n_across_image_banner_Bv7sLx": {
-      "type": "n_across-image-banner",
-      "blocks": {
-        "stars_image_Qn4wPe": {
-          "type": "stars_image",
-          "settings": {
-            "image_url": "https://qureskincaredns-stable.com/assets/images/bf-26/bf-sale-label.webp",
-            "image_alt": "Black Friday Sale"
-          }
-        }
-      },
-      "block_order": [
-        "stars_image_Qn4wPe"
-      ],
-      "disabled": true,
-      "name": "t:sections.n_across-image-banner.name",
-      "settings": {
-        "use_own_file": false,
-        "modifier": "bf-video",
-        "rating": "",
-        "rating_text": "",
-        "heading": "<h1>Save Up to [span]72%[/span]</h1>",
-        "text": "<p>The same science-backed rituals, at the best price of the year.</p>",
-        "sub_text": "",
-        "video_url": "https://qureskincaredns-stable.com/sections/across-image-banner/images/bf-best-sellers.mp4",
-        "button_label": "Shop Best Sellers",
-        "button_label_mobile": "",
-        "button_url": "shopify://collections/all-products"
-      }
-    },
-    "n_across_image_banner_Kd7pRw": {
-      "type": "n_across-image-banner",
-      "blocks": {
-        "stars_image_Yt3mQz": {
-          "type": "stars_image",
-          "settings": {
-            "image": "shopify://shop_images/bf-bundles-label.webp",
-            "image_url": "",
-            "image_alt": ""
-          }
-        }
-      },
-      "block_order": [
-        "stars_image_Yt3mQz"
-      ],
-      "disabled": true,
-      "name": "t:sections.n_across-image-banner.name",
-      "settings": {
-        "use_own_file": false,
-        "modifier": "bf",
-        "rating": "",
-        "rating_text": "",
-        "heading": "<h1>Save Up to [span]60%[/span]</h1>",
-        "text": "<p>Your favourite skincare. Perfectly bundled together.</p>",
-        "sub_text": "",
-        "image": "shopify://shop_images/bf-home.webp",
-        "image_mobile": "shopify://shop_images/bf-home-mob.webp",
-        "video_url": "",
-        "button_label": "Shop Bundles Now",
-        "button_label_mobile": "",
-        "button_url": "/pages/exclusive-holiday-bundle-deal-new"
-      }
-    },
     "n_across_image_banner_TNGNLJ": {
       "type": "n_across-image-banner",
       "disabled": true,
@@ -187,56 +124,6 @@
       "settings": {
         "use_own_file": false,
         "heading": "<h2>Get the Qure</h2>"
-      }
-    },
-    "n_promo_strip_bfB7nd": {
-      "type": "n_promo-strip",
-      "blocks": {
-        "bundle_bf1Qx": {
-          "type": "bundle",
-          "settings": {
-            "image_url": "https://qureskincaredns-stable.com/sections/promo-strip/images/bf-bundle-1.webp",
-            "alt": "Black Friday bundle",
-            "url": "/pages/exclusive-holiday-bundle-deal-new"
-          }
-        },
-        "bundle_bf2Qx": {
-          "type": "bundle",
-          "settings": {
-            "image_url": "https://qureskincaredns-stable.com/sections/promo-strip/images/bf-bundle-2.webp",
-            "alt": "Black Friday bundle",
-            "url": "/pages/exclusive-holiday-bundle-deal-new"
-          }
-        },
-        "bundle_bf3Qx": {
-          "type": "bundle",
-          "settings": {
-            "image_url": "https://qureskincaredns-stable.com/sections/promo-strip/images/bf-bundle-3.webp",
-            "alt": "Black Friday bundle",
-            "url": "/pages/exclusive-holiday-bundle-deal-new"
-          }
-        }
-      },
-      "block_order": [
-        "bundle_bf1Qx",
-        "bundle_bf2Qx",
-        "bundle_bf3Qx"
-      ],
-      "disabled": true,
-      "name": "t:sections.n_promo-strip.name",
-      "settings": {
-        "modifier": "bf-bundles",
-        "pill_text": "",
-        "text": "<h3>Bundles [span]60%[/span]</h3><p>Your Favorite Products, Perfectly Bundled</p>",
-        "button_label": "Shop Bundles Now",
-        "button_url": "/pages/exclusive-holiday-bundle-deal-new",
-        "video_url": "",
-        "badge_text": "",
-        "price": "",
-        "gift_text": "",
-        "offer_badge_top": "Up to",
-        "offer_badge_value": "60%",
-        "offer_badge_bottom": "Off"
       }
     },
     "n_promo_strip_Hx7cVq": {
@@ -663,11 +550,8 @@
   },
   "order": [
     "n_across_image_banner_Hl26Bd",
-    "n_across_image_banner_Bv7sLx",
-    "n_across_image_banner_Kd7pRw",
     "n_across_image_banner_TNGNLJ",
     "n_top_products_Qr7mXa",
-    "n_promo_strip_bfB7nd",
     "n_promo_strip_Hx7cVq",
     "n_mi_buy_Lp3dWc",
     "n_trusted_reviews_ecfpDp",
