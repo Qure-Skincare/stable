@@ -261,6 +261,7 @@
         },
         "product_kdED87": {
           "type": "product",
+          "disabled": true,
           "settings": {
             "product": "qure-gift-card",
             "product_variant_id": 51863136534767,
