@@ -1493,6 +1493,7 @@
         },
         "disclaimer_tWGriF": {
           "type": "disclaimer",
+          "disabled": true,
           "settings": {
             "text": "*Based on laboratory testing under controlled conditions. Performance may vary depending on water quality and usage."
           }
