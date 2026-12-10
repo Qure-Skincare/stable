@@ -667,6 +667,7 @@
         "heading": "",
         "disclaimer": "",
         "text": "<h2>Results you’ll see with your own eyes</h2>",
+        "heading_mobile": "",
         "button_label": "",
         "button_url": ""
       }
@@ -851,7 +852,7 @@
             "text": "The Q-Rejuvalight Pro LED mask uses 5 light wavelengths and two modes for customizable skincare. Our FDA-cleared device targets your skin's needs.",
             "image": "shopify://shop_images/mask_breakout.webp",
             "sub_heading": "<h6>Skin Clearing Mode</h6>",
-            "sub_text": "<p>Our Skin Clearing Mode combines blue and red light wavelengths. Blue (415 nm) helps with mild-to-moderate acne, while red (630 nm) helps calm and soothe the appearance of irritated skin.</p><p>Together, these wavelengths help improve the appearance of breakouts, support clearer-looking skin, and promote a balanced, healthier-looking complexion.</p>",
+            "sub_text": "<p>Our Skin Clearing Mode combines blue and red light wavelengths. Blue (415 nm) helps with mild-to-moderate acne, while Red (630 nm) helps calm and soothe the appearance of irritated skin.</p><p>Together, these wavelengths help improve the appearance of breakouts, support clearer-looking skin, and promote a balanced, healthier-looking complexion.</p>",
             "color_1": "#2b5aa2",
             "color_text_1": "<p>Blue <strong>(415 nm)</strong></p>",
             "color_2": "#f5181e",
