@@ -20,15 +20,15 @@
           "type": "description-collapsed",
           "settings": {
             "title_1": "Powered by hypochlorous acid (HOCl)",
-            "text_1": "<p>Powered by hypochlorous acid (HOCl) HOCl is a naturally-occurring, skin-compatible molecule widely recognized in skincare for its gentle, balancing properties — including supporting skin that's exposed to everyday bacteria and environmental buildup.</p>",
+            "text_1": "<p>HOCl is a naturally-occurring, skin-compatible molecule widely recognized in skincare for its gentle, balancing properties — including supporting skin that's exposed to everyday bacteria and environmental buildup.</p>",
             "title_2": "Helps calm the look and feel of stressed skin",
-            "text_2": "<p>Helps calm the look and feel of stressed skin Dermal Mist helps calm the look and feel of stressed skin and support a fresh, balanced complexion — without irritation.</p>",
+            "text_2": "<p>Dermal Mist helps calm the look and feel of stressed skin and support a fresh, balanced complexion — without irritation.</p>",
             "title_3": "Supports a fresh, balanced complexion",
-            "text_3": "<p>Supports a fresh, balanced complexion Perfect for skin that experiences breakouts, visible redness, or post-treatment sensitivity, this lightweight mist helps soothe the look of skin and protect against everyday environmental stressors.</p>",
+            "text_3": "<p>Perfect for skin that experiences breakouts, visible redness, or post-treatment sensitivity, this lightweight mist helps soothe the look of skin and protect against everyday environmental stressors.</p>",
             "title_4": "Protects against everyday environmental stressors",
-            "text_4": "<p>Protects against everyday environmental stressors A no-rinse refresher that helps skin feel more resilient and balanced, whether it's post-workout, post-treatment, or just a stressful day.</p>",
+            "text_4": "<p>A no-rinse refresher that helps skin feel more resilient and balanced, whether it's post-workout, post-treatment, or just a stressful day.</p>",
             "title_5": "Fragrance-free, non-drying, gentle anytime",
-            "text_5": "<p>Fragrance-free, non-drying, gentle anytime It's fragrance-free, non-drying, and gentle enough to use anytime, anywhere, even over makeup.</p>",
+            "text_5": "<p>It's fragrance-free, non-drying, and gentle enough to use anytime, anywhere, even over makeup.</p>",
             "line": true
           }
         },
@@ -1064,23 +1064,6 @@
     },
     "17574126382ef36ccf": {
       "type": "apps",
-      "blocks": {
-        "stamped_reviews_main_widget_zxTJa8": {
-          "type": "shopify://apps/stamped-reviews/blocks/main-widget/a103faaf-2125-4b0e-89fa-de5149736723",
-          "settings": {
-            "animation": true,
-            "tags_exclude": "",
-            "tags_include": "",
-            "search": "",
-            "linkify": true,
-            "use_metafields": false,
-            "sku_tagtype": "sku"
-          }
-        }
-      },
-      "block_order": [
-        "stamped_reviews_main_widget_zxTJa8"
-      ],
       "disabled": true,
       "settings": {}
     },
