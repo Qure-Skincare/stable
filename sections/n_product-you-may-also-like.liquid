@@ -79,9 +79,9 @@
                         <div class="c-product-tile__price">
                             <div class="e-price e-price--strikethrough-old">
                                 <div class="e-price__main">
-                                    <div class="e-price__current">{{ product_sale_price }}</div>
+                                    <div class="e-price__current igPrice" data-product-id="{{ product_id }}" data-variant-id="{{ product_variant_id }}">{{ product_sale_price }}</div>
                                     {% if product_price_compare_original > product_price_original %}
-                                        <div class="e-price__old">{{ product_before_price }}</div>
+                                        <div class="e-price__old igComparePrice" data-product-id="{{ product_id }}" data-variant-id="{{ product_variant_id }}">{{ product_before_price }}</div>
                                     {% endif %}
                                 </div>
                             </div>

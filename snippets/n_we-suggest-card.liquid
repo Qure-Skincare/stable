@@ -55,7 +55,7 @@
   <div class="c-suggest-card__price">
     <div class="e-price">
       <div class="e-price__main">
-        <div class="e-price__current">
+        <div class="e-price__current igPrice" data-product-id="{{ product_id }}" data-variant-id="{{ product_variant_id }}">
           {% if product_sale_price != blank %}
             {{ product_sale_price }}
           {% endif %}
@@ -129,7 +129,7 @@
       <div class="c-suggest-card__price">
         <div class="e-price">
           <div class="e-price__main">
-            <div class="e-price__current">
+            <div class="e-price__current igPrice" data-product-id="{{ product_id }}" data-variant-id="{{ product_variant_id }}">
               {% if product_sale_price != blank %}
                 {{ product_sale_price }}
               {% endif %}
