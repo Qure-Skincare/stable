@@ -66,6 +66,6 @@
     </div>
 </div>
 <div class="c-bundle-card__amount">
-    <div class="c-bundle-card__amount-total">Total value {{ product_before_price }}</div>
-    <div class="c-bundle-card__amount-current">Only {{ product_sale_price }}</div>
+    <div class="c-bundle-card__amount-total">Total value <span class="igComparePrice" data-variant-id="{{ product_variant_id }}">{{ product_before_price }}</span></div>
+    <div class="c-bundle-card__amount-current">Only <span class="igPrice" data-variant-id="{{ product_variant_id }}">{{ product_sale_price }}</span></div>
 </div>
