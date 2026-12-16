@@ -18,32 +18,32 @@
       "blocks": {
         "product_otp_6m_aio": {
           "settings": {
-            "soldout": false
+            "soldout": true
           }
         },
         "product_otp_4m_aio": {
           "settings": {
-            "soldout": false
+            "soldout": true
           }
         },
         "product_otp_2m_aio": {
           "settings": {
-            "soldout": false
+            "soldout": true
           }
         },
         "product_sub_6m_aio": {
           "settings": {
-            "soldout": false
+            "soldout": true
           }
         },
         "product_sub_4m_aio": {
           "settings": {
-            "soldout": false
+            "soldout": true
           }
         },
         "product_sub_2m_aio": {
           "settings": {
-            "soldout": false
+            "soldout": true
           }
         }
       }
