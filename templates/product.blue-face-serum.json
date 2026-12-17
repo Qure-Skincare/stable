@@ -818,6 +818,14 @@
         "quote": "30-Day Money-Back Guarantee • Free US Shipping"
       }
     },
+    "n_yotpo_reviews_UFM3Ri": {
+      "type": "n_yotpo-reviews",
+      "name": "t:sections.n_yotpo-reviews.name",
+      "settings": {
+        "product": "blue-face-serum",
+        "instance_id": "1386845"
+      }
+    },
     "n_faq_blue_face_serum": {
       "type": "n_faq",
       "blocks": {
@@ -945,6 +953,7 @@
     "n_across_image_banner_blue_face_serum",
     "n_base_section_refill_blue_face_serum",
     "n_page_microinfusion_complete_system_blue_face_serum",
+    "n_yotpo_reviews_UFM3Ri",
     "n_faq_blue_face_serum",
     "sticky_cta_blue_face_serum"
   ]
