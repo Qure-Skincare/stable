@@ -26,11 +26,16 @@
       "settings": {
         "use_own_file": false,
         "modifier": "hero",
+        "rating": "",
+        "rating_text": "",
         "heading": "<h1>500K+ Happy Customers</h1>",
         "text": "",
+        "sub_text": "",
         "image": "shopify://shop_images/customer_reviews_banner.webp",
         "image_mobile": "shopify://shop_images/customer_reviews_banner_mob.webp",
+        "video_url": "",
         "button_label": "",
+        "button_label_mobile": "",
         "button_url": ""
       }
     },
@@ -161,7 +166,8 @@
       "name": "t:sections.n_video-slider.name",
       "settings": {
         "use_own_file": false,
-        "modifier": "none"
+        "modifier": "none",
+        "text": ""
       }
     },
     "n_results_comparison_slider_NENwHd": {
@@ -202,12 +208,21 @@
         "use_own_file": false,
         "heading": "<h2>Clinically proven results you can see</h2>"
       }
+    },
+    "n_yotpo_reviews_ERB3hF": {
+      "type": "n_yotpo-reviews",
+      "name": "t:sections.n_yotpo-reviews.name",
+      "settings": {
+        "product": "6-month-micro-infusion-for-wrinkles-dark-spots",
+        "instance_id": "1386845"
+      }
     }
   },
   "order": [
     "n_across_image_banner_HVXdy7",
     "n_pills_navigation_igpcBi",
     "n_video_slider_Dip3aR",
-    "n_results_comparison_slider_NENwHd"
+    "n_results_comparison_slider_NENwHd",
+    "n_yotpo_reviews_ERB3hF"
   ]
 }
