@@ -226,5 +226,21 @@
         "info": "Enable or disable the test feature."
       }
     ]
+  },
+  {
+    "name": "Funnel Redirect",
+    "settings": [
+      {
+        "type": "range",
+        "id": "mi_redirect_percent",
+        "label": "Visitors sent to mi.qureskincare.com",
+        "min": 0,
+        "max": 100,
+        "step": 1,
+        "unit": "%",
+        "default": 0,
+        "info": "0 turns the redirect off. Each visitor keeps their side (cookie qure_mi_bucket, 1 year) while the percentage stays the same. Link parameters and the original referrer are kept; mi_split=1 is added to mark redirected visitors."
+      }
+    ]
   }
 ]
