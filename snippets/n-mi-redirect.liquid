@@ -1,0 +1,68 @@
+{% doc %}
+  Sends a share of visitors from qureskincare.com to the same URL on mi.qureskincare.com and
+  keeps the referrer they arrived with.
+
+  The share is the theme setting "mi.qureskincare.com redirect" (settings.mi_redirect_percent).
+  0 turns it off: the snippet outputs nothing. Nothing runs in the theme editor.
+
+  qureskincare.com / www.qureskincare.com: a visitor gets a random bucket 0-99 once, kept for a
+  year in the qure_mi_bucket cookie on .qureskincare.com, and goes to mi when the bucket is below
+  the percentage. So each visitor stays on one side while the percentage stays the same; raising
+  it only moves part of the main-site group to mi. Path, query string and hash are kept, and
+  mi_split=1 is added to the query string, so analytics on mi can tell redirected visitors from
+  mi's own traffic (filter landing pages by mi_split=1). Bots,
+  Googlebot included, are treated like any other visitor.
+
+  mi.qureskincare.com runs this same theme. There the snippet never redirects: it takes the
+  referrer the main site saved in the qure_mi_ref cookie just before the redirect and returns
+  it from document.referrer, so analytics see the real source (search, ad, direct) instead of
+  qureskincare.com. The host is checked in the browser, not with request.host, because mi is
+  served through a proxy.
+
+  Render it at the very top of <head>, before content_for_header and every pixel.
+
+  @example
+  {% render 'n-mi-redirect' %}
+{% enddoc %}
+
+{%- liquid
+  assign mi_percent = settings.mi_redirect_percent | default: 0
+  assign mi_enabled = false
+  if mi_percent > 0
+    unless request.design_mode or request.visual_preview_mode
+      assign mi_enabled = true
+    endunless
+  endif
+-%}
+
+{%- if mi_enabled -%}
+  <script class="__init">
+    (function () {
+      var percent = {{ mi_percent | json }};
+      var cookie = '; domain=.qureskincare.com; path=/; SameSite=Lax; Secure';
+      var host = location.hostname;
+
+      if (host === 'mi.qureskincare.com') {
+        var saved = document.cookie.match(/(?:^|; )qure_mi_ref=([^;]*)/);
+        if (!saved) return;
+        document.cookie = 'qure_mi_ref=; max-age=0' + cookie;
+        if (document.referrer && !/^https:\/\/(www\.)?qureskincare\.com\//.test(document.referrer)) return;
+        try {
+          var referrer = decodeURIComponent(saved[1]);
+          Object.defineProperty(document, 'referrer', { configurable: true, get: function () { return referrer; } });
+        } catch (e) {}
+        return;
+      }
+
+      if (host !== 'qureskincare.com' && host !== 'www.qureskincare.com') return;
+      var match = document.cookie.match(/(?:^|; )qure_mi_bucket=(\d{1,2})(?:;|$)/);
+      var bucket = match ? Number(match[1]) : Math.floor(Math.random() * 100);
+      if (!match) document.cookie = 'qure_mi_bucket=' + bucket + '; max-age=31536000' + cookie;
+      if (bucket >= percent) return;
+      document.cookie = 'qure_mi_ref=' + encodeURIComponent(document.referrer) + '; max-age=60' + cookie;
+      var search = location.search;
+      if (!/[?&]mi_split=/.test(search)) search += (search ? '&' : '?') + 'mi_split=1';
+      location.replace('https://mi.qureskincare.com' + location.pathname + search + location.hash);
+    })();
+  </script>
+{%- endif -%}
