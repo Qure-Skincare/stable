@@ -12,5 +12,11 @@
     "market": "us"
   },
   "parent": "n-footer-group.json",
-  "sections": {}
+  "sections": {
+    "footer-gdpr": {
+      "disabled": true,
+      "settings": {},
+      "blocks": {}
+    }
+  }
 }

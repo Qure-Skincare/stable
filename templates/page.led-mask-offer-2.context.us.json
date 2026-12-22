@@ -12,5 +12,22 @@
     "market": "us"
   },
   "parent": "page.led-mask-offer-2.json",
-  "sections": {}
+  "sections": {
+    "page_header_6BFNQx": {
+      "settings": {
+        "reserved": true,
+        "button-label": "Reserve Now & Save 50%"
+      },
+      "blocks": {
+        "nextships_4QXeV7": {
+          "disabled": false,
+          "settings": {
+            "date": "20th January",
+            "date_soldout": "18th December",
+            "date_reserved": "22nd December"
+          }
+        }
+      }
+    }
+  }
 }
