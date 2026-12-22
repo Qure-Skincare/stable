@@ -12,5 +12,22 @@
     "market": "us"
   },
   "parent": "product.neck-decolletage-led.json",
-  "sections": {}
+  "sections": {
+    "product_header_KpLxTq": {
+      "settings": {
+        "reserved": true
+      },
+      "blocks": {
+        "nextships_BtDkBp": {
+          "disabled": false,
+          "settings": {
+            "date": "20th January",
+            "date_soldout": "7th December",
+            "date_reserved": "22nd December",
+            "percent": 47
+          }
+        }
+      }
+    }
+  }
 }
