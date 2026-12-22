@@ -12,5 +12,31 @@
     "market": "us"
   },
   "parent": "page.exclusive-holiday-bundle.json",
-  "sections": {}
+  "sections": {
+    "purchase_form_bundle_v2": {
+      "settings": {},
+      "blocks": {
+        "product_KKbDAE": {
+          "settings": {
+            "soldout": true
+          }
+        },
+        "product_gia3hC": {
+          "settings": {
+            "soldout": true
+          }
+        },
+        "product_xJpDep": {
+          "settings": {
+            "soldout": true
+          }
+        },
+        "product_xwqzya": {
+          "settings": {
+            "soldout": true
+          }
+        }
+      }
+    }
+  }
 }
