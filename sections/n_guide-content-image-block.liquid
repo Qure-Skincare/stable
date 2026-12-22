@@ -49,27 +49,37 @@
                     {% endfor %}
 
                     {% assign zone_blocks = section.blocks | where: 'type', 'zone' %}
-                    {% if zone_blocks.size > 0 %}
+                    {% assign zones_diagram_blocks = section.blocks | where: 'type', 'zones_diagram' %}
+                    {% if zone_blocks.size > 0 or zones_diagram_blocks.size > 0 %}
                         <div class="guide-where">
                             {% for block in section.blocks %}
                                 {% if block.type == 'zones_text' and block.settings.text != blank %}
                                     <div class="guide-where__text">
-                                        {{ block.settings.text }}
+                                        {{ block.settings.text | replace: '<p>[list]</p>', '<div class="guide-where__list">' | replace: '<p>[/list]</p>', '</div>' }}
                                     </div>
                                 {% endif %}
                             {% endfor %}
-                            <ul class="guide-where__zones">
-                                {% for block in zone_blocks %}
-                                    <li {{ block.shopify_attributes }}>
-                                        {% if block.settings.image != blank %}
-                                            <img loading="lazy" src="{{ block.settings.image | image_url: width: 202 }}" alt="{{ block.settings.image.alt | escape }}" width="101" height="101" />
-                                        {% endif %}
-                                        {% if block.settings.label != blank %}
-                                            <span>{{ block.settings.label }}</span>
-                                        {% endif %}
-                                    </li>
-                                {% endfor %}
-                            </ul>
+                            {% if zone_blocks.size > 0 %}
+                                <ul class="guide-where__zones">
+                                    {% for block in zone_blocks %}
+                                        <li {{ block.shopify_attributes }}>
+                                            {% if block.settings.image != blank %}
+                                                <img loading="lazy" src="{{ block.settings.image | image_url: width: 202 }}" alt="{{ block.settings.image.alt | escape }}" width="101" height="101" />
+                                            {% endif %}
+                                            {% if block.settings.label != blank %}
+                                                <span>{{ block.settings.label }}</span>
+                                            {% endif %}
+                                        </li>
+                                    {% endfor %}
+                                </ul>
+                            {% endif %}
+                            {% for block in zones_diagram_blocks %}
+                                {% if block.settings.image != blank %}
+                                    <picture class="guide-where__diagram" {{ block.shopify_attributes }}>
+                                        <img loading="lazy" src="{{ block.settings.image | image_url }}" alt="{{ block.settings.image.alt | escape }}" width="{{ block.settings.image.width }}" height="{{ block.settings.image.height }}" />
+                                    </picture>
+                                {% endif %}
+                            {% endfor %}
                             {% unless quote_content_is_shown %}
                                 {{ quote_content }}
                             {% endunless %}
@@ -95,6 +105,17 @@
                         {% endif %}
                     {% endif %}
                 {% endfor %}
+                {% assign popup_blocks = section.blocks | where: 'type', 'popup' %}
+                {% if popup_blocks.size > 0 %}
+                    {% assign has_popup = true %}
+                {% endif %}
+                {% assign use_dialog = false %}
+                {% if has_popup %}
+                    {% if has_left_position == false or popup_blocks.size == 1 %}
+                        {% assign use_dialog = true %}
+                    {% endif %}
+                {% endif %}
+
                 {% if has_image_with_text %}
                     {% if has_bottom_position %}
                         <ul class="treatment-modes-list">
@@ -134,7 +155,11 @@
                             {% for block in section.blocks %}
                                 {% if block.type == 'popup_header' %}
                                     {% if block.settings.heading != blank %}
-                                        <a href="#" data-bs-toggle="modal" data-bs-target="#serum-ingredients-popup"><span>{{ block.settings.heading }}</span> <i class="e-icon e-icon-plus"></i></a>
+                                        {% if use_dialog %}
+                                            <a href="javascript:;" onclick="serumIngredientsPopup.showModal()"><span>{{ block.settings.heading }}</span> <i class="e-icon e-icon-plus"></i></a>
+                                        {% else %}
+                                            <a href="#" data-bs-toggle="modal" data-bs-target="#serum-ingredients-popup"><span>{{ block.settings.heading }}</span> <i class="e-icon e-icon-plus"></i></a>
+                                        {% endif %}
                                     {% endif %}
                                 {% endif %}
                             {% endfor %}
@@ -159,12 +184,6 @@
                     {% endif %}
                 {% endif %}
                 
-                {% for block in section.blocks %}
-                    {% if block.type == 'popup' %}
-                        {% assign has_popup = true %}
-                    {% endif %}
-                {% endfor %}
-
                 {% if has_popup and has_left_position == false %}
                     <div class="serum-ingredients-list">
                         {% for block in section.blocks %}
@@ -173,6 +192,9 @@
                             {% endif %}
                         {% endfor %}
                     </div>
+                {% endif %}
+
+                {% if use_dialog %}
                     <dialog class="c-dialog" id="serumIngredientsPopup">
                         <div class="c-dialog__content">
                             <div class="serum-ingredients-details">
@@ -481,6 +503,18 @@
                     "type": "text",
                     "id": "label",
                     "label": "t:common.label-text"
+                }
+            ]
+        },
+        {
+            "type": "zones_diagram",
+            "name": "t:common.zones-diagram",
+            "limit": 1,
+            "settings": [
+                {
+                    "type": "image_picker",
+                    "id": "image",
+                    "label": "t:common.image"
                 }
             ]
         }

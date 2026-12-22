@@ -1,0 +1,564 @@
+{
+  "sections": {
+    "banner": {
+      "type": "n_across-image-banner",
+      "blocks": {
+        "image_device": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/mi-pro-guide-device.webp"
+          }
+        }
+      },
+      "block_order": [
+        "image_device"
+      ],
+      "settings": {
+        "use_own_file": false,
+        "modifier": "hero_reverse",
+        "rating": "",
+        "rating_text": "",
+        "heading": "<h1>Micro-Infusion Pro User Guide</h1>",
+        "text": "<h6>IMPORTANT NOTICE:</h6><p>Please read this guideline carefully before proceeding with Micro-Infusion Pro treatment.</p>",
+        "sub_text": "",
+        "image": "shopify://shop_images/mi-pro-guide-banner.webp",
+        "image_mobile": "shopify://shop_images/mi-pro-guide-banner-mob.webp",
+        "video_url": "",
+        "button_label": "",
+        "button_label_mobile": "",
+        "button_url": ""
+      }
+    },
+    "intro": {
+      "type": "n_intro",
+      "settings": {
+        "use_own_file": false,
+        "modifier": "none",
+        "text": "<p><strong>Your Qure™ Micro-Infusion Pro</strong> combines precision micro-stamping and serum infusion in one ready-to-use device.</p><p>This guide will walk you through each step so you can perform your treatment safely and confidently.</p>"
+      }
+    },
+    "menu": {
+      "type": "n_guide-menu",
+      "blocks": {
+        "menu_item_1": {
+          "type": "menu_item",
+          "settings": {
+            "item": "Before Your Treatment",
+            "must_read": false
+          }
+        },
+        "menu_item_2": {
+          "type": "menu_item",
+          "settings": {
+            "item": "Quick Start Guide",
+            "must_read": false
+          }
+        },
+        "menu_item_3": {
+          "type": "menu_item",
+          "settings": {
+            "item": "Post-Treatment Care & Tips",
+            "must_read": false
+          }
+        },
+        "menu_item_4": {
+          "type": "menu_item",
+          "settings": {
+            "item": "Learn About Your Device",
+            "must_read": false
+          }
+        },
+        "menu_item_5": {
+          "type": "menu_item",
+          "settings": {
+            "item": "Serum Ingredients & Information",
+            "must_read": false
+          }
+        },
+        "menu_item_6": {
+          "type": "menu_item",
+          "settings": {
+            "item": "Where To Use",
+            "must_read": false
+          }
+        },
+        "menu_item_7": {
+          "type": "menu_item",
+          "settings": {
+            "item": "Schedule & Set Reminders",
+            "must_read": false
+          }
+        },
+        "menu_item_8": {
+          "type": "menu_item",
+          "settings": {
+            "item": "Safety Precautions",
+            "must_read": false
+          }
+        },
+        "menu_item_9": {
+          "type": "menu_item",
+          "settings": {
+            "item": "FAQs",
+            "must_read": false
+          }
+        }
+      },
+      "block_order": [
+        "menu_item_1",
+        "menu_item_2",
+        "menu_item_3",
+        "menu_item_4",
+        "menu_item_5",
+        "menu_item_6",
+        "menu_item_7",
+        "menu_item_8",
+        "menu_item_9"
+      ],
+      "settings": {
+        "use_own_file": false
+      }
+    },
+    "before_treatment": {
+      "type": "n_guide-content",
+      "blocks": {
+        "quote_numbing": {
+          "type": "quote",
+          "settings": {
+            "style": "red",
+            "text": "<p><strong>Numbing Cream</strong><br/>We do not recommend using numbing cream before or during Micro-Infusion Pro.</p><p>If treatment feels uncomfortable, use lighter, gentler stamping motions and avoid excessive pressure.</p><p>Stop treatment if discomfort continues.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "quote_numbing"
+      ],
+      "settings": {
+        "use_own_file": false,
+        "active": true,
+        "must_read": false,
+        "heading": "Before Your Treatment",
+        "text": "<h2>Before Your Treatment</h2><p>For at least 48 hours before treatment, avoid:</p><ul><li>Retinoids</li><li>AHAs, BHAs and PHAs</li><li>Vitamin C</li><li>Alcohol-based toners</li><li>Fragrance-heavy skincare</li><li>Steam rooms</li><li>Hot showers</li><li>Excessive sweating</li></ul><p>We recommend performing your treatment <strong>at night.</strong> This allows the serum to remain on your skin overnight, gives your skin time to recover, and helps minimize immediate sun exposure after treatment.</p><p>Treatment should always be performed on <strong>clean, completely dry skin.</strong></p><p>[quote_1]</p>",
+        "slides_per_view": ""
+      }
+    },
+    "quick_start": {
+      "type": "n_guide-content-step",
+      "blocks": {
+        "step_1": {
+          "type": "step_by_step",
+          "settings": {
+            "modifier": "text_with_image",
+            "image": "shopify://shop_images/mi-pro-guide-step-1.webp",
+            "image_mobile": "shopify://shop_images/mi-pro-guide-step-1-mob.webp",
+            "text": "<h6>Step 1 [small]Remove from packaging[/small]</h6><p>Remove the device from its sterile packaging and take off the protective cap.</p><p><strong>No setup required.</strong> The needle head and serum vial are already integrated into your Micro-Infusion Pro.</p>"
+          }
+        },
+        "step_2": {
+          "type": "step_by_step",
+          "settings": {
+            "modifier": "text_with_image",
+            "image": "shopify://shop_images/mi-pro-guide-step-2.webp",
+            "image_mobile": "shopify://shop_images/mi-pro-guide-step-2-mob.webp",
+            "text": "<h6>Step 2 [small]Begin the treatment[/small]</h6><p>Place the device straight against your skin and gently press straight down to begin.</p><p><strong>It may take several presses before serum begins to dispense. This is completely normal and does not mean your device is faulty.</strong></p><p>Micro-Infusion Pro uses an airless pump system that activates as you begin stamping. Continue gently stamping until serum begins to appear around the needle head.</p><p>If serum flow appears slow, continue stamping gently.<br/><strong>Do not shake the device or apply excessive pressure to make the serum flow.</strong></p>"
+          }
+        },
+        "step_3": {
+          "type": "step_by_step",
+          "settings": {
+            "modifier": "text_with_image",
+            "image": "shopify://shop_images/mi-pro-guide-step-3.webp",
+            "image_mobile": "shopify://shop_images/mi-pro-guide-step-3-mob.webp",
+            "text": "<h6>Step 3 [small]Stamp the face & neck[/small]</h6><p>Start at the centre of the face and work outward.</p><p>Stamp straight down using gentle pressure, then lift before moving to the next area. <strong>Do not drag or slide the device across the skin.</strong></p><p>Overlap each stamp by approximately 50% for even coverage and work systematically across the face and neck.</p><p>Complete <strong>2–3 stamping passes across the entire face and neck.</strong><br/>Avoid stamping directly over active breakouts, broken skin or irritated areas. Use lighter pressure around more sensitive areas.</p>"
+          }
+        },
+        "step_4": {
+          "type": "step_by_step",
+          "settings": {
+            "modifier": "text_with_image",
+            "image": "shopify://shop_images/mi-pro-guide-step-4.webp",
+            "image_mobile": "shopify://shop_images/mi-pro-guide-step-4-mob.webp",
+            "text": "<h6>Step 4 [small]Apply any remaining serum[/small]</h6><p>After completing 2–3 stamping passes:</p><ol><li>Place the protective cap back onto the needle head.</li><li>Carefully unscrew the needle head from the device.</li><li>Pour any remaining serum into clean hands.</li><li>Gently massage the serum into the face and neck.</li><li>Avoid applying the serum directly to the eyelids.</li><li>Leave on overnight.</li></ol>"
+          }
+        },
+        "step_5": {
+          "type": "step_by_step",
+          "settings": {
+            "modifier": "text_with_image",
+            "image": "shopify://shop_images/mi-pro-guide-step-5.webp",
+            "image_mobile": "shopify://shop_images/mi-pro-guide-step-5-mob.webp",
+            "text": "<h6>Step 5 [small]Dispose after use[/small]</h6><p>Micro-Infusion Pro is designed for <strong>one treatment only.</strong></p><p>Place the protective cap securely back onto the needle head and reattach it to the device so the complete device is back in one piece.</p><p>Place the entire used device into a sharps container and dispose of it according to your local sharps-disposal requirements.</p><p><strong>Do not place the used Micro-Infusion Pro in household waste or recycling. Never reuse the device or needle head.</strong></p>"
+          }
+        },
+        "wistia_how_to": {
+          "type": "wistia_video",
+          "settings": {
+            "desktop": true,
+            "mobile_after_text": false,
+            "mobile_before_text": true,
+            "wistia_url": "nx0f43ssef",
+            "image": "shopify://shop_images/mi-pro-guide-video-poster.webp",
+            "label_text": "Watch: How To Use"
+          }
+        },
+        "aftercare": {
+          "type": "aftercare",
+          "settings": {
+            "text": "<h6>After your treatment:</h6><ul><li>Leave the serum on overnight.</li><li>Do not wash your face.</li><li>Do not apply makeup.</li><li>Avoid touching your face with unclean hands.</li><li>Avoid direct sunlight.</li><li>Avoid excessive heat and sweating.</li></ul>"
+          }
+        }
+      },
+      "block_order": [
+        "step_1",
+        "step_2",
+        "step_3",
+        "step_4",
+        "step_5",
+        "wistia_how_to",
+        "aftercare"
+      ],
+      "settings": {
+        "use_own_file": false,
+        "active": false,
+        "must_read": false,
+        "heading": "Quick Start Guide",
+        "text": "<h2>Quick Start Guide</h2><p>Before your start</p><ul><li>Tie your hair back and away from your face.</li><li>Double cleanse to remove all traces of makeup, sunscreen and oils from skin.</li><li>Start with clean, completely dry skin.</li><li>Wash and sanitize your hands before handling the device.</li><li>Optional: Follow with Qure Dermal Mist as a final skin-cleansing step before treatment. Allow your skin to dry completely before beginning.</li></ul><p>[wistia_video]</p>"
+      }
+    },
+    "care_tips": {
+      "type": "n_guide-content",
+      "blocks": {
+        "quote_sheet_mask": {
+          "type": "quote",
+          "settings": {
+            "style": "blue",
+            "text": "<p>Apply the <a href=\"/products/recovery-sheet-mask\" title=\"Qure Recovery+ Sheet Mask\">Qure Recovery+ Sheet Mask</a> directly over your serum immediately after treatment. Leave on for 15–20 minutes, gently massage any remaining serum into the skin, and leave on overnight.</p>"
+          }
+        },
+        "quote_cleanser": {
+          "type": "quote",
+          "settings": {
+            "style": "blue",
+            "text": "<p>Use the <a href=\"/products/cleanser\" title=\"Qure Cleanser\">Qure Cleanser</a> the morning after treatment.<br/>Skin may be more delicate after Micro-Infusion, so use gentle cleansing rather than scrubbing.</p>"
+          }
+        },
+        "quote_led_mask": {
+          "type": "quote",
+          "settings": {
+            "style": "blue",
+            "text": "<p>Once your skin has been gently cleansed, you can use your<br/><a href=\"/products/q-rejuvalight-pro-facewear\" title=\"Q-Rejuvalight Pro LED Mask\">Q-Rejuvalight Pro LED Mask</a> as part of your recovery routine.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "quote_sheet_mask",
+        "quote_cleanser",
+        "quote_led_mask"
+      ],
+      "settings": {
+        "use_own_file": false,
+        "active": false,
+        "must_read": false,
+        "heading": "Post-Treatment Care & Tips",
+        "text": "<h2>Post-Treatment Care & Tips</h2><h6>Immediately after treatment.</h6><ul><li>Leave the serum on overnight.</li><li>Do not wash your face.</li><li>Do not apply makeup.</li><li>Avoid touching your face with unclean hands.</li><li>Avoid direct sunlight.</li><li>Avoid excessive heat and sweating.</li></ul><p>Mild redness, warmth or sensitivity may occur immediately after treatment and should gradually settle.</p><p>[quote_1]</p><h6>The morning after:</h6><ul><li>Cleanse gently.</li><li>Apply a gentle, hydrating moisturizer.</li><li>Apply SPF 50 to protect treated skin from sun exposure.</li></ul><p>[quote_2]</p><p>[hr]</p><h6>[trim]For the next 2-3 days:</h6><p>Continue using a gentle cleanser and moisturizer.</p><p>Avoid:</p><ul><li>AHAs, BHAs and PHAs</li><li>Retinoids</li><li>Vitamin C</li><li>Alcohol-based toners</li><li>Exfoliating skincare</li><li>Excessive sweating</li><li>Hot showers</li><li>Steam rooms</li><li>Saunas.</li></ul><p>[quote_3]</p><p>[hr]</p><h6>[trim]Day 4 and beyond:</h6><p>Gradually reintroduce your normal skincare routine, starting with mild, non-exfoliating products<br/>Continue using sunscreen daily as part of your regular skincare routine.</p>",
+        "slides_per_view": ""
+      }
+    },
+    "device": {
+      "type": "n_guide-content-image-block",
+      "blocks": {
+        "device_diagram": {
+          "type": "device",
+          "settings": {
+            "text": "<h6>It works in two ways:</h6><ol><li>With each stamp, the micro-needles create micro-channels in the outermost layer of the skin while serum is dispensed across the treatment area.</li><li>The integrated airless pump gradually dispenses serum during stamping, helping provide consistent serum distribution throughout your treatment.</li><li>Micro-Infusion Pro combines micro-stamping and serum infusion in one simple treatment.</li></ol>",
+            "image": "shopify://shop_images/mi-hair-guide-device-diagram.svg"
+          }
+        }
+      },
+      "block_order": [
+        "device_diagram"
+      ],
+      "settings": {
+        "use_own_file": false,
+        "active": false,
+        "must_read": false,
+        "heading": "Learn About Your Device",
+        "text": "<h2>Learn About Your Device</h2><p>Micro-Infusion Pro features <strong>0.5 mm, 24K gold-plated micro-needles</strong> combined with an integrated serum delivery system.</p><p>The needle head and serum vial come pre-attached in a single, ready-to-use device.</p><p><strong>There is nothing to assemble or fill before treatment.</strong></p>"
+      }
+    },
+    "serum": {
+      "type": "n_guide-content-image-block",
+      "blocks": {
+        "serum_wrinkles_dark_spots": {
+          "type": "image_with_text",
+          "settings": {
+            "image_position": "left",
+            "image": "shopify://shop_images/mi-pro-guide-serum-wrinkles-dark-spots.webp",
+            "text": "<p><strong>For Wrinkles and Dark Spots</strong></p><p>Smooths the look of fine lines, skin texture while fading dark spots.</p>"
+          }
+        },
+        "popup_header": {
+          "type": "popup_header",
+          "settings": {
+            "heading": "View full ingredient lists"
+          }
+        },
+        "popup_serum": {
+          "type": "popup",
+          "settings": {
+            "heading": "",
+            "text": "<p>Aqua, Propanediol, Glycerin, Niacinamide, Panthenol, Tranexamic Acid, Myrothamnus Flabellifolia Leaf/Stem Extract, Pentylene Glycol, Copper Tripeptide-1, Beta-Glucan, Chrysanthellum Indicum Extract, Ethylhexylglycerin, Ectoin, Sodium Hyaluronate, Allantoin, Hydroxyethylcellulose, Xanthan Gum, SH-Oligopeptide-1</p>"
+          }
+        },
+        "popup_quote": {
+          "type": "popup_quote",
+          "settings": {
+            "text": "<p>Please note that due to innovative updates and changing regulatory guidelines, the ingredient lists provided here may differ slightly from those on our packaging and distributor websites.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "serum_wrinkles_dark_spots",
+        "popup_header",
+        "popup_serum",
+        "popup_quote"
+      ],
+      "settings": {
+        "use_own_file": false,
+        "active": false,
+        "must_read": false,
+        "heading": "Serum Ingredients & Information",
+        "text": "<h2>Serum Ingredients & Information</h2><p>Only use <strong>Qure Micro-Infusion serums</strong> with Micro-Infusion Pro.</p><p>Qure Micro-Infusion serums are specifically tested with the device for the correct consistency and viscosity, as well as serum flow, needle-head compatibility and overall device performance.</p><p>Other serums have not been tested with the Micro-Infusion Pro system and should not be used.</p><p>Refer to your product packaging for the complete ingredient list for your specific Qure Micro-Infusion serum.</p>"
+      }
+    },
+    "where": {
+      "type": "n_guide-content-image-block",
+      "blocks": {
+        "zones_text": {
+          "type": "zones_text",
+          "settings": {
+            "text": "<p><strong>Micro-Infusion Pro</strong> is designed for use across the <strong>face and neck.</strong></p><p>Work systematically across the treatment area using gentle, even pressure.</p><p>[list]</p><p>Do not stamp directly over:</p><ul><li>Eyelids</li><li>Active breakouts</li><li>Open wounds</li><li>Broken skin</li><li>Irritated skin</li></ul><p>[/list]</p>"
+          }
+        },
+        "zones_diagram": {
+          "type": "zones_diagram",
+          "settings": {
+            "image": "shopify://shop_images/mi-pro-guide-face-diagram.svg"
+          }
+        },
+        "quote_avoid": {
+          "type": "quote",
+          "settings": {
+            "style": "red",
+            "text": "<p><strong>Do not stamp directly over:<br/>Eyelids, Active breakouts, Open wounds, Broken skin, Irritated skin</strong></p><p>If an area feels particularly sensitive, use lighter pressure or avoid that area.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "zones_text",
+        "zones_diagram",
+        "quote_avoid"
+      ],
+      "settings": {
+        "use_own_file": false,
+        "active": false,
+        "must_read": false,
+        "heading": "Where To Use",
+        "text": "<h2>Where to Use</h2>"
+      }
+    },
+    "schedule": {
+      "type": "n_guide-shedule",
+      "blocks": {
+        "link_app_store": {
+          "type": "link",
+          "settings": {
+            "link_url": "https://apps.apple.com/us/app/qure-skincare/id1670113821",
+            "image": "shopify://shop_images/app_store_200x_ac25bdd1-4c0d-4f5c-9133-6481e5c7d85a.svg"
+          }
+        },
+        "link_google_play": {
+          "type": "link",
+          "settings": {
+            "link_url": "https://play.google.com/store/apps/details?id=com.lighttreeventures.qure&ref=d6cb54b2-d73b-423e-8d66-3b5b3a661340&pli=1",
+            "image": "shopify://shop_images/google_play_200x_bbd57f1c-4ffd-4010-9f3c-62438d152aa6.svg"
+          }
+        }
+      },
+      "block_order": [
+        "link_app_store",
+        "link_google_play"
+      ],
+      "settings": {
+        "active": false,
+        "must_read": false,
+        "heading": "Schedule & Set Reminders",
+        "text": "<h2>Schedule & Set Reminders</h2><p>[app_stores]</p><p>[accordion_only]<strong>How often to use Micro-Infusion Pro:</strong></p><p>Perform one <strong>Micro-Infusion Pro treatment every 2 weeks.</strong></p><p>Do not perform more than one treatment within a 2-week period.<br/>For consistency, use the Qure app to set a reminder for your next treatment every 2 weeks.</p><p>The Qure app supports your Micro-Infusion Pro routine by keeping everything simple.</p><p>It helps you track treatments and stay consistent over time, without needing to think about timing or schedules.</p>"
+      }
+    },
+    "safety": {
+      "type": "n_guide-content",
+      "blocks": {
+        "quote_discontinue": {
+          "type": "quote",
+          "settings": {
+            "style": "red",
+            "text": "<p>Discontinue treatment if significant irritation occurs and consult a medical professional if needed.<br/>Keep out of reach of children.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "quote_discontinue"
+      ],
+      "settings": {
+        "use_own_file": false,
+        "active": false,
+        "must_read": false,
+        "heading": "Safety Precautions",
+        "text": "<h2>Safety Precautions</h2><p>Micro-Infusion Pro is designed for personal at-home use only.</p><h6>[trim]<strong>Do not use Micro-Infusion Pro:</strong></h6><ul><li>Over active breakouts</li><li>On open wounds</li><li>On broken or irritated skin</li><li>More than once every 2 weeks</li><li>With a non-Qure serum or skincare formula inside the device</li><li>If the sterile packaging has already been opened or damaged</li><li>With a previously used device or needle head</li></ul><h6>[trim]<strong>Consult your doctor or dermatologist before treatment if:</strong></h6><ul><li>You have sensitive skin or a history of significant skin reactions.</li><li>You have an underlying skin condition or medical concern.</li><li>You have a history of post-inflammatory hyperpigmentation.</li><li>You are pregnant or breastfeeding.</li></ul><p>[quote_1]</p><p>[hr]</p>",
+        "slides_per_view": ""
+      }
+    },
+    "faq": {
+      "type": "n_guide-faq",
+      "blocks": {
+        "faq_item_1": {
+          "type": "faq_item",
+          "settings": {
+            "heading": "Why isn't serum coming out immediately?",
+            "text": "<p><strong>This is normal and does not mean your device is faulty.</strong></p><p>Micro-Infusion Pro uses an airless pump system. When you first begin treatment, it may take several presses for the pump to activate and for serum to reach the needle head.</p><p>Continue gently stamping until serum begins to dispense.</p><p>If serum flow appears slow, continue stamping gently.</p><p><strong>Do not shake the device or press harder to force the serum out.</strong></p>"
+          }
+        },
+        "faq_item_2": {
+          "type": "faq_item",
+          "settings": {
+            "heading": "Do I need to assemble Micro-Infusion Pro?",
+            "text": "<p>No.</p><p>Micro-Infusion Pro comes with the needle head and serum vial already integrated into the device.</p><p>Simply remove the device from its sterile packaging, take off the protective cap and begin your treatment.</p>"
+          }
+        },
+        "faq_item_3": {
+          "type": "faq_item",
+          "settings": {
+            "heading": "How often should I use Micro-Infusion Pro?",
+            "text": "<p>Perform one treatment <strong>every 2 weeks.</strong></p>"
+          }
+        },
+        "faq_item_4": {
+          "type": "faq_item",
+          "settings": {
+            "heading": "When is the best time to perform my treatment?",
+            "text": "<p>We recommend performing Micro-Infusion Pro <strong>at night.</strong></p><p>This allows the serum to remain on your skin overnight, gives your skin time to recover, and helps minimize immediate sun exposure after treatment.</p>"
+          }
+        },
+        "faq_item_5": {
+          "type": "faq_item",
+          "settings": {
+            "heading": "How many passes should I complete?",
+            "text": "<p>Complete <strong>2–3 stamping passes across the entire face and neck.</strong></p><p>Work systematically and overlap each stamp by approximately 50% for even coverage.</p>"
+          }
+        },
+        "faq_item_6": {
+          "type": "faq_item",
+          "settings": {
+            "heading": "Can I treat my neck?",
+            "text": "<p>Yes.</p><p>Micro-Infusion Pro is designed for use across both the <strong>face and neck.</strong></p>"
+          }
+        },
+        "faq_item_7": {
+          "type": "faq_item",
+          "settings": {
+            "heading": "Can I use Micro-Infusion Pro around the eyes?",
+            "text": "<p>Use very gentle pressure around the eye area.</p><p>Do not stamp directly onto the eyelids or too close to the lash line.</p>"
+          }
+        },
+        "faq_item_8": {
+          "type": "faq_item",
+          "settings": {
+            "heading": "What should I do with any serum left after treatment?",
+            "text": "<p>After completing your 2–3 stamping passes, place the protective cap back onto the needle head and carefully unscrew it from the device.</p><p>Pour any remaining serum into clean hands and gently massage it into the face and neck.</p><p>Leave on overnight.</p>"
+          }
+        },
+        "faq_item_9": {
+          "type": "faq_item",
+          "settings": {
+            "heading": "Can I reuse my Micro-Infusion Pro?",
+            "text": "<p>No.</p><p>Each Micro-Infusion Pro is sterile and designed for <strong>single use only.</strong></p><p>Never reuse the device or needle head.</p>"
+          }
+        },
+        "faq_item_10": {
+          "type": "faq_item",
+          "settings": {
+            "heading": "Can I use another serum with Micro-Infusion Pro?",
+            "text": "<p>No.</p><p>Only use Qure Micro-Infusion serums with the device.</p><p>Our serums are specifically tested with Micro-Infusion Pro for the correct <strong>consistency and viscosity</strong>, as well as serum flow, needle-head compatibility and overall device performance.</p><p>Other serums have not been tested with the Micro-Infusion Pro system and may not flow or perform correctly with the device.</p>"
+          }
+        },
+        "faq_item_11": {
+          "type": "faq_item",
+          "settings": {
+            "heading": "Can I use Micro-Infusion Pro if I have facial hair or a beard?",
+            "text": "<p>Yes, provided the device can make direct contact with clean, exposed skin.</p><p>Short stubble is generally fine as long as the device can make full contact with the skin.</p><p>For longer or denser facial hair, trim or shave the areas you wish to treat beforehand, or treat only areas where the skin can be clearly exposed.</p>"
+          }
+        },
+        "faq_item_12": {
+          "type": "faq_item",
+          "settings": {
+            "heading": "Do I need numbing cream?",
+            "text": "<p>No.</p><p>We do not recommend using numbing cream before or during Micro-Infusion Pro.</p><p>Use gentle, controlled pressure throughout your treatment.</p>"
+          }
+        },
+        "faq_item_13": {
+          "type": "faq_item",
+          "settings": {
+            "heading": "What should I expect after treatment?",
+            "text": "<p>Temporary mild redness, warmth or sensitivity may occur after treatment and should gradually settle.</p><p>Results vary by individual, but typically:</p><p><strong>After 1 treatment:</strong> Skin appears dewier and more radiant.</p><p><strong>After 2 treatments:</strong> Hydration levels improve and skin looks plumper.</p><p><strong>After 4 treatments:</strong> Fine lines appear smoother and skin texture looks more refined.</p><p><strong>After 6 treatments:</strong> Skin tone appears more even and an overall youthful-looking glow is achieved.</p>"
+          }
+        },
+        "faq_ask_plate": {
+          "type": "faq_ask_plate",
+          "settings": {
+            "heading": "Don't see your question?",
+            "button_label": "Ask us",
+            "button_url": "#"
+          }
+        }
+      },
+      "block_order": [
+        "faq_item_1",
+        "faq_item_2",
+        "faq_item_3",
+        "faq_item_4",
+        "faq_item_5",
+        "faq_item_6",
+        "faq_item_7",
+        "faq_item_8",
+        "faq_item_9",
+        "faq_item_10",
+        "faq_item_11",
+        "faq_item_12",
+        "faq_item_13",
+        "faq_ask_plate"
+      ],
+      "settings": {
+        "use_own_file": false,
+        "active": false,
+        "must_read": false,
+        "heading": "FAQs",
+        "text": "<h2>Frequently Asked Questions</h2>"
+      }
+    }
+  },
+  "order": [
+    "banner",
+    "intro",
+    "menu",
+    "before_treatment",
+    "quick_start",
+    "care_tips",
+    "device",
+    "serum",
+    "where",
+    "schedule",
+    "safety",
+    "faq"
+  ]
+}
