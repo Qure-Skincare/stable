@@ -1,5 +1,5 @@
 {% doc %}
-  Sends a share of visitors from qureskincare.com to the same URL on mi.qureskincare.com and
+  Sends a share of US visitors from qureskincare.com to the same URL on mi.qureskincare.com and
   keeps the referrer they arrived with.
 
   The share is the theme setting "Funnel Redirect" (settings.mi_redirect_percent).
@@ -10,14 +10,29 @@
   the percentage. So each visitor stays on one side while the percentage stays the same; raising
   it only moves part of the main-site group to mi. Path, query string and hash are kept, and
   mi_split=1 is added to the query string, so analytics on mi can tell redirected visitors from
-  mi's own traffic (filter landing pages by mi_split=1). Bots,
-  Googlebot included, are treated like any other visitor.
+  mi's own traffic (filter landing pages by mi_split=1).
+
+  Who stays on this store (22 Dec 2026, AI-1378):
+  - everyone whose country is not in mi_countries. The country is Shopify's own
+    (localization.country): where the visitor is, or the country they picked. Unknown: they stay.
+  - everyone on a page listed under PAGES THAT STAY, and on a page this store does not have.
+  - everyone with something in this store's cart: mi would show them an empty one.
+  - everyone with a discount code from a link or an offer: mi does not know the code. Shopify
+    keeps the code on the cart, so just before a visitor would be redirected the script asks
+    /cart.js for discount_codes, and waits for the answer so that no pixel fires first. No
+    answer: they stay. The older discount_code cookie is still looked at too.
+  - everyone a partner sent (Social Snowball, ShopMy): mi has neither tool, so the partner would
+    lose the credit. Known by the partner's words in the link, which also keeps them here for a
+    day, and later by the cookies the two tools set.
+  - crawlers (Googlebot and others), so search engines keep this store's pages.
+  - for a day, everyone mi sent back because it has no such page (mi_stay=1 in the address).
+  PAGES WITH ANOTHER ADDRESS: mi sells the same offer elsewhere. They go there only if mi_other_address is 'on'.
 
   mi.qureskincare.com runs this same theme. There the snippet never redirects: it takes the
   referrer the main site saved in the qure_mi_ref cookie just before the redirect and returns
   it from document.referrer, so analytics see the real source (search, ad, direct) instead of
   qureskincare.com. The host is checked in the browser, not with request.host, because mi is
-  served through a proxy.
+  served through a proxy. A visitor mi sent back gets the same treatment here.
 
   Render it at the very top of <head>, before content_for_header and every pixel.
 
@@ -36,13 +51,395 @@
 -%}
 
 {%- if mi_enabled -%}
+{%- comment -%} ============ EDIT HERE: one page per line, nothing else to touch ============ {%- endcomment -%}
+
+{%- comment -%} Countries that take part, as two-letter codes with a comma between them. {%- endcomment -%}
+{%- assign mi_countries = 'US' -%}
+
+{%- comment -%} Partner visitors, by their link: they stay when the address has one of these words, as in ?snowball=NAME. {%- endcomment -%}
+{%- assign mi_stay_links = 'snowball, smsclickid, smscode' -%}
+
+{%- comment -%} Visitors who stay because of a cookie: a partner's click from an earlier visit, or Shopify's older discount cookie. {%- endcomment -%}
+{%- assign mi_stay_cookies = 'discount_code, snowball_affiliate_referral, sms_click_id, sms_code' -%}
+
+{%- comment -%} Crawlers (Googlebot, ad checkers), known by the name they give: 'stay' = never redirected. 'go' = treated like visitors. {%- endcomment -%}
+{%- assign mi_bots = 'stay' -%}
+
+{%- comment -%} Visitors with something in this store's cart: 'stay' = never redirected. 'go' = redirected (mi shows them an empty cart). {%- endcomment -%}
+{%- assign mi_cart = 'stay' -%}
+
+{%- comment -%} Visitors with a discount code on this store's cart: 'stay' = never redirected. 'go' = redirected (mi does not know the code). {%- endcomment -%}
+{%- assign mi_codes = 'stay' -%}
+
+{%- comment -%} The pages under PAGES WITH ANOTHER ADDRESS: 'off' = they stay on this store. 'on' = visitors go to the address named there. {%- endcomment -%}
+{%- assign mi_other_address = 'on' -%}
+
+{%- comment -%} PAGES WITH ANOTHER ADDRESS: this store's page => the page on mi. Only pages that are live on mi. {%- endcomment -%}
+{%- capture mi_map -%}
+/pages/qure-microinfusion-offer => /v1
+/pages/qure-microinfusion-bogo => /bogo
+/pages/micro-infusion-system-v5 => /v2
+/pages/hair-growth-helmet-alopecia => /products/hair-growth-helmet
+/pages/microinfusion1 => /v1
+{%- endcapture -%}
+
+{%- comment -%} PAGES THAT STAY, whole groups: every address that starts like this. {%- endcomment -%}
+{%- capture mi_stay_groups -%}
+/pages/creator/
+/collections/vendors
+/collections/types
+/account
+/customer_authentication
+/cart
+/checkouts
+/orders
+/gift_cards
+/discount/
+/policies/
+/apps/
+/a/
+/tools/
+{%- endcapture -%}
+
+{%- comment -%} PAGES THAT STAY, one by one: mi has no such page, or its page links back here. {%- endcomment -%}
+{%- capture mi_stay_pages -%}
+/blogs/led-light-therapy
+/collections
+/collections/all-excluding-bundles
+/collections/all-in-one-face-serum
+/collections/allanas-collection
+/collections/allanas-favorites-from-qure-skincare
+/collections/angelas-collection
+/collections/angies-favorites-from-qure
+/collections/ashlees-collection
+/collections/bettys-collection
+/collections/bfcm2025-bundles
+/collections/bfcm2025-bundles-copy
+/collections/black-friday-bundles
+/collections/black-friday-bundles-2024
+/collections/brads-collection
+/collections/breakouts
+/collections/bundles
+/collections/carousel-upsell-products
+/collections/cj-feed-products
+/collections/cleanser
+/collections/cleanser-1
+/collections/cristinas-collection
+/collections/dermal-mist
+/collections/dr-marens-collection
+/collections/easter-collection
+/collections/erins-collection
+/collections/fadras-collection
+/collections/faucet-filters
+/collections/favorite-from-qure-skincare
+/collections/favorite-led-mask
+/collections/favorites-from-qure
+/collections/favorites-from-qure-1
+/collections/favorites-from-the-qure
+/collections/favourites-from-qure
+/collections/feis-collection
+/collections/fine-lines
+/collections/for-wrinkles
+/collections/free-all-in-one-face-serum
+/collections/free-gift
+/collections/get-your-first-mask-🎭
+/collections/gifts
+/collections/hsa-fsa
+/collections/january-pick-ups
+/collections/jennas-collection
+/collections/jodylynns-collection
+/collections/kathryns-collection
+/collections/kaylas-collection
+/collections/kirstens-collection
+/collections/laras-collection
+/collections/led-light-therapy-devices
+/collections/led-mask
+/collections/led-therapy-in-3-minutes-a-day
+/collections/lizs-collection
+/collections/mayas-collection
+/collections/micro-infusion-2-month-bundles
+/collections/micro-infusion-6-month-bundle
+/collections/micro-infusion-refill
+/collections/micro-infusion-targeted-patches
+/collections/mis-favoritos-de-qure-skincare
+/collections/must-haves
+/collections/my-favorites-from-qure-skincare
+/collections/my-favourites
+/collections/my-qure-skincare-faves-they-work
+/collections/natashas-collection
+/collections/neck-decolletage-led-device
+/collections/ones-collection
+/collections/oos
+/collections/pre-order
+/collections/q-rejuvalight-pro-led-mask
+/collections/q-renew-led
+/collections/q-urify-water-filter
+/collections/qure-led-mask
+/collections/qure-microneedling-system
+/collections/qure-skincare-must-haves
+/collections/qure-starter-kit
+/collections/rachels-collection
+/collections/rachels-collection-1
+/collections/red-light-favorites
+/collections/serume-best-seller
+/collections/shop-devices
+/collections/shop-mi
+/collections/shower-filters
+/collections/skin-care
+/collections/skincare-favorites
+/collections/top-rated-products-i-use-and-love
+/collections/tyb
+/collections/upsell-bundle
+/collections/water-system
+/collections/what-made-my-face-look-10-yrs-younger
+/collections/wrinkles
+/collections/zacharys-collection
+/collections/ההמלצות-של-מאיה-מqure
+/pages/affiliate-referral-program
+/pages/affiliate-terms-and-conditions
+/pages/all-in-one-b
+/pages/all-in-one-face-serum-creative-content-guide
+/pages/all-in-one-serum-customer-reviews
+/pages/app-page
+/pages/billing-payments-1
+/pages/birthday-collection
+/pages/birthday-promo-26-off-early-access
+/pages/black-friday-2023-vip
+/pages/black-friday-2025-vip-access
+/pages/black-friday-2025-vip-access-for-email-opt-in
+/pages/black-friday-26-off-early-access
+/pages/black-friday-early-access-1
+/pages/black-friday-early-access-2026
+/pages/black-friday-vip-access
+/pages/black-friday26-early-access
+/pages/blue-plus-serum-brief
+/pages/blue-serum-early-access
+/pages/build-your-own
+/pages/car-giveaway
+/pages/car-official-rules
+/pages/dermal-mist-creative-brief
+/pages/doctorly
+/pages/dummy-page
+/pages/email-sign-up
+/pages/exclusive-holiday-bundle-deal-new-old
+/pages/exclusive-holiday-bundle-deal-v2
+/pages/exclusive-holiday-bundle-early-access
+/pages/faq-shipping-orders
+/pages/faq-troubleshooting
+/pages/faucet-creative-brief
+/pages/faucet-filter-launch-vip
+/pages/faucet-filter-survey
+/pages/get-the-guide-dark-spots
+/pages/get-the-guide-face-mask
+/pages/get-the-guide-faucet
+/pages/get-the-guide-helmet
+/pages/get-the-guide-mist
+/pages/get-the-guide-neck
+/pages/get-the-guide-patches
+/pages/get-the-guide-serum
+/pages/get-the-guide-shower
+/pages/get-the-guide-wrinkles
+/pages/golden-ticket
+/pages/hair-growth-helmet-alopecia
+/pages/hair-growth-helmet-opt-in
+/pages/hairgrowth-helmet-brief
+/pages/international-womens-day-20-off-early-access
+/pages/led-mask-offer-2
+/pages/loyalty-program
+/pages/mask-serum-offer
+/pages/micro-infusion-acne
+/pages/micro-infusion-faq-page-2
+/pages/micro-infusion-hair-content-guide
+/pages/micro-infusion-patches-content-guide
+/pages/micro-infusion-qualification-quiz
+/pages/micro-infusion-special-offer
+/pages/micro-infusion-survey
+/pages/micro-infusion-survey-2024
+/pages/micro-infusion-system-3
+/pages/micro-infusion-system-v15
+/pages/micro-infusion-system-v2
+/pages/micro-infusion-system-v3
+/pages/micro-infusion-system-v4
+/pages/micro-infusion-system-v5
+/pages/micro-infusion-system-v8
+/pages/micro-infusion-targeted-patches-customer-reviews
+/pages/micro-infusion-v5-bogo
+/pages/microinfusion-a
+/pages/microinfusion-hair-guide
+/pages/microinfusion1
+/pages/mothers-day-2024-opt-out
+/pages/neck-decolletage-led-customer-reviews
+/pages/neck-decolletage-led-pro-content-guide
+/pages/personalized-skin-care-plan
+/pages/personalized-skin-care-plan-acne
+/pages/personalized-skin-care-plan-dark-spots
+/pages/q-rejuvalight-pro-content-guide
+/pages/q-rejuvalight-pro-customer-reviews
+/pages/q-rejuvalight-pro-facewear-v2
+/pages/q-rejuvalight-pro-facewear-v3
+/pages/q-rejuvalight-pro-n-d-offer-second
+/pages/q-rejuvalight-pro-offer
+/pages/q-rejuvalight-pro-post-purchase-survey
+/pages/quiz
+/pages/qure-filters-offer
+/pages/qure-micro-infusion-landing-page-b
+/pages/qure-micro-infusion-landing-page-c
+/pages/qure-micro-infusion-landing-page-e
+/pages/qure-micro-infusion-landing-page-f
+/pages/qure-micro-infusion-landing-page-g
+/pages/qure-micro-infusion-landing-page-h
+/pages/qure-microinfusion-bogo
+/pages/qure-microinfusion-offer
+/pages/qure-microinfusion-offer-men
+/pages/qure-microinfusion-offer-v2
+/pages/qure-microinfusion-offer-v3
+/pages/refer-a-friend
+/pages/returns-refunds
+/pages/reviews
+/pages/reviews-1
+/pages/shower-filter-creative-brief
+/pages/shower-filter-survey
+/pages/skincare
+/pages/sms-subscribe-page
+/pages/sorry-not-sorry
+/pages/subscribe-and-get-free-all-in-one-serum
+/pages/survey-feedback
+/pages/targeted-patches-b
+/pages/tracking-page
+/pages/vip-list
+/pages/warranty
+/products/6-month-bundle-micro-infusion-brightening
+/products/6-month-bundle-micro-infusion-brightening-copy
+/products/6-month-bundle-micro-infusion-rejuvenating-1
+/products/6-month-bundle-micro-infusion-rejuvenating-brightening
+/products/6-month-bundle-micro-infusion-rejuvenating-brightening-1
+/products/all-in-one-serum-2-0-refill
+/products/all-in-one-serum-copy
+/products/blue-face-serum-refill
+/products/breakout-control-advanced1
+/products/clear-skin-reset
+/products/complete-recovery-kit
+/products/even-firm-system
+/products/faucet-filter-refill-12-month-supply
+/products/hair-renewal-serum
+/products/hand-shower-refill-12-month-supply
+/products/headbands-wristbands
+/products/led-mask-extended-1-year-warranty
+/products/micro-infusion-1-month-bundle-for-wrinkles-dark-spots
+/products/micro-infusion-2-month-bundle-for-dark-spots
+/products/micro-infusion-2-month-bundle-for-wrinkles
+/products/micro-infusion-2-month-bundle-for-wrinkles-dark-spots
+/products/micro-infusion-6-month-bundle-3-get-3-free-dark-spots
+/products/micro-infusion-6-month-bundle-3-get-3-free-wrinkles
+/products/micro-infusion-6-month-bundle-3-get-3-free-wrinkles-dark-spots
+/products/micro-infusion-disposable-head
+/products/micro-infusion-disposable-heads-5-pack
+/products/micro-infusion-limited-edition-bundle-1
+/products/micro-infusion-pro-3-month
+/products/micro-infusion-pro-hair-system-2-treatments
+/products/micro-infusion-pro-hair-system-3-month-bundle
+/products/micro-infusion-pro-hair-system-6-treatments
+/products/micro-infusion-system
+/products/micro-infusion-targeted-patches-single
+/products/microinfusion-hair
+/products/microinfusion-pdrn
+/products/microinfusion-pro
+/products/microinfusion-system
+/products/nec-and-deck-extended-1-year-warranty
+/products/neck-decolletage-system-copy
+/products/priority-processing
+/products/q-rejuvalight-pro-facewear-3
+/products/q-rejuvalight-pro-facewear-affiliate
+/products/q-rejuvalight-pro-led-mask-neck-decolletage-led-extended-1-year-warranty
+/products/quick-refresh-duo
+/products/qure-gift-card
+/products/recovery-sheet-mask-1-mask
+/products/shipping-insurance
+/products/shower-black-12-month-bundle
+/products/shower-black-6-month-bundle
+/products/shower-bundle-6-month-white
+/products/shower-filter-refill-12-month-supply
+/products/shower-silver-12-month-bundle
+/products/shower-silver-6-month-bundle
+/products/shower-white-12-month-bundle
+/products/skin-confidence-system
+/products/skin-renewal-system
+/products/total-radiance-system
+/products/total-skin-confidence-system
+/products/total-skin-renewal-system
+/products/travel-dermal-mist-keyring
+{%- endcapture -%}
+
+{%- comment -%} ============ END OF THE PART TO EDIT ============ {%- endcomment -%}
+
+{%- liquid
+  assign mi_target = ''
+  assign mi_path = request.path | default: '' | downcase
+  if mi_path contains '/collections/' and mi_path contains '/products/'
+    assign mi_path = mi_path | split: '/products/' | last | prepend: '/products/'
+  endif
+  assign mi_size = mi_path | size
+  if mi_size > 1
+    assign mi_tail = mi_path | slice: -1
+    if mi_tail == '/'
+      assign mi_size = mi_size | minus: 1
+      assign mi_path = mi_path | slice: 0, mi_size
+    endif
+  endif
+
+  assign mi_country = localization.country.iso_code | default: 'unknown'
+  assign mi_country_list = mi_countries | upcase | remove: ' ' | split: ','
+  assign mi_takes_part = false
+  if mi_country_list contains mi_country
+    assign mi_takes_part = true
+  endif
+  if mi_path != '' and mi_takes_part
+    assign mi_target = 'same'
+
+    assign mi_page_key = '|' | append: mi_path | append: '|'
+    assign mi_page_list = mi_stay_pages | newline_to_br | strip_newlines | remove: ' ' | replace: '<br/>', '|' | downcase | prepend: '|' | append: '|'
+    if mi_page_list contains mi_page_key
+      assign mi_target = ''
+    endif
+
+    assign mi_group_list = mi_stay_groups | newline_to_br | strip_newlines | remove: ' ' | downcase | split: '<br/>'
+    for mi_group in mi_group_list
+      assign mi_size = mi_group | size
+      if mi_size > 0
+        assign mi_start = mi_path | slice: 0, mi_size
+        if mi_start == mi_group
+          assign mi_target = ''
+        endif
+      endif
+    endfor
+
+    assign mi_map_list = mi_map | newline_to_br | strip_newlines | remove: ' ' | split: '<br/>'
+    for mi_line in mi_map_list
+      assign mi_pair = mi_line | split: '=>'
+      assign mi_from = mi_pair[0] | downcase
+      if mi_from == mi_path and mi_pair[1] != blank
+        assign mi_target = ''
+        if mi_other_address == 'on'
+          assign mi_target = mi_pair[1]
+        endif
+      endif
+    endfor
+
+    if mi_cart == 'stay' and cart.item_count > 0
+      assign mi_target = ''
+    endif
+  endif
+-%}
   <script class="__init">
     (function () {
       var percent = {{ mi_percent | json }};
+      var target = {{ mi_target | json }};
       var cookie = '; domain=.qureskincare.com; path=/; SameSite=Lax; Secure';
       var host = location.hostname;
+      var sentBack = /[?&]mi_stay=1(?:&|$)/.test(location.search);
+      if (sentBack) document.cookie = 'qure_mi_stay=1; max-age=86400' + cookie;
 
-      if (host === 'mi.qureskincare.com') {
+      if (host === 'mi.qureskincare.com' || sentBack) {
         var saved = document.cookie.match(/(?:^|; )qure_mi_ref=([^;]*)/);
         if (!saved) return;
         document.cookie = 'qure_mi_ref=; max-age=0' + cookie;
@@ -55,14 +452,43 @@
       }
 
       if (host !== 'qureskincare.com' && host !== 'www.qureskincare.com') return;
+      var found = function (text, start, names) {
+        return names.split(',').some(function (name) { return name && new RegExp(start + name + '=[^&;]').test(text); });
+      };
+      {%- if mi_takes_part %}
+      if (found(location.search, '[?&]', {{ mi_stay_links | remove: ' ' | json }})) {
+        document.cookie = 'qure_mi_stay=1; max-age=86400' + cookie;
+        return;
+      }
+      {%- endif %}
+      if (!target) return;
+      if (found(document.cookie, '(?:^|; )', 'qure_mi_stay,' + {{ mi_stay_cookies | remove: ' ' | json }})) return;
+      {%- if mi_bots == 'stay' %}
+      if (/bot|crawl|spider|slurp|facebookexternalhit|externalagent|mediapartners|googleother|inspectiontool|lighthouse|headless|preview/i.test(navigator.userAgent)) return;
+      {%- endif %}
       var match = document.cookie.match(/(?:^|; )qure_mi_bucket=(\d{1,2})(?:;|$)/);
       var bucket = match ? Number(match[1]) : Math.floor(Math.random() * 100);
       if (!match) document.cookie = 'qure_mi_bucket=' + bucket + '; max-age=31536000' + cookie;
       if (bucket >= percent) return;
+      {%- if mi_codes == 'stay' %}
+      try {
+        var ask = new XMLHttpRequest();
+        ask.open('GET', '/cart.js', false);
+        ask.send();
+        var codes = JSON.parse(ask.responseText).discount_codes;
+        if (ask.status !== 200) return;
+        if (codes && codes.length) {
+          document.cookie = 'qure_mi_stay=1; max-age=86400' + cookie;
+          return;
+        }
+      } catch (e) {
+        return;
+      }
+      {%- endif %}
       document.cookie = 'qure_mi_ref=' + encodeURIComponent(document.referrer) + '; max-age=60' + cookie;
       var search = location.search;
       if (!/[?&]mi_split=/.test(search)) search += (search ? '&' : '?') + 'mi_split=1';
-      location.replace('https://mi.qureskincare.com' + location.pathname + search + location.hash);
+      location.replace('https://mi.qureskincare.com' + (target === 'same' ? location.pathname : target) + search + location.hash);
     })();
   </script>
 {%- endif -%}
