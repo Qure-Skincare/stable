@@ -23,9 +23,11 @@
     before a visitor would be redirected the script asks /cart.js for discount_codes, and waits
     for the answer so that no pixel fires first. No answer: they stay. The older discount_code
     cookie is looked at too.
-  - everyone a partner sent (Social Snowball, ShopMy): mi has neither tool, so the partner would
-    lose the credit. Known by the partner's words in the link, which also keeps them here for a
-    day, and later by the cookies the two tools set.
+  - everyone a partner sent through Social Snowball or CJ, or through a ShopMy link that brings a
+    discount code: the partner would lose the credit. Known by the partner's words in the link, which
+    also keeps them here for a day, and later by the cookies the tools set.
+    ShopMy links without a code take part since 24 Dec 2026 (AI-1463, a trial): mi writes the click on
+    the order. To stop it, put smsclickid back in mi_stay_links and sms_click_id in mi_stay_cookies.
   - crawlers (Googlebot and others), so search engines keep this store's pages.
   - for a day, everyone mi sent back because it has no such page (mi_stay=1 in the address).
   THE GROUP ON THE ORDER (24 Dec 2026, AI-1463): every US visitor gets their bucket, also the ones who
@@ -63,10 +65,10 @@
 {%- assign mi_countries = 'US' -%}
 
 {%- comment -%} Partner visitors, by their link: they stay when the address has one of these words, as in ?snowball=NAME. {%- endcomment -%}
-{%- assign mi_stay_links = 'snowball, smsclickid, smscode, cjevent' -%}
+{%- assign mi_stay_links = 'snowball, smscode, cjevent' -%}
 
 {%- comment -%} Visitors who stay because of a cookie: a partner's click from an earlier visit, or Shopify's older discount cookie. {%- endcomment -%}
-{%- assign mi_stay_cookies = 'discount_code, snowball_affiliate_referral, sms_click_id, sms_code' -%}
+{%- assign mi_stay_cookies = 'discount_code, snowball_affiliate_referral, sms_code' -%}
 
 {%- comment -%} Crawlers (Googlebot, ad checkers), known by the name they give: 'stay' = never redirected. 'go' = treated like visitors. {%- endcomment -%}
 {%- assign mi_bots = 'stay' -%}
