@@ -17,15 +17,21 @@
     (localization.country): where the visitor is, or the country they picked. Unknown: they stay.
   - everyone on a page listed under PAGES THAT STAY, and on a page this store does not have.
   - everyone with something in this store's cart: mi would show them an empty one.
-  - everyone with a discount code from a link or an offer: mi does not know the code. Shopify
-    keeps the code on the cart, so just before a visitor would be redirected the script asks
-    /cart.js for discount_codes, and waits for the answer so that no pixel fires first. No
-    answer: they stay. The older discount_code cookie is still looked at too.
+  - everyone with a discount code from a link or an offer, unless it is their only code and it is
+    named in mi_codes_ok: mi's checkout knows those. Such a code goes along in the qure_mi_code
+    cookie and mi's checkout tries it (AI-1463). Shopify keeps the code on the cart, so just
+    before a visitor would be redirected the script asks /cart.js for discount_codes, and waits
+    for the answer so that no pixel fires first. No answer: they stay. The older discount_code
+    cookie is looked at too.
   - everyone a partner sent (Social Snowball, ShopMy): mi has neither tool, so the partner would
     lose the credit. Known by the partner's words in the link, which also keeps them here for a
     day, and later by the cookies the two tools set.
   - crawlers (Googlebot and others), so search engines keep this store's pages.
   - for a day, everyone mi sent back because it has no such page (mi_stay=1 in the address).
+  THE GROUP ON THE ORDER (24 Dec 2026, AI-1463): every US visitor gets their bucket, also the ones who
+  stay, and the cart drawer writes it on the cart as _ql_arm = mi:17 before the first add. Shopify copies
+  it to the order, so the whole share below the percentage can be compared with everyone else. It uses
+  the drawer's own stamp for the dynamic upsells test: while that test is on, its arm is written instead.
   PAGES WITH ANOTHER ADDRESS: mi sells the same offer elsewhere. They go there only if mi_other_address is 'on'.
 
   mi.qureskincare.com runs this same theme. There the snippet never redirects: it takes the
@@ -57,7 +63,7 @@
 {%- assign mi_countries = 'US' -%}
 
 {%- comment -%} Partner visitors, by their link: they stay when the address has one of these words, as in ?snowball=NAME. {%- endcomment -%}
-{%- assign mi_stay_links = 'snowball, smsclickid, smscode' -%}
+{%- assign mi_stay_links = 'snowball, smsclickid, smscode, cjevent' -%}
 
 {%- comment -%} Visitors who stay because of a cookie: a partner's click from an earlier visit, or Shopify's older discount cookie. {%- endcomment -%}
 {%- assign mi_stay_cookies = 'discount_code, snowball_affiliate_referral, sms_click_id, sms_code' -%}
@@ -68,8 +74,15 @@
 {%- comment -%} Visitors with something in this store's cart: 'stay' = never redirected. 'go' = redirected (mi shows them an empty cart). {%- endcomment -%}
 {%- assign mi_cart = 'stay' -%}
 
-{%- comment -%} Visitors with a discount code on this store's cart: 'stay' = never redirected. 'go' = redirected (mi does not know the code). {%- endcomment -%}
+{%- comment -%} Visitors with a discount code on this store's cart: 'stay' = never redirected, except with a code named in the next line. 'go' = all redirected. {%- endcomment -%}
 {%- assign mi_codes = 'stay' -%}
+
+{%- comment -%} Codes that work on mi, with a comma between them, as in 'QURE5'. '' = none.
+Switch a code on in the funnel (Discount codes) BEFORE you add it here. Take it out here BEFORE you switch it off there. {%- endcomment -%}
+{%- assign mi_codes_ok = '' -%}
+
+{%- comment -%} Write the visitor's group on the cart, so it is on the order: 'on' or 'off'. {%- endcomment -%}
+{%- assign mi_mark = 'on' -%}
 
 {%- comment -%} The pages under PAGES WITH ANOTHER ADDRESS: 'off' = they stay on this store. 'on' = visitors go to the address named there. {%- endcomment -%}
 {%- assign mi_other_address = 'off' -%}
@@ -393,7 +406,7 @@
   if mi_country_list contains mi_country
     assign mi_takes_part = true
   endif
-  if mi_path != '' and mi_takes_part
+  if mi_path != '' and mi_takes_part and request.page_type != '404'
     assign mi_target = 'same'
 
     assign mi_page_key = '|' | append: mi_path | append: '|'
@@ -438,6 +451,18 @@
       var host = location.hostname;
       var sentBack = /[?&]mi_stay=1(?:&|$)/.test(location.search);
       if (sentBack) document.cookie = 'qure_mi_stay=1; max-age=86400' + cookie;
+      {%- if mi_takes_part %}
+      var bot = {{ mi_bots | json }} === 'stay' && /bot|crawl|spider|slurp|facebookexternalhit|externalagent|mediapartners|googleother|inspectiontool|lighthouse|headless|preview/i.test(navigator.userAgent);
+      var bucket = 100;
+      if (!bot && (host === 'qureskincare.com' || host === 'www.qureskincare.com')) {
+        var match = document.cookie.match(/(?:^|; )qure_mi_bucket=(\d{1,2})(?:;|$)/);
+        bucket = match ? Number(match[1]) : Math.floor(Math.random() * 100);
+        if (!match) document.cookie = 'qure_mi_bucket=' + bucket + '; max-age=31536000' + cookie;
+        {%- if mi_mark == 'on' %}
+        if (!window.QL) window.QL = { arm: 'mi:' + bucket };
+        {%- endif %}
+      }
+      {%- endif %}
 
       if (host === 'mi.qureskincare.com' || sentBack) {
         var saved = document.cookie.match(/(?:^|; )qure_mi_ref=([^;]*)/);
@@ -462,14 +487,17 @@
       }
       {%- endif %}
       if (!target) return;
-      if (found(document.cookie, '(?:^|; )', 'qure_mi_stay,' + {{ mi_stay_cookies | remove: ' ' | json }})) return;
-      {%- if mi_bots == 'stay' %}
-      if (/bot|crawl|spider|slurp|facebookexternalhit|externalagent|mediapartners|googleother|inspectiontool|lighthouse|headless|preview/i.test(navigator.userAgent)) return;
-      {%- endif %}
-      var match = document.cookie.match(/(?:^|; )qure_mi_bucket=(\d{1,2})(?:;|$)/);
-      var bucket = match ? Number(match[1]) : Math.floor(Math.random() * 100);
-      if (!match) document.cookie = 'qure_mi_bucket=' + bucket + '; max-age=31536000' + cookie;
-      if (bucket >= percent) return;
+      var known = {{ mi_codes_ok | remove: ' ' | upcase | split: ',' | json }};
+      var knows = function (code) { return known.indexOf(String(code).toUpperCase()) >= 0; };
+      var bring = '';
+      try {
+        var older = document.cookie.match(/(?:^|; )discount_code=([^;]*)/);
+        if (older && knows(decodeURIComponent(older[1]))) bring = decodeURIComponent(older[1]);
+      } catch (e) {}
+      var stays = {{ mi_stay_cookies | remove: ' ' | json }};
+      if (bring) stays = stays.split(',').filter(function (name) { return name !== 'discount_code'; }).join(',');
+      if (found(document.cookie, '(?:^|; )', 'qure_mi_stay,' + stays)) return;
+      if (bot || bucket >= percent) return;
       {%- if mi_codes == 'stay' %}
       try {
         var ask = new XMLHttpRequest();
@@ -478,13 +506,18 @@
         var codes = JSON.parse(ask.responseText).discount_codes;
         if (ask.status !== 200) return;
         if (codes && codes.length) {
-          document.cookie = 'qure_mi_stay=1; max-age=86400' + cookie;
-          return;
+          var only = codes.length === 1 && String(codes[0].code);
+          if (!only || !knows(only) || (bring && bring.toUpperCase() !== only.toUpperCase())) {
+            document.cookie = 'qure_mi_stay=1; max-age=86400' + cookie;
+            return;
+          }
+          bring = only;
         }
       } catch (e) {
         return;
       }
       {%- endif %}
+      if (bring) document.cookie = 'qure_mi_code=' + encodeURIComponent(bring) + '; max-age=604800' + cookie;
       document.cookie = 'qure_mi_ref=' + encodeURIComponent(document.referrer) + '; max-age=60' + cookie;
       var search = location.search;
       if (!/[?&]mi_split=/.test(search)) search += (search ? '&' : '?') + 'mi_split=1';
