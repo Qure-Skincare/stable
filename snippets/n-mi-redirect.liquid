@@ -35,6 +35,9 @@
   it to the order, so the whole share below the percentage can be compared with everyone else. It uses
   the drawer's own stamp for the dynamic upsells test: while that test is on, its arm is written instead.
   PAGES WITH ANOTHER ADDRESS: mi sells the same offer elsewhere. They go there only if mi_other_address is 'on'.
+    Since 25 Dec 2026 only the offer page is named there. The store's test tool (Intelligems) sends Facebook ad
+    visitors on from that page to the quiz on mi. This script runs first, so it leaves them alone there: see
+    mi_quiz_words and mi_quiz_groups. On 23 Dec it had no such rule and took a part of them to /v1.
 
   mi.qureskincare.com runs this same theme. There the snippet never redirects: it takes the
   referrer the main site saved in the qure_mi_ref cookie just before the redirect and returns
@@ -87,15 +90,18 @@ Switch a code on in the funnel (Discount codes) BEFORE you add it here. Take it 
 {%- assign mi_mark = 'on' -%}
 
 {%- comment -%} The pages under PAGES WITH ANOTHER ADDRESS: 'off' = they stay on this store. 'on' = visitors go to the address named there. {%- endcomment -%}
-{%- assign mi_other_address = 'off' -%}
+{%- assign mi_other_address = 'on' -%}
+
+{%- comment -%} Visitors the store's test tool sends from those pages to the quiz: left alone when the address has ALL of these words. '' = nobody. {%- endcomment -%}
+{%- assign mi_quiz_words = 'utm_source=facebook, utm_medium=paid' -%}
+
+{%- comment -%} The tool also remembers whom it sent there, and does it again without the words. Its quiz groups: the last 12 characters of each group's id.
+A new Facebook test in the tool: add its quiz group here BEFORE it starts. {%- endcomment -%}
+{%- assign mi_quiz_groups = '13bff75c9d50, abb90894d9dc, cdf11397f841' -%}
 
 {%- comment -%} PAGES WITH ANOTHER ADDRESS: this store's page => the page on mi. Only pages that are live on mi. {%- endcomment -%}
 {%- capture mi_map -%}
 /pages/qure-microinfusion-offer => /v1
-/pages/qure-microinfusion-bogo => /bogo
-/pages/micro-infusion-system-v5 => /v2
-/pages/hair-growth-helmet-alopecia => /products/hair-growth-helmet
-/pages/microinfusion1 => /v1
 {%- endcapture -%}
 
 {%- comment -%} PAGES THAT STAY, whole groups: every address that starts like this. {%- endcomment -%}
@@ -489,6 +495,20 @@ Switch a code on in the funnel (Discount codes) BEFORE you add it here. Take it 
       }
       {%- endif %}
       if (!target) return;
+      {%- if mi_target != '' and mi_target != 'same' %}
+      try {
+        var words = new URLSearchParams(location.search);
+        var forQuiz = {{ mi_quiz_words | remove: ' ' | downcase | json }}.split(',').every(function (pair) {
+          var part = pair.split('=');
+          return part[1] && decodeURIComponent(words.get(part[0]) || '').toLowerCase().indexOf(part[1]) >= 0;
+        });
+        var remembered = (document.cookie.match(/(?:^|; )ig-vars=([^;]*)/) || [])[1] || '';
+        try { remembered += localStorage.getItem('ig-vars') || ''; } catch (e) {}
+        if (forQuiz || {{ mi_quiz_groups | remove: ' ' | json }}.split(',').some(function (group) { return group && remembered.indexOf(group) >= 0; })) return;
+      } catch (e) {
+        return;
+      }
+      {%- endif %}
       var known = {{ mi_codes_ok | remove: ' ' | upcase | split: ',' | json }};
       var knows = function (code) { return known.indexOf(String(code).toUpperCase()) >= 0; };
       var bring = '';
