@@ -933,6 +933,20 @@
             "product_text": "",
             "product_title": ""
           }
+        },
+        "slider_FEdJ8N": {
+          "type": "slider",
+          "settings": {
+            "image": "shopify://shop_images/Image_1_ea3e45d4-4db8-4059-9da0-84c557985965.webp",
+            "flag": "shopify://shop_images/usa_flag.svg",
+            "username": "Emily E.",
+            "verified_customer": "Verified customer",
+            "badge": "Glow",
+            "text": "<p>“Amazing Result after two uses! I’ve used the Brightening Micro-Infusion Kit and noticing a more radiant, even-looking complexion! My skin feels more hydrated and even\"</p>",
+            "product_url": "",
+            "product_text": "",
+            "product_title": ""
+          }
         }
       },
       "block_order": [
@@ -953,7 +967,8 @@
         "slider_GwmLL3",
         "slider_w8hqzj",
         "slider_AFP8xc",
-        "slider_BVJxEd"
+        "slider_BVJxEd",
+        "slider_FEdJ8N"
       ],
       "name": "t:sections.n_trusted-reviews.name",
       "settings": {
