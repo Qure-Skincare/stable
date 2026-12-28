@@ -635,6 +635,20 @@
             "product_text": "",
             "product_title": ""
           }
+        },
+        "slider_9rDCnR": {
+          "type": "slider",
+          "settings": {
+            "image": "shopify://shop_images/Image_c431ef8d-5075-42a0-8bae-82517161e8cc.webp",
+            "flag": "shopify://shop_images/usa_flag.svg",
+            "username": "Diana H.",
+            "verified_customer": "Verified customer",
+            "badge": "I love my new Qure Mask!",
+            "text": "<p>“I do not have rosacea but do have reddish skin tone and skin coloration has improved dramatically - I live at the beach so good skin care is a must and I love my new Qure Mask - want to try micro-infusion next”</p>",
+            "product_url": "",
+            "product_text": "",
+            "product_title": ""
+          }
         }
       },
       "block_order": [
@@ -656,7 +670,8 @@
         "slider_GHrdiH",
         "slider_Vw7rAy",
         "slider_X4K3NE",
-        "slider_JqcGid"
+        "slider_JqcGid",
+        "slider_9rDCnR"
       ],
       "name": "t:sections.n_trusted-reviews.name",
       "settings": {
