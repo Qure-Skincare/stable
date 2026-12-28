@@ -56,6 +56,11 @@
   - ql_split_vid (1 year): the random visitor id, and for the experiment the first group, which never
     changes, and the id for orders: the decision that came with the first group.
     ql_split_decision (browser session): the current decision.
+  - ig_id: the id the store's test tool (Intelligems) keeps in its own ig-id cookie. Its orders on both stores
+    carry it, so QureLab can link an order without a decision id. It is only read, when an event is sent and
+    so after a yes, and never saved here. Nothing waits for it: without the cookie the field is left out. When
+    it appears on a later page of the session, the same split_decision is sent once more with it (ig in
+    ql_split_decision says that it has been sent).
   - A saved id is used only after the API has said yes on this very page. window.qlSplit() gives the cart
     drawer the answer and the id for orders; the drawer writes it on the cart as _ql_split and clears an
     id that is not this visitor's. The document event ql.split tells it that the answer has come.
@@ -637,6 +642,10 @@ A new Facebook test in the tool: add its quiz group here BEFORE it starts. {%- e
             .replace(/^((?:\/[a-z]{2}(?:-[a-z]{2})?)?\/(?:account|customer_authentication|cart|checkouts?|orders?|gift_cards|discount|apps|a|tools))\/.+$/i, '$1/*')
             .slice(0, 512);
           if (/@|%40/i.test(path)) path = '/*';
+          var igId = function () {
+            var saved = document.cookie.match(/(?:^|; )ig-id=(ig_[0-9a-f]{36})(?:;|$)/);
+            return saved ? saved[1] : undefined;
+          };
           var send = function (type, visitor, decision, eligible, destination, reason) {
             var body = JSON.stringify({
               event_type: type,
@@ -654,7 +663,8 @@ A new Facebook test in the tool: add its quiz group here BEFORE it starts. {%- e
               reason: reason,
               market: {{ mi_country | json }},
               page_path: path,
-              timestamp: Date.now()
+              timestamp: Date.now(),
+              ig_id: igId()
             });
             var url = {{ mi_split_url | json }};
             if (navigator.sendBeacon && navigator.sendBeacon(url, body)) return;
@@ -683,7 +693,15 @@ A new Facebook test in the tool: add its quiz group here BEFORE it starts. {%- e
               last.rules_version === rules && last.experiment_id === experiment && (!eligible || last.bucket === bucket);
             consent(function () {
               var visitor = known();
-              if (same && visitor) { confirmed = last.decision_id; return; }
+              if (same && visitor) {
+                confirmed = last.decision_id;
+                if (!last.ig && igId()) {
+                  last.ig = 1;
+                  write('ql_split_decision', last, '');
+                  send('split_decision', visitor, last, eligible, destination, reason);
+                }
+                return;
+              }
               visitor = visitor || { id: crypto.randomUUID(), experiment: experiment, group: null, bucket: null, order: '', fresh: !match };
               if (late) { write('ql_split_vid', visitor, '; max-age=31536000'); return; }
               var id = crypto.randomUUID();
@@ -701,7 +719,8 @@ A new Facebook test in the tool: add its quiz group here BEFORE it starts. {%- e
                 redirect_percent: percent,
                 assigned_group: visitor.group,
                 destination: destination,
-                reason: reason
+                reason: reason,
+                ig: igId() ? 1 : 0
               };
               write('ql_split_vid', visitor, '; max-age=31536000');
               write('ql_split_decision', decision, '');
