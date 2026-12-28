@@ -2,8 +2,11 @@
 
 document.addEventListener('DOMContentLoaded', () => {
     bindForms();
-    qlSyncArm().then(ensureInsurance);
+    qlSyncArm().then(ensureInsurance).then(qlStampSplit);
 });
+
+// The answer about consent came or changed after the drawer was ready.
+document.addEventListener('ql.split', () => qlStampSplit());
 
 document.addEventListener('cart.requestComplete', (event) => {
     scheduleReload(event.detail || {});
@@ -84,6 +87,8 @@ const reloadDrawer = async (detail) => {
     if (source !== 'insurance') {
         await ensureInsurance();
     }
+
+    await qlStampSplit();
 };
 
 const refreshDrawer = () => {
@@ -278,7 +283,7 @@ const qlNeedsArm = () => {
 const qlEnsureArm = async () => {
     if (!qlNeedsArm()) return;
     try {
-        await cartPost('cart/update.js', { attributes: { _ql_arm: qlArm() } });
+        await cartPost('cart/update.js', { attributes: { _ql_arm: qlArm(), _ql_split: qlSplitId() } });
         document.getElementById('cart-dynamic-content').dataset.qlArm = qlArm();
     } catch (error) {
         console.error(error);
@@ -298,6 +303,74 @@ const qlSyncArm = async () => {
     } catch (error) {
         console.error(error);
     }
+};
+
+/*  Shopify / MiFunnel split  */
+
+// The visitor's id for orders goes on the cart as `_ql_split` (see
+// n-mi-redirect.liquid). window.qlSplit() gives it with the consent as it is
+// now. Not allowed, or no split on this page: the cart gets no id. Not known:
+// nothing new is written, and an id already on the cart stays only if it is
+// this visitor's own. Never throws. (Not named qlSplit: a clash with the
+// global of that name could stop this whole file.)
+const qlSplitId = () => {
+    try {
+        const split = window.qlSplit ? window.qlSplit() : null;
+        if (!split || split.allowed === false) return '';
+        if (split.allowed) return split.id;
+        const stamped = document.getElementById('cart-dynamic-content').dataset.qlSplit || '';
+        return stamped === split.id ? stamped : '';
+    } catch (error) {
+        return '';
+    }
+};
+
+// Analytics only, so it stands apart from the cart: it runs after the cart's own
+// requests, renders nothing, gives up after 2 seconds and never throws. The
+// first add carries the id along with the arm, without a request of its own.
+//
+// data-ql-split is what the cart really holds: Liquid renders it, and here it
+// changes only when the answer is a success and shows the id written. Anything
+// else leaves it as it was, so the next cart change or page tries again.
+// (cartPost does not look at the HTTP status, hence a fetch of its own.)
+const qlWriteSplit = async () => {
+    const limit = new AbortController();
+    const timer = setTimeout(() => limit.abort(), 2000);
+    try {
+        const content = document.getElementById('cart-dynamic-content');
+        const stamped = content.dataset.qlSplit || '';
+        const split = qlSplitId();
+        if (stamped === split || !(stamped || content.querySelector('.flyout-cart__list'))) return;
+        const response = await fetch((window.Shopify?.routes?.root || '/') + 'cart/update.js', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ attributes: { _ql_split: split } }),
+            signal: limit.signal
+        });
+        if (!response.ok) return;
+        const { attributes } = await response.json();
+        if (attributes && (attributes._ql_split || '') === split) content.dataset.qlSplit = split;
+    } catch (error) {
+        // Not saved: see above.
+    } finally {
+        clearTimeout(timer);
+    }
+};
+
+// One request at a time: clearing a stray id and writing the visitor's own can
+// follow each other closely, and the later one has to win.
+let splitWriting = false;
+let splitAgain = false;
+
+const qlStampSplit = async () => {
+    splitAgain = true;
+    if (splitWriting) return;
+    splitWriting = true;
+    while (splitAgain) {
+        splitAgain = false;
+        await qlWriteSplit();
+    }
+    splitWriting = false;
 };
 
 
