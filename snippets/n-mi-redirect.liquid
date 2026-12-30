@@ -4,13 +4,13 @@
 
   The share is the theme setting "Funnel Redirect" (settings.mi_redirect_percent).
   0 turns it off: the snippet outputs nothing. Nothing runs in the theme editor.
-  Since 30 Dec 2026 the test has a version that stands for one percentage: see THE TEST below BEFORE
-  you change the setting.
+  It can be changed at any time, nothing else has to be changed with it: see THE PERCENTAGE below.
 
   qureskincare.com / www.qureskincare.com: a visitor gets a random bucket 0-99 once, kept for a
   year in the qure_mi_bucket cookie on .qureskincare.com. A bucket below the percentage means the group
-  mifunnel, the rest are the group shopify. The group is saved and never drawn again. A visitor of the
-  group mifunnel goes to mi only when QureLab has saved the registration. Path, query string and hash are kept, and
+  mifunnel, the rest are the group shopify. The bucket is never drawn again, so the group changes only
+  with the percentage. A visitor of the group mifunnel goes to mi only when QureLab has saved the
+  registration. Path, query string and hash are kept, and
   mi_split=1 is added to the query string, so analytics on mi can tell redirected visitors from
   mi's own traffic (filter landing pages by mi_split=1).
 
@@ -68,15 +68,19 @@
   - ql_split_vid.order (1 year): the id, the same one in QureLab and in _ql_split on the orders of both
     stores. window.qlSplit() gives it to the cart drawer, mi's server reads the cookie. Never change its form.
     It is kept when mi_split_experiment changes; group and bucket in that cookie belong to the experiment it names.
-    ql_split2 (1 year): what is registered: id, version, group, bucket, fresh (the bucket was given on the
-    page that started the registration; false = it was there before), state (pending, registered, conflict),
+    ql_split2 (1 year): what is registered: id, experiment, version, percent, group, bucket, fresh (the bucket
+    was given on the page that started the registration; false = it was there before), state (pending, registered, conflict),
     applied (the group was applied) and confirmed (the answer to the confirmation has been read).
   - Consent comes from Shopify's Customer Privacy API, loaded next to the rest and inside the same limit. No
     answer, a "no", or Global Privacy Control: no ql_split cookies, no requests, no redirect. A "no"
     deletes the cookies.
-  - One version is one percentage and one set of rules. To change either: first add a new version in
-    QureLab, then change mi_split_version and mi_split_percent here together with the setting. While the setting
-    and mi_split_percent differ, nobody new is registered or redirected; registered visitors keep their group.
+  - THE PERCENTAGE: experiment, version and percentage together name one distribution. All three go with every
+    request, and QureLab names the sample itself (shopify_vs_mifunnel_10_90 = 90 % to mi). Nothing has to be
+    set up there first. After a change of the setting every visitor is registered once more, with the same id
+    and bucket, fresh = false and the group that the bucket gives at the new percentage. What QureLab has
+    stored for the old percentage stays as it is. Back at an old percentage the visitor gets the old group
+    and QureLab finds the old row, so there is no second one.
+  - A new version is for new rules: who takes part, which pages, which countries. Change mi_split_version.
   - Nothing is sent to the API v1 any more. The Intelligems id is not used.
   - Only the published theme writes to QureLab. Other themes use a test server on the same computer, and
     only after localStorage.setItem('ql_split_test', '1') in that browser; without it nobody is redirected.
@@ -125,10 +129,9 @@ Switch a code on in the funnel (Discount codes) BEFORE you add it here. Take it 
 {%- comment -%} Write the visitor's group on the cart, so it is on the order: 'on' or 'off'. {%- endcomment -%}
 {%- assign mi_mark = 'on' -%}
 
-{%- comment -%} The test in QureLab. The version stands for the percentage and the rules: read THE TEST at the top before you change any of them. {%- endcomment -%}
+{%- comment -%} The test in QureLab. Raise the version when the rules of who takes part change. The percentage is the theme setting: read THE PERCENTAGE at the top. {%- endcomment -%}
 {%- assign mi_split_experiment = 'shopify_vs_mifunnel' -%}
 {%- assign mi_split_version = 2 -%}
-{%- assign mi_split_percent = 50 -%}
 
 {%- comment -%} The time for consent, the cart and the registration together, in milliseconds. The same for both groups. {%- endcomment -%}
 {%- assign mi_split_wait = 1500 -%}
@@ -519,18 +522,26 @@ A new Facebook test in the tool: add its quiz group here BEFORE it starts. {%- e
         var saved = document.cookie.match(new RegExp('(?:^|; )' + name + '=([^;]*)'));
         try { return saved && JSON.parse(decodeURIComponent(saved[1])); } catch (e) { return null; }
       };
+      // null too when it belongs to another experiment, version or percentage.
       var entry = function () {
         var saved = read('ql_split2');
         return saved && saved.experiment === {{ mi_split_experiment | json }} && saved.version === {{ mi_split_version | json }} &&
-          (saved.group === 'shopify' || saved.group === 'mifunnel') ? saved : null;
+          saved.percent === percent && (saved.group === 'shopify' || saved.group === 'mifunnel') ? saved : null;
       };
       {%- if mi_takes_part %}
       var bot = {{ mi_bots | json }} === 'stay' && crawler;
       var bucket = 100;
+      // The bucket was given on this very page.
+      var fresh = false;
       if (!bot && (host === 'qureskincare.com' || host === 'www.qureskincare.com')) {
         var match = document.cookie.match(/(?:^|; )qure_mi_bucket=(\d{1,2})(?:;|$)/);
-        var drawn = entry();
-        bucket = match ? Number(match[1]) : drawn && drawn.bucket >= 0 && drawn.bucket < 100 ? drawn.bucket : Math.floor(Math.random() * 100);
+        // That cookie is lost: the bucket is also in the other two, whatever percentage they were made for.
+        // The same id with another bucket could contradict its own registration.
+        var drawn = ['ql_split2', 'ql_split_vid'].map(read).filter(function (saved) {
+          return saved && Number.isInteger(saved.bucket) && saved.bucket >= 0 && saved.bucket < 100;
+        })[0];
+        fresh = !match && !drawn;
+        bucket = match ? Number(match[1]) : drawn ? drawn.bucket : Math.floor(Math.random() * 100);
         if (!match) document.cookie = 'qure_mi_bucket=' + bucket + '; max-age=31536000' + cookie;
         {%- if mi_mark == 'on' %}
         if (!window.QL) window.QL = { arm: 'mi:' + bucket };
@@ -638,6 +649,7 @@ A new Facebook test in the tool: add its quiz group here BEFORE it starts. {%- e
             background('diagnostics', {
               experiment_id: experiment,
               experiment_version: version,
+              redirect_percent: percent,
               event_id: uuid(),
               type: type,
               participant_id: id || null,
@@ -646,7 +658,7 @@ A new Facebook test in the tool: add its quiz group here BEFORE it starts. {%- e
             });
           };
           var confirmation = function (saved) {
-            return { experiment_id: experiment, experiment_version: version, participant_id: saved.id };
+            return { experiment_id: experiment, experiment_version: version, redirect_percent: percent, participant_id: saved.id };
           };
           // The group was applied on an earlier page, but no answer to the confirmation has been read: again.
           var remind = function (saved) {
@@ -683,13 +695,13 @@ A new Facebook test in the tool: add its quiz group here BEFORE it starts. {%- e
               });
             },
             // Takes the visitor through consent, the checks, the registration (once) and applies the group.
-            // open: new registrations are allowed. ask(signal): a promise of the cart as it is now.
+            // fresh: the bucket was given on this page. ask(signal): a promise of the cart as it is now.
             // fits(cart): this visitor may take part, by the cart and the cookies as they are now.
             // address(id): where the group mifunnel goes. depart(): the last thing before leaving.
             // Whatever goes wrong, the page is shown and the visitor stays.
-            join: function (bucket, percent, fresh, open, ask, fits, address, depart) {
+            join: function (bucket, fresh, ask, fits, address, depart) {
               var before = entry();
-              if (before ? before.state === 'conflict' || before.until > Date.now() : !open) return;
+              if (before && (before.state === 'conflict' || before.until > Date.now())) return;
               var start = performance.now();
               var spent = function () { return Math.round(performance.now() - start); };
               var control = new AbortController();
@@ -774,8 +786,9 @@ A new Facebook test in the tool: add its quiz group here BEFORE it starts. {%- e
                 if (leaving) saved.away = 1;
                 if ((first || leaving) && !write('ql_split2', saved)) return stop('cookie_write_failed', saved.id);
                 over = true;
-                if (first) {
-                  if (!saved.confirmed) background('participants/confirm', confirmation(saved));
+                // Already confirmed: back at an old percentage, both were sent the first time.
+                if (first && !saved.confirmed) {
+                  background('participants/confirm', confirmation(saved));
                   diagnose('assignment_applied', saved.id, saved.group, spent());
                 }
                 if (leaving) {
@@ -793,6 +806,7 @@ A new Facebook test in the tool: add its quiz group here BEFORE it starts. {%- e
                 return post('participants', {
                   experiment_id: experiment,
                   experiment_version: version,
+                  redirect_percent: percent,
                   participant_id: saved.id,
                   assigned_group: saved.group,
                   new_bucket: saved.fresh
@@ -818,8 +832,9 @@ A new Facebook test in the tool: add its quiz group here BEFORE it starts. {%- e
                 if (!fits(cart)) return stop();
                 var visitor = known() || { id: uuid(), experiment: experiment, group: null, bucket: null, order: '', fresh: fresh };
                 if (!visitor.order) {
-                  // The entry outlived ql_split_vid: the same id again, never a second one.
-                  try { visitor.order = before && form.test(before.id) ? before.id : uuid(); } catch (e) {}
+                  // ql_split2 outlived ql_split_vid: the same id again, never a second one, at any percentage.
+                  var last = read('ql_split2');
+                  try { visitor.order = last && form.test(last.id) ? last.id : uuid(); } catch (e) {}
                   if (!visitor.order) return stop('id_not_ready');
                   if (!visitor.group) {
                     visitor.group = bucket < percent ? 'mifunnel' : 'shopify';
@@ -834,11 +849,11 @@ A new Facebook test in the tool: add its quiz group here BEFORE it starts. {%- e
                   saved = before;
                   return settle(cart);
                 }
-                if (!open) return stop();
                 var next = before || {
                   id: visitor.order,
                   experiment: experiment,
                   version: version,
+                  percent: percent,
                   group: bucket < percent ? 'mifunnel' : 'shopify',
                   bucket: bucket,
                   fresh: fresh,
@@ -961,7 +976,7 @@ A new Facebook test in the tool: add its quiz group here BEFORE it starts. {%- e
         return true;
       };
       if (excluded() || split.settled()) return;
-      split.join(bucket, percent, !match, percent === {{ mi_split_percent | json }}, function (signal) {
+      split.join(bucket, fresh, function (signal) {
         return fetch('/cart.js', { signal: signal, cache: 'no-store' }).then(function (response) {
           if (!response.ok) throw new Error('cart');
           return response.json();
