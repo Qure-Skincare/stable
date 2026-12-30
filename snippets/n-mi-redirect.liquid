@@ -71,9 +71,12 @@
     ql_split2 (1 year): what is registered: id, experiment, version, percent, group, bucket, fresh (the bucket
     was given on the page that started the registration; false = it was there before), state (pending, registered, conflict),
     applied (the group was applied) and confirmed (the answer to the confirmation has been read).
-  - Consent comes from Shopify's Customer Privacy API, loaded next to the rest and inside the same limit. No
-    answer, a "no", or Global Privacy Control: no ql_split cookies, no requests, no redirect. A "no"
-    deletes the cookies.
+  - Consent comes from Shopify's Customer Privacy API only, loaded next to the first /cart.js.
+    mi_redirect_privacy_api_async says how long its answer is waited for:
+    true: not at all. It has to be there when the cart has answered, the moment the group is decided.
+    false: until the common limit, mi_split_wait.
+    No answer by then, a "no", or Global Privacy Control: no ql_split cookies, no registration, no redirect.
+    A "no" deletes the cookies. A "yes" that comes later on that page is only reported, as consent_late.
   - THE PERCENTAGE: experiment, version and percentage together name one distribution. All three go with every
     request, and QureLab names the sample itself (shopify_vs_mifunnel_10_90 = 90 % to mi). Nothing has to be
     set up there first. After a change of the setting every visitor is registered once more, with the same id
@@ -137,6 +140,9 @@ Switch a code on in the funnel (Discount codes) BEFORE you add it here. Take it 
 {%- comment -%} The test in QureLab. Raise the version when the rules of who takes part change. The percentage is the theme setting: read THE PERCENTAGE at the top. {%- endcomment -%}
 {%- assign mi_split_experiment = 'shopify_vs_mifunnel' -%}
 {%- assign mi_split_version = 2 -%}
+
+{%- comment -%} Shopify's Customer Privacy API: true = loaded next to the cart check and not waited for; no answer when the cart has answered = not in the test on this page. false = waited for, inside the time below. {%- endcomment -%}
+{%- assign mi_redirect_privacy_api_async = true -%}
 
 {%- comment -%} The time for consent, the cart and the registration together, in milliseconds. The same for both groups. {%- endcomment -%}
 {%- assign mi_split_wait = 1500 -%}
@@ -665,7 +671,14 @@ A new Facebook test in the tool: add its quiz group here BEFORE it starts. {%- e
               begin: function (name) { stages[name] = { from: performance.now() }; },
               end: end,
               // The page is done with the test: what still runs will not be waited for.
-              close: function () { Object.keys(stages).forEach(function (name) { end(name, 'in_progress'); }); },
+              {%- if mi_redirect_privacy_api_async %}
+              // Except consent: consent_late tells how long it took.
+              {%- endif %}
+              close: function () {
+                Object.keys(stages).forEach(function (name) {
+                  {% if mi_redirect_privacy_api_async %}if (name !== 'privacy') {% endif %}end(name, 'in_progress');
+                });
+              },
               // run() gives a promise. good(value): false when the value stands for an error.
               time: function (name, run, good) {
                 this.begin(name);
@@ -888,6 +901,13 @@ A new Facebook test in the tool: add its quiz group here BEFORE it starts. {%- e
               };
               var enter = function (cart) {
                 if (!going()) return;
+                {%- if mi_redirect_privacy_api_async %}
+                // The moment of the decision: consent is known by now, or this page goes on without the test.
+                var answer = allowed();
+                if (answer === false) return forget();
+                if (answer !== true) return stop();
+                ready();
+                {%- endif %}
                 if (!fits(cart)) return stop();
                 var visitor = known() || { id: uuid(), experiment: experiment, group: null, bucket: null, order: '', fresh: fresh };
                 if (!visitor.order) {
@@ -943,7 +963,9 @@ A new Facebook test in the tool: add its quiz group here BEFORE it starts. {%- e
                   link.crossOrigin = 'anonymous';
                   document.head.appendChild(link);
                 }
+                {%- unless mi_redirect_privacy_api_async %}
                 checked.then(enter).catch(broken);
+                {%- endunless %}
               };
               try {
                 var checked = stages.time('cart_initial', function () { return ask(control.signal); });
@@ -954,6 +976,9 @@ A new Facebook test in the tool: add its quiz group here BEFORE it starts. {%- e
                   stages.end('privacy', 'error');
                   stop();
                 });
+                {%- if mi_redirect_privacy_api_async %}
+                checked.then(enter).catch(broken);
+                {%- endif %}
               } catch (e) {
                 broken();
               }
