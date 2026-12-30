@@ -122,7 +122,7 @@ Switch a code on in the funnel (Discount codes) BEFORE you add it here. Take it 
 {%- assign mi_mark = 'on' -%}
 
 {%- comment -%} Split events for QureLab. Change mi_split_rules with EVERY edit of the rules in this file: date, dot, number. {%- endcomment -%}
-{%- assign mi_split_rules = '2026-12-28.1' -%}
+{%- assign mi_split_rules = '2026-12-30.1' -%}
 {%- assign mi_split_experiment = 'mi_redirect_2026_12' -%}
 
 {%- comment -%} How long the consent file may take to load, in milliseconds. The same for both sides. {%- endcomment -%}
@@ -306,6 +306,7 @@ A new Facebook test in the tool: add its quiz group here BEFORE it starts. {%- e
 /pages/hair-growth-helmet-alopecia
 /pages/hair-growth-helmet-opt-in
 /pages/hairgrowth-helmet-brief
+/pages/hsa-fsa-eligible
 /pages/international-womens-day-20-off-early-access
 /pages/led-mask-offer-2
 /pages/loyalty-program
@@ -759,6 +760,10 @@ A new Facebook test in the tool: add its quiz group here BEFORE it starts. {%- e
         note({{ mi_reason | default: 'partner_link' | json }});
         return;
       }
+      {%- endif %}
+      {%- comment -%} Health-account cards (HSA/FSA) are paid through Flex, which mi's checkout does not have: these visitors stay for a day (AI-1514). {%- endcomment -%}
+      {%- if mi_takes_part and mi_path contains '/hsa-fsa' %}
+      document.cookie = 'qure_mi_stay=1; max-age=86400' + cookie;
       {%- endif %}
       if (!target) { note({{ mi_reason | default: 'other' | json }}); return; }
       {%- if mi_target != '' and mi_target != 'same' %}
