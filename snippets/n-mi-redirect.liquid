@@ -4,11 +4,13 @@
 
   The share is the theme setting "Funnel Redirect" (settings.mi_redirect_percent).
   0 turns it off: the snippet outputs nothing. Nothing runs in the theme editor.
+  It can be changed at any time, nothing else has to be changed with it: see THE PERCENTAGE below.
 
   qureskincare.com / www.qureskincare.com: a visitor gets a random bucket 0-99 once, kept for a
-  year in the qure_mi_bucket cookie on .qureskincare.com, and goes to mi when the bucket is below
-  the percentage. So each visitor stays on one side while the percentage stays the same; raising
-  it only moves part of the main-site group to mi. Path, query string and hash are kept, and
+  year in the qure_mi_bucket cookie on .qureskincare.com. A bucket below the percentage means the group
+  mifunnel, the rest are the group shopify. The bucket is never drawn again, so the group changes only
+  with the percentage. A visitor of the group mifunnel goes to mi only when QureLab has saved the
+  registration. Path, query string and hash are kept, and
   mi_split=1 is added to the query string, so analytics on mi can tell redirected visitors from
   mi's own traffic (filter landing pages by mi_split=1).
 
@@ -19,10 +21,9 @@
   - everyone with something in this store's cart: mi would show them an empty one.
   - everyone with a discount code from a link or an offer, unless it is their only code and it is
     named in mi_codes_ok: mi's checkout knows those. Such a code goes along in the qure_mi_code
-    cookie and mi's checkout tries it (AI-1463). Shopify keeps the code on the cart, so just
-    before a visitor would be redirected the script asks /cart.js for discount_codes, and waits
-    for the answer so that no pixel fires first. No answer: they stay. The older discount_code
-    cookie is looked at too.
+    cookie and mi's checkout tries it (AI-1463). Shopify keeps the code on the cart, so the script asks
+    /cart.js, which also tells about items: before the registration and again right before the group
+    applies, for both groups. No answer: they stay. The older discount_code cookie is looked at too.
   - everyone a partner sent through Social Snowball or CJ, or through a ShopMy link that brings a
     discount code: the partner would lose the credit. Known by the partner's words in the link, which
     also keeps them here for a day, and later by the cookies the tools set.
@@ -45,37 +46,44 @@
   qureskincare.com. The host is checked in the browser, not with request.host, because mi is
   served through a proxy. A visitor mi sent back gets the same treatment here.
 
-  SPLIT EVENTS FOR QURELAB (28 Dec 2026): the script reports which side a visitor landed on, or why they
-  were left out. The events never change or delay the redirect. Contract: docs/split/API.md in shopify-stats.
-  - Consent comes from Shopify's Customer Privacy API. It is loaded next to the redirect, not before it, so
-    a slow or missing file costs an event and never a redirect. No answer, a "no", or Global Privacy
-    Control: no ql_split_* cookies and no events, on both sides.
-  - When the consent file itself takes longer than mi_split_wait to load, neither side is reported: a
-    visitor who stays could wait longer than one who is leaving, and that would tilt the shares. No
-    decision is saved then, so the next page tries again.
-  - ql_split_vid (1 year): the random visitor id, and for the experiment the first group, which never
-    changes, and the id for orders: the decision that came with the first group.
-    ql_split_decision (browser session): the current decision.
-  - ig_id: the id the store's test tool (Intelligems) keeps in its own ig-id cookie. Its orders on both stores
-    carry it, so QureLab can link an order without a decision id. It is only read, when an event is sent and
-    so after a yes, and never saved here. Nothing waits for it: without the cookie the field is left out. When
-    it appears on a later page of the session, the same split_decision is sent once more with it (ig in
-    ql_split_decision says that it has been sent).
-  - A saved id is used only after the API has said yes on this very page. window.qlSplit() gives the cart
-    drawer the answer and the id for orders; the drawer writes it on the cart as _ql_split and clears an
-    id that is not this visitor's. The document event ql.split tells it that the answer has come.
-  - LIMIT: the redirect never waits and is never started again for analytics (mi_split_again is 0), and the
-    consent answer comes a few milliseconds after it starts. So ql_split is not in the address of a first
-    redirect, and hardly ever of a later one. The event is still sent if the page is not gone yet, and then
-    ql_split_decision on .qureskincare.com holds the id. Until mi reads it, its orders cannot all be linked
-    to a decision: do NOT treat revenue and orders by group as complete.
-  - LIMIT: Safari drops the consent file if it is still loading when the redirect starts, Chrome usually
-    lets it finish. So when the file is slower than /cart.js, a Safari visitor who leaves for mi is not
-    reported, while one who stays is. Watch the share of the two groups in Safari after publishing.
-  - A failure of the consent API (it throws, hangs, does not load, answers nonsense) means "not known":
-    no new id anywhere, and the redirect, the cart and the checkout work as without it.
-  - Only the published theme reports to QureLab. Other themes report to the test server on the same
-    computer, and only after localStorage.setItem('ql_split_test', '1') in that browser.
+  THE TEST (version 2, 30 Dec 2026): contract docs/split/API-v2.md in shopify-stats.
+  - Order: the checks above, the id and the group saved, the registration, its answer (pending or confirmed)
+    saved and read back, the checks once more, the group. Only the registration is waited for. When the group
+    applies, the confirmation and the report assignment_applied go out and nobody waits for them.
+    Both groups take the same steps with the same limit, mi_split_wait, for all of it together.
+  - What the data says: a row in participants = registered, its group is known. Its state confirmed, or a
+    report assignment_applied, = the group was applied: both are sent at that moment only, and either is
+    enough. A row that has neither = not known: the visitor stayed outside the test, or both got lost.
+  - A lost confirmation: the browser can't tell, so it is sent again on the next page where the visitor may
+    take part, in the background, until an answer has been read.
+  - A redirect always needs all of this at that very moment: consent, the saved registration, the same id in
+    both cookies, and no reason to stay. The id is always in the address, as ql_split.
+  - Not registered in time, an error, no id, no consent: the visitor stays on this store, outside the test,
+    and nothing moves them later on that page. The next page tries again with the same id and group. After
+    two failures in a row it waits mi_split_pause minutes, so that an outage does not slow every page.
+  - The page is hidden meanwhile, never longer than mi_split_wait. The browser itself ends it, so an error in
+    this script can't keep it hidden. When mi opens slower than that, this page is seen until it does.
+  - A registered visitor is never registered again. The group shopify never waits again; the group mifunnel
+    waits for consent and the cart before each redirect.
+  - ql_split_vid.order (1 year): the id, the same one in QureLab and in _ql_split on the orders of both
+    stores. window.qlSplit() gives it to the cart drawer, mi's server reads the cookie. Never change its form.
+    It is kept when mi_split_experiment changes; group and bucket in that cookie belong to the experiment it names.
+    ql_split2 (1 year): what is registered: id, experiment, version, percent, group, bucket, fresh (the bucket
+    was given on the page that started the registration; false = it was there before), state (pending, registered, conflict),
+    applied (the group was applied) and confirmed (the answer to the confirmation has been read).
+  - Consent comes from Shopify's Customer Privacy API, loaded next to the rest and inside the same limit. No
+    answer, a "no", or Global Privacy Control: no ql_split cookies, no requests, no redirect. A "no"
+    deletes the cookies.
+  - THE PERCENTAGE: experiment, version and percentage together name one distribution. All three go with every
+    request, and QureLab names the sample itself (shopify_vs_mifunnel_10_90 = 90 % to mi). Nothing has to be
+    set up there first. After a change of the setting every visitor is registered once more, with the same id
+    and bucket, fresh = false and the group that the bucket gives at the new percentage. What QureLab has
+    stored for the old percentage stays as it is. Back at an old percentage the visitor gets the old group
+    and QureLab finds the old row, so there is no second one.
+  - A new version is for new rules: who takes part, which pages, which countries. Change mi_split_version.
+  - Nothing is sent to the API v1 any more. The Intelligems id is not used.
+  - Only the published theme writes to QureLab. Other themes use a test server on the same computer, and
+    only after localStorage.setItem('ql_split_test', '1') in that browser; without it nobody is redirected.
 
   Render it at the very top of <head>, before content_for_header and every pixel.
 
@@ -105,7 +113,7 @@
 {%- comment -%} Visitors who stay because of a cookie: a partner's click from an earlier visit, or Shopify's older discount cookie. {%- endcomment -%}
 {%- assign mi_stay_cookies = 'discount_code, snowball_affiliate_referral, sms_code' -%}
 
-{%- comment -%} Crawlers (Googlebot, ad checkers), known by the name they give: 'stay' = never redirected. 'go' = treated like visitors. {%- endcomment -%}
+{%- comment -%} Crawlers (Googlebot, ad checkers), known by the name they give: 'stay' = never redirected. 'go' = treated like visitors, so they are registered in the test too. {%- endcomment -%}
 {%- assign mi_bots = 'stay' -%}
 
 {%- comment -%} Visitors with something in this store's cart: 'stay' = never redirected. 'go' = redirected (mi shows them an empty cart). {%- endcomment -%}
@@ -121,15 +129,15 @@ Switch a code on in the funnel (Discount codes) BEFORE you add it here. Take it 
 {%- comment -%} Write the visitor's group on the cart, so it is on the order: 'on' or 'off'. {%- endcomment -%}
 {%- assign mi_mark = 'on' -%}
 
-{%- comment -%} Split events for QureLab. Change mi_split_rules with EVERY edit of the rules in this file: date, dot, number. {%- endcomment -%}
-{%- assign mi_split_rules = '2026-12-30.1' -%}
-{%- assign mi_split_experiment = 'mi_redirect_2026_12' -%}
+{%- comment -%} The test in QureLab. Raise the version when the rules of who takes part change. The percentage is the theme setting: read THE PERCENTAGE at the top. {%- endcomment -%}
+{%- assign mi_split_experiment = 'shopify_vs_mifunnel' -%}
+{%- assign mi_split_version = 2 -%}
 
-{%- comment -%} How long the consent file may take to load, in milliseconds. The same for both sides. {%- endcomment -%}
+{%- comment -%} The time for consent, the cart and the registration together, in milliseconds. The same for both groups. {%- endcomment -%}
 {%- assign mi_split_wait = 1500 -%}
 
-{%- comment -%} How long after its start the redirect may be started again with the id, in milliseconds. 0 = never. {%- endcomment -%}
-{%- assign mi_split_again = 0 -%}
+{%- comment -%} After two failed registrations in a row: minutes until the next try. {%- endcomment -%}
+{%- assign mi_split_pause = 30 -%}
 
 {%- comment -%} The pages under PAGES WITH ANOTHER ADDRESS: 'off' = they stay on this store. 'on' = visitors go to the address named there. {%- endcomment -%}
 {%- assign mi_other_address = 'on' -%}
@@ -458,20 +466,9 @@ A new Facebook test in the tool: add its quiz group here BEFORE it starts. {%- e
     assign mi_takes_part = true
   endif
 
-  assign mi_reason = ''
-  if mi_country == 'unknown'
-    assign mi_reason = 'country_unknown'
-  elsif mi_takes_part == false
-    assign mi_reason = 'country_excluded'
-  elsif request.page_type == '404'
-    assign mi_reason = 'page_missing'
-  elsif mi_path == ''
-    assign mi_reason = 'other'
-  endif
-
-  assign mi_split_url = 'http://127.0.0.1:3300/api/collect/split'
+  assign mi_split_url = 'http://127.0.0.1:3300'
   if theme.role == 'main'
-    assign mi_split_url = 'https://qurelab.qureskincare.dev/api/collect/split'
+    assign mi_split_url = 'https://qurelab.qureskincare.dev'
   endif
 
   if mi_path != '' and mi_takes_part and request.page_type != '404'
@@ -481,7 +478,6 @@ A new Facebook test in the tool: add its quiz group here BEFORE it starts. {%- e
     assign mi_page_list = mi_stay_pages | newline_to_br | strip_newlines | remove: ' ' | replace: '<br/>', '|' | downcase | prepend: '|' | append: '|'
     if mi_page_list contains mi_page_key
       assign mi_target = ''
-      assign mi_reason = 'page_excluded'
     endif
 
     assign mi_group_list = mi_stay_groups | newline_to_br | strip_newlines | remove: ' ' | downcase | split: '<br/>'
@@ -491,7 +487,6 @@ A new Facebook test in the tool: add its quiz group here BEFORE it starts. {%- e
         assign mi_start = mi_path | slice: 0, mi_size
         if mi_start == mi_group
           assign mi_target = ''
-          assign mi_reason = 'page_excluded'
         endif
       endif
     endfor
@@ -502,18 +497,13 @@ A new Facebook test in the tool: add its quiz group here BEFORE it starts. {%- e
       assign mi_from = mi_pair[0] | downcase
       if mi_from == mi_path and mi_pair[1] != blank
         assign mi_target = ''
-        assign mi_reason = 'page_other_address'
         if mi_other_address == 'on'
           assign mi_target = mi_pair[1]
-          assign mi_reason = ''
         endif
       endif
     endfor
 
     if mi_cart == 'stay' and cart.item_count > 0
-      if mi_target != ''
-        assign mi_reason = 'cart_not_empty'
-      endif
       assign mi_target = ''
     endif
   endif
@@ -526,15 +516,32 @@ A new Facebook test in the tool: add its quiz group here BEFORE it starts. {%- e
       var host = location.hostname;
       var sentBack = /[?&]mi_stay=1(?:&|$)/.test(location.search);
       if (sentBack) document.cookie = 'qure_mi_stay=1; max-age=86400' + cookie;
-      // Set only for visitors from mi_countries; the split events read them for everyone.
-      var bucket, match;
       var crawler = /bot|crawl|spider|slurp|facebookexternalhit|externalagent|mediapartners|googleother|inspectiontool|lighthouse|headless|preview/i.test(navigator.userAgent);
+      // What is registered in the test: see ql_split2 at the top.
+      var read = function (name) {
+        var saved = document.cookie.match(new RegExp('(?:^|; )' + name + '=([^;]*)'));
+        try { return saved && JSON.parse(decodeURIComponent(saved[1])); } catch (e) { return null; }
+      };
+      // null too when it belongs to another experiment, version or percentage.
+      var entry = function () {
+        var saved = read('ql_split2');
+        return saved && saved.experiment === {{ mi_split_experiment | json }} && saved.version === {{ mi_split_version | json }} &&
+          saved.percent === percent && (saved.group === 'shopify' || saved.group === 'mifunnel') ? saved : null;
+      };
       {%- if mi_takes_part %}
       var bot = {{ mi_bots | json }} === 'stay' && crawler;
       var bucket = 100;
+      // The bucket was given on this very page.
+      var fresh = false;
       if (!bot && (host === 'qureskincare.com' || host === 'www.qureskincare.com')) {
         var match = document.cookie.match(/(?:^|; )qure_mi_bucket=(\d{1,2})(?:;|$)/);
-        bucket = match ? Number(match[1]) : Math.floor(Math.random() * 100);
+        // That cookie is lost: the bucket is also in the other two, whatever percentage they were made for.
+        // The same id with another bucket could contradict its own registration.
+        var drawn = ['ql_split2', 'ql_split_vid'].map(read).filter(function (saved) {
+          return saved && Number.isInteger(saved.bucket) && saved.bucket >= 0 && saved.bucket < 100;
+        })[0];
+        fresh = !match && !drawn;
+        bucket = match ? Number(match[1]) : drawn ? drawn.bucket : Math.floor(Math.random() * 100);
         if (!match) document.cookie = 'qure_mi_bucket=' + bucket + '; max-age=31536000' + cookie;
         {%- if mi_mark == 'on' %}
         if (!window.QL) window.QL = { arm: 'mi:' + bucket };
@@ -542,39 +549,41 @@ A new Facebook test in the tool: add its quiz group here BEFORE it starts. {%- e
       }
       {%- endif %}
 
-      // Split events. report() is called where the visitor's side is known and returns at once,
-      // everything it does waits for consent. splitId() is the id for the redirect address, or ''. A failure here must stay here.
-      var report = function () {};
-      var splitId = function () { return ''; };
-      var answered = function () {};
+      // The test. null: this visitor can't be registered here. A failure here must stay here.
+      var split = null;
       try {
-        report = (function () {
-          var silent = function () {};
-          var confirmed = '';
-          if (crawler || (host !== 'qureskincare.com' && host !== 'www.qureskincare.com')) return silent;
+        split = (function () {
+          if ({% if mi_takes_part %}bot{% else %}crawler{% endif %} || (host !== 'qureskincare.com' && host !== 'www.qureskincare.com')) return null;
           {%- if theme.role != 'main' %}
-          if (localStorage.getItem('ql_split_test') !== '1') return silent;
+          if (localStorage.getItem('ql_split_test') !== '1') return null;
           {%- endif %}
-          var rules = {{ mi_split_rules | json }};
+          var api = {{ mi_split_url | json }} + '/api/collect/v2/split/';
           var experiment = {{ mi_split_experiment | json }};
-          var read = function (name) {
-            var saved = document.cookie.match(new RegExp('(?:^|; )' + name + '=([^;]*)'));
-            try { return saved && JSON.parse(decodeURIComponent(saved[1])); } catch (e) { return null; }
+          var version = {{ mi_split_version | json }};
+          var limit = {{ mi_split_wait | json }};
+          var form = /^[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}$/;
+          var uuid = function () {
+            return '10000000-1000-4000-8000-100000000000'.replace(/[018]/g, function (digit) {
+              return (digit ^ (crypto.getRandomValues(new Uint8Array(1))[0] & (15 >> (digit / 4)))).toString(16);
+            });
           };
-          var write = function (name, value, age) {
-            document.cookie = name + '=' + encodeURIComponent(JSON.stringify(value)) + age + cookie;
+          // true: written, and it reads back the same.
+          var write = function (name, value) {
+            document.cookie = name + '=' + encodeURIComponent(JSON.stringify(value)) + '; max-age=31536000' + cookie;
+            return JSON.stringify(read(name)) === JSON.stringify(value);
           };
+          var tell = function () { document.dispatchEvent(new CustomEvent('ql.split')); };
+          var refused = function () {};
           var forget = function () {
             var had = false;
-            ['ql_split_vid', 'ql_split_decision'].forEach(function (name) {
+            ['ql_split_vid', 'ql_split_decision', 'ql_split2'].forEach(function (name) {
               if (!read(name)) return;
               had = true;
               document.cookie = name + '=; max-age=0' + cookie;
             });
-            confirmed = '';
+            refused();
             if (had) tell();
           };
-          var tell = function () { document.dispatchEvent(new CustomEvent('ql.split')); };
           // true or false: the API's answer right now. null: not known (not loaded, failed, not a yes or no).
           var allowed = function () {
             if (navigator.globalPrivacyControl) return false;
@@ -585,159 +594,311 @@ A new Facebook test in the tool: add its quiz group here BEFORE it starts. {%- e
               return null;
             }
           };
-          // The visitor, with the group and the order id of this experiment only.
+          // The visitor. The order id stays the same whatever experiment it was made for: orders carry it.
           var known = function () {
             var visitor = read('ql_split_vid');
-            if (!visitor || typeof visitor.id !== 'string') return null;
-            if (visitor.experiment !== experiment) {
-              visitor = { id: visitor.id, experiment: experiment, group: null, bucket: null, order: '', fresh: visitor.fresh };
-            }
-            return visitor;
+            return visitor && typeof visitor.id === 'string' ? visitor : null;
           };
           window.qlSplit = function () {
             var answer = allowed();
             var visitor = answer === false ? null : known();
             return { allowed: answer, id: (visitor && visitor.order) || '' };
           };
-          splitId = function () { return allowed() === true ? confirmed : ''; };
-          if (navigator.globalPrivacyControl) { forget(); return silent; }
-          document.addEventListener('visitorConsentCollected', function (event) {
-            if (event.detail && event.detail.analyticsAllowed === false) forget();
-          });
+          if (navigator.globalPrivacyControl) { forget(); return null; }
 
-          var last = read('ql_split_decision');
+          // Calls yes() with a real yes from the API, now or later, and no() without one.
           var waiting = [];
-          var loading = false;
-          var late = false;
-          var load = function () {
+          var loading = '';
+          var consent = function (yes, no) {
+            var next = function () {
+              var answer = allowed();
+              if (answer === true) return yes();
+              if (answer === false) forget();
+              if (no) no();
+            };
+            if (loading === 'done') return next();
+            waiting.push(next);
             if (loading) return;
-            loading = true;
-            var started = performance.now();
+            loading = 'started';
             var tag = document.createElement('script');
             tag.async = true;
             tag.fetchPriority = 'high';
             tag.src = '/cdn/shopifycloud/consent-tracking-api/v0.1/consent-tracking-api.js';
-            tag.onload = function () {
-              // The file's own time: the wait for /cart.js before a redirect must not count for one side only.
-              var entry = performance.getEntriesByName(tag.src)[0];
-              late = (entry ? entry.responseEnd - entry.startTime : performance.now() - started) > {{ mi_split_wait }};
+            tag.onload = tag.onerror = function () {
               loading = 'done';
-              waiting.splice(0).forEach(function (next) { next(); });
+              waiting.splice(0).forEach(function (each) { try { each(); } catch (e) {} });
             };
             document.head.appendChild(tag);
           };
-          // Calls back only with a real answer from the API; without one nothing is stored or sent.
-          var consent = function (callback) {
-            var next = function () {
-              try {
-                var answer = allowed();
-                if (answer === true) { callback(); tell(); answered(); }
-                if (answer === false) forget();
-              } catch (e) {}
-            };
-            if (loading === 'done') return next();
-            waiting.push(next);
-            load();
+          var granted = function () {};
+          document.addEventListener('visitorConsentCollected', function (event) {
+            if (!event.detail) return;
+            if (event.detail.analyticsAllowed === false) forget();
+            if (event.detail.analyticsAllowed === true) granted();
+          });
+
+          // Only after a yes. Nobody waits for it, and it goes on when the page is left.
+          var background = function (step, body) {
+            try {
+              if (allowed() !== true) return;
+              if (navigator.sendBeacon && navigator.sendBeacon(api + step, JSON.stringify(body))) return;
+              fetch(api + step, { method: 'POST', body: JSON.stringify(body), keepalive: true, credentials: 'omit' }).catch(function () {});
+            } catch (e) {}
           };
-          var path = location.pathname
-            .replace(/^((?:\/[a-z]{2}(?:-[a-z]{2})?)?\/(?:account|customer_authentication|cart|checkouts?|orders?|gift_cards|discount|apps|a|tools))\/.+$/i, '$1/*')
-            .slice(0, 512);
-          if (/@|%40/i.test(path)) path = '/*';
-          var igId = function () {
-            var saved = document.cookie.match(/(?:^|; )ig-id=(ig_[0-9a-f]{36})(?:;|$)/);
-            return saved ? saved[1] : undefined;
-          };
-          var send = function (type, visitor, decision, eligible, destination, reason) {
-            var body = JSON.stringify({
-              event_type: type,
-              event_id: crypto.randomUUID(),
-              visitor_id: visitor.id,
-              decision_id: decision.decision_id,
-              experiment_id: decision.experiment_id,
-              schema_version: 1,
-              rules_version: decision.rules_version,
-              bucket: decision.bucket,
-              redirect_percent: decision.redirect_percent,
-              assigned_group: decision.assigned_group,
-              eligible: eligible,
-              destination: destination,
-              reason: reason,
-              market: {{ mi_country | json }},
-              page_path: path,
-              timestamp: Date.now(),
-              ig_id: igId()
+          var diagnose = function (type, id, group, duration) {
+            background('diagnostics', {
+              experiment_id: experiment,
+              experiment_version: version,
+              redirect_percent: percent,
+              event_id: uuid(),
+              type: type,
+              participant_id: id || null,
+              assigned_group: group || null,
+              duration_ms: duration === undefined ? null : duration
             });
-            var url = {{ mi_split_url | json }};
-            if (navigator.sendBeacon && navigator.sendBeacon(url, body)) return;
-            fetch(url, { method: 'POST', body: body, keepalive: true }).catch(function () {});
+          };
+          var confirmation = function (saved) {
+            return { experiment_id: experiment, experiment_version: version, redirect_percent: percent, participant_id: saved.id };
+          };
+          // The group was applied on an earlier page, but no answer to the confirmation has been read: again.
+          var remind = function (saved) {
+            if (!saved.applied || saved.confirmed) return;
+            fetch(api + 'participants/confirm', { method: 'POST', body: JSON.stringify(confirmation(saved)), keepalive: true, credentials: 'omit' }).then(function (response) {
+              return response.ok ? response.json() : {};
+            }).then(function (answer) {
+              var now = entry();
+              if (answer.status !== 'confirmed' || allowed() !== true || !now || now.id !== saved.id) return;
+              saved.confirmed = 1;
+              write('ql_split2', saved);
+            }).catch(function () {});
           };
 
-          if (sentBack) {
-            var from = known();
-            if (from && last && last.experiment_id === experiment && last.destination === 'mifunnel' && !last.returned) {
-              consent(function () {
-                last.returned = 1;
-                write('ql_split_decision', last, '');
-                send('split_fallback', from, last, true, 'shopify', 'mi_page_missing');
-              });
-            }
-            return silent;
-          }
-          // Ask early: the script waits for /cart.js before a redirect, and the file can arrive meanwhile.
-          load();
+          // Every page needs the answer: the cart drawer waits for it.
+          consent(tell);
 
-          // drawn: the visitor passed every check made before the bucket counts.
-          return function (reason, drawn) {
-            var eligible = reason.indexOf('bucket_') === 0;
-            var destination = reason === 'bucket_below_percent' ? 'mifunnel' : 'shopify';
-            var same = last && last.reason === reason && last.destination === destination && last.redirect_percent === percent &&
-              last.rules_version === rules && last.experiment_id === experiment && (!eligible || last.bucket === bucket);
-            consent(function () {
+          return {
+            // The group shopify, applied, and still this very id: nothing to wait for.
+            settled: function () {
+              var saved = entry();
               var visitor = known();
-              if (same && visitor) {
-                confirmed = last.decision_id;
-                if (!last.ig && igId()) {
-                  last.ig = 1;
-                  write('ql_split_decision', last, '');
-                  send('split_decision', visitor, last, eligible, destination, reason);
-                }
-                return;
-              }
-              visitor = visitor || { id: crypto.randomUUID(), experiment: experiment, group: null, bucket: null, order: '', fresh: !match };
-              if (late) { write('ql_split_vid', visitor, '; max-age=31536000'); return; }
-              var id = crypto.randomUUID();
-              var assign = drawn && !visitor.group;
-              if (assign) {
-                visitor.group = bucket < percent ? 'mifunnel' : 'shopify';
-                visitor.bucket = bucket;
-                visitor.order = id;
-              }
-              var decision = {
-                decision_id: id,
-                experiment_id: experiment,
-                rules_version: rules,
-                bucket: visitor.group ? (drawn ? bucket : visitor.bucket) : null,
-                redirect_percent: percent,
-                assigned_group: visitor.group,
-                destination: destination,
-                reason: reason,
-                ig: igId() ? 1 : 0
+              if (!saved || saved.group !== 'shopify' || saved.state !== 'registered' || !saved.applied || !visitor || visitor.order !== saved.id) return false;
+              consent(function () { remind(saved); });
+              return true;
+            },
+            returned: function () {
+              var saved = entry();
+              if (!saved || saved.state !== 'registered' || !saved.away) return;
+              consent(function () {
+                saved.away = 0;
+                write('ql_split2', saved);
+                diagnose('redirect_returned', saved.id, saved.group);
+              });
+            },
+            // Takes the visitor through consent, the checks, the registration (once) and applies the group.
+            // fresh: the bucket was given on this page. ask(signal): a promise of the cart as it is now.
+            // fits(cart): this visitor may take part, by the cart and the cookies as they are now.
+            // address(id): where the group mifunnel goes. depart(): the last thing before leaving.
+            // Whatever goes wrong, the page is shown and the visitor stays.
+            join: function (bucket, fresh, ask, fits, address, depart) {
+              var before = entry();
+              if (before && (before.state === 'conflict' || before.until > Date.now())) return;
+              var start = performance.now();
+              var spent = function () { return Math.round(performance.now() - start); };
+              var control = new AbortController();
+              var over = false;
+              var yes = false;
+              var saved = null;
+              // An animation, so the browser itself shows the page at the limit, even if this script dies.
+              var cover = null;
+              try {
+                cover = document.documentElement.animate({ opacity: [0, 0] }, { duration: limit, fill: 'backwards' });
+                cover.startTime = start;
+              } catch (e) {}
+              var show = function () { if (cover) cover.cancel(); };
+              // The end without the test. Everything that comes later finds "over" and does nothing.
+              var stop = function (type, id) {
+                if (over) return;
+                over = true;
+                clearTimeout(timer);
+                show();
+                control.abort();
+                if (type) diagnose(type, id, saved && saved.group, spent());
+                tell();
               };
-              write('ql_split_vid', visitor, '; max-age=31536000');
-              write('ql_split_decision', decision, '');
-              // Cookies are blocked: every page would count as a new visitor.
-              if (!read('ql_split_decision')) return;
-              confirmed = id;
-              if (assign) send('split_assigned', visitor, decision, true, visitor.group, visitor.fresh ? 'new_bucket' : 'existing_bucket');
-              send('split_decision', visitor, decision, eligible, destination, reason);
-            });
+              var failed = function (type) {
+                if (over) return;
+                if (saved.state === 'pending') {
+                  saved.failures = (saved.failures || 0) + 1;
+                  if (saved.failures >= 2) {
+                    saved.failures = 0;
+                    saved.until = Date.now() + {{ mi_split_pause | json }} * 60000;
+                  }
+                  if (allowed() === true) write('ql_split2', saved);
+                }
+                stop(type, saved.id);
+              };
+              var expired = function () {
+                if (saved && saved.state === 'pending') return failed('registration_timeout');
+                stop(yes && 'script_error', saved && saved.id);
+              };
+              // A timer can be late on a busy page, so every step looks at the clock itself.
+              var going = function () {
+                if (!over && spent() >= limit) expired();
+                return !over;
+              };
+              // Also after the group is applied: mi may be slow to open, the page is shown all the same.
+              var timer = setTimeout(function () { show(); expired(); }, limit);
+              refused = function () { stop(); };
+              var broken = function () {
+                show();
+                if (saved && saved.state === 'pending') failed('registration_error'); else stop('script_error', saved && saved.id);
+              };
+
+              var post = function (step, body) {
+                return fetch(api + step, { method: 'POST', body: JSON.stringify(body), signal: control.signal, credentials: 'omit' }).then(function (response) {
+                  return response.json().catch(function () { return {}; }).then(function (answer) {
+                    return { status: response.ok || response.status === 409 ? answer.status : '' };
+                  });
+                });
+              };
+              // Asks the cart again next to the registration: it must be right at the moment of leaving.
+              var latest = null;
+              var refresh = function () {
+                latest = ask(control.signal);
+                latest.catch(function () {});
+              };
+              // Read back from the cookies: registered, this very id, and consent as it is now.
+              var valid = function () {
+                var now = entry();
+                var visitor = known();
+                return allowed() === true && form.test(saved.id) && !!now && now.state === 'registered' && now.id === saved.id &&
+                  now.group === saved.group && !!visitor && visitor.order === saved.id;
+              };
+              // The only place where a group is applied.
+              var settle = function (cart) {
+                if (!going()) return;
+                if (!fits(cart)) return stop();
+                if (!valid()) return stop('cookie_write_failed', saved.id);
+                var leaving = saved.group === 'mifunnel';
+                var url = leaving && address(saved.id);
+                var first = !saved.applied;
+                saved.applied = 1;
+                if (leaving) saved.away = 1;
+                if ((first || leaving) && !write('ql_split2', saved)) return stop('cookie_write_failed', saved.id);
+                over = true;
+                // Already confirmed: back at an old percentage, both were sent the first time.
+                if (first && !saved.confirmed) {
+                  background('participants/confirm', confirmation(saved));
+                  diagnose('assignment_applied', saved.id, saved.group, spent());
+                }
+                if (leaving) {
+                  diagnose('redirect_started', saved.id, saved.group, spent());
+                  depart();
+                  location.replace(url);
+                } else {
+                  clearTimeout(timer);
+                  show();
+                }
+                tell();
+              };
+              var register = function () {
+                refresh();
+                return post('participants', {
+                  experiment_id: experiment,
+                  experiment_version: version,
+                  redirect_percent: percent,
+                  participant_id: saved.id,
+                  assigned_group: saved.group,
+                  new_bucket: saved.fresh
+                }).then(function (answer) {
+                  if (!going()) return;
+                  if (answer.status === 'conflict') {
+                    saved.state = 'conflict';
+                    write('ql_split2', saved);
+                    return stop('registration_error', saved.id);
+                  }
+                  if (answer.status !== 'pending' && answer.status !== 'confirmed') return failed('registration_error');
+                  saved.state = 'registered';
+                  if (answer.status === 'confirmed') saved.confirmed = 1;
+                  delete saved.failures;
+                  delete saved.until;
+                  if (!write('ql_split2', saved)) return stop('cookie_write_failed', saved.id);
+                  if (before) diagnose('registration_late', saved.id, saved.group, spent());
+                  return latest.then(settle);
+                });
+              };
+              var enter = function (cart) {
+                if (!going()) return;
+                if (!fits(cart)) return stop();
+                var visitor = known() || { id: uuid(), experiment: experiment, group: null, bucket: null, order: '', fresh: fresh };
+                if (!visitor.order) {
+                  // ql_split2 outlived ql_split_vid: the same id again, never a second one, at any percentage.
+                  var last = read('ql_split2');
+                  try { visitor.order = last && form.test(last.id) ? last.id : uuid(); } catch (e) {}
+                  if (!visitor.order) return stop('id_not_ready');
+                  if (!visitor.group) {
+                    visitor.group = bucket < percent ? 'mifunnel' : 'shopify';
+                    visitor.bucket = bucket;
+                  }
+                  if (!write('ql_split_vid', visitor)) return stop('cookie_write_failed');
+                }
+                if (!form.test(visitor.order)) return stop('invalid_id');
+                if (before && before.id !== visitor.order) before = null;
+                // Registered on an earlier page: never again, and this cart is the latest one.
+                if (before && before.state === 'registered') {
+                  saved = before;
+                  return settle(cart);
+                }
+                var next = before || {
+                  id: visitor.order,
+                  experiment: experiment,
+                  version: version,
+                  percent: percent,
+                  group: bucket < percent ? 'mifunnel' : 'shopify',
+                  bucket: bucket,
+                  fresh: fresh,
+                  state: 'pending'
+                };
+                if (!write('ql_split2', next)) return stop('cookie_write_failed', next.id);
+                saved = next;
+                return register();
+              };
+
+              var ready = function () {
+                if (over) {
+                  // Only for visitors who were still waiting for the answer.
+                  if (!yes) diagnose('consent_late', null, null, spent());
+                  yes = true;
+                  return;
+                }
+                if (yes) return;
+                yes = true;
+                if (before && before.state === 'registered') {
+                  var visitor = known();
+                  if (visitor && visitor.order === before.id) remind(before);
+                } else {
+                  var link = document.createElement('link');
+                  link.rel = 'preconnect';
+                  link.href = api;
+                  link.crossOrigin = 'anonymous';
+                  document.head.appendChild(link);
+                }
+                checked.then(enter).catch(broken);
+              };
+              try {
+                var checked = ask(control.signal);
+                checked.catch(function () {});
+                granted = ready;
+                consent(ready, function () { stop(); });
+              } catch (e) {
+                broken();
+              }
+            }
           };
         })();
       } catch (e) {}
-      var note = function (reason, drawn) {
-        try { report(reason, drawn); } catch (e) {}
-      };
 
+      if (sentBack && split) split.returned();
       if (host === 'mi.qureskincare.com' || sentBack) {
         var saved = document.cookie.match(/(?:^|; )qure_mi_ref=([^;]*)/);
         if (!saved) return;
@@ -757,7 +918,6 @@ A new Facebook test in the tool: add its quiz group here BEFORE it starts. {%- e
       {%- if mi_takes_part %}
       if (found(location.search, '[?&]', {{ mi_stay_links | remove: ' ' | json }})) {
         document.cookie = 'qure_mi_stay=1; max-age=86400' + cookie;
-        note({{ mi_reason | default: 'partner_link' | json }});
         return;
       }
       {%- endif %}
@@ -765,7 +925,7 @@ A new Facebook test in the tool: add its quiz group here BEFORE it starts. {%- e
       {%- if mi_takes_part and mi_path contains '/hsa-fsa' %}
       document.cookie = 'qure_mi_stay=1; max-age=86400' + cookie;
       {%- endif %}
-      if (!target) { note({{ mi_reason | default: 'other' | json }}); return; }
+      if (!target) return;
       {%- if mi_target != '' and mi_target != 'same' %}
       try {
         var words = new URLSearchParams(location.search);
@@ -775,69 +935,61 @@ A new Facebook test in the tool: add its quiz group here BEFORE it starts. {%- e
         });
         var remembered = (document.cookie.match(/(?:^|; )ig-vars=([^;]*)/) || [])[1] || '';
         try { remembered += localStorage.getItem('ig-vars') || ''; } catch (e) {}
-        if (forQuiz || {{ mi_quiz_groups | remove: ' ' | json }}.split(',').some(function (group) { return group && remembered.indexOf(group) >= 0; })) { note('other'); return; }
+        if (forQuiz || {{ mi_quiz_groups | remove: ' ' | json }}.split(',').some(function (group) { return group && remembered.indexOf(group) >= 0; })) return;
       } catch (e) {
-        note('other');
         return;
       }
       {%- endif %}
+      if (!split) return;
       var known = {{ mi_codes_ok | remove: ' ' | upcase | split: ',' | json }};
       var knows = function (code) { return known.indexOf(String(code).toUpperCase()) >= 0; };
+      // The code that goes along to mi.
       var bring = '';
-      try {
-        var older = document.cookie.match(/(?:^|; )discount_code=([^;]*)/);
-        if (older && knows(decodeURIComponent(older[1]))) bring = decodeURIComponent(older[1]);
-      } catch (e) {}
-      var stays = {{ mi_stay_cookies | remove: ' ' | json }};
-      if (bring) stays = stays.split(',').filter(function (name) { return name !== 'discount_code'; }).join(',');
-      if (found(document.cookie, '(?:^|; )', 'qure_mi_stay,' + stays)) {
-        note(found(document.cookie, '(?:^|; )', 'qure_mi_stay') ? 'stay_cookie' :
-          stays.split(',').indexOf('discount_code') >= 0 && found(document.cookie, '(?:^|; )', 'discount_code') ? 'discount_code' : 'partner_cookie');
-        return;
-      }
-      if (bot || bucket >= percent) { note('bucket_at_or_above_percent', true); return; }
-      {%- if mi_codes == 'stay' %}
-      try {
-        var ask = new XMLHttpRequest();
-        ask.open('GET', '/cart.js', false);
-        ask.send();
-        var codes = JSON.parse(ask.responseText).discount_codes;
-        if (ask.status !== 200) { note('cart_check_failed', true); return; }
+      // The cookies that keep a visitor here, as they are now.
+      var excluded = function () {
+        bring = '';
+        try {
+          var older = document.cookie.match(/(?:^|; )discount_code=([^;]*)/);
+          if (older && knows(decodeURIComponent(older[1]))) bring = decodeURIComponent(older[1]);
+        } catch (e) {}
+        var stays = {{ mi_stay_cookies | remove: ' ' | json }};
+        if (bring) stays = stays.split(',').filter(function (name) { return name !== 'discount_code'; }).join(',');
+        return found(document.cookie, '(?:^|; )', 'qure_mi_stay,' + stays);
+      };
+      // The same with the cart from /cart.js: no items, no discount code that mi's checkout does not know.
+      var fits = function (cart) {
+        if (excluded()) return false;
+        {%- if mi_cart == 'stay' %}
+        if (cart.item_count !== 0) return false;
+        {%- endif %}
+        {%- if mi_codes == 'stay' %}
+        var codes = cart.discount_codes;
         if (codes && codes.length) {
           var only = codes.length === 1 && String(codes[0].code);
           if (!only || !knows(only) || (bring && bring.toUpperCase() !== only.toUpperCase())) {
             document.cookie = 'qure_mi_stay=1; max-age=86400' + cookie;
-            note('discount_code', true);
-            return;
+            return false;
           }
           bring = only;
         }
-      } catch (e) {
-        note('cart_check_failed', true);
-        return;
-      }
-      {%- endif %}
-      if (bring) document.cookie = 'qure_mi_code=' + encodeURIComponent(bring) + '; max-age=604800' + cookie;
-      document.cookie = 'qure_mi_ref=' + encodeURIComponent(document.referrer) + '; max-age=60' + cookie;
-      note('bucket_below_percent', true);
-      var leave = function () {
+        {%- endif %}
+        return true;
+      };
+      if (excluded() || split.settled()) return;
+      split.join(bucket, fresh, function (signal) {
+        return fetch('/cart.js', { signal: signal, cache: 'no-store' }).then(function (response) {
+          if (!response.ok) throw new Error('cart');
+          return response.json();
+        });
+      }, fits, function (id) {
         var search = location.search;
         if (!/[?&]mi_split=/.test(search)) search += (search ? '&' : '?') + 'mi_split=1';
-        var id = '';
-        try { id = splitId(); } catch (e) {}
         search = search.replace(/([?&])ql_split=[^&]*(&|$)/, function (all, before, after) { return after && before; });
-        if (id) search += '&ql_split=' + id;
-        location.replace('https://mi.qureskincare.com' + (target === 'same' ? location.pathname : target) + search + location.hash);
-      };
-      {%- if mi_split_again > 0 %}
-      var started = Date.now();
-      answered = function () {
-        answered = function () {};
-        // Safari drops a second redirect while the first has not been sent yet: give it a moment.
-        if (splitId() && Date.now() - started < {{ mi_split_again }}) setTimeout(leave, 30);
-      };
-      {%- endif %}
-      leave();
+        return 'https://mi.qureskincare.com' + (target === 'same' ? location.pathname : target) + search + '&ql_split=' + id + location.hash;
+      }, function () {
+        if (bring) document.cookie = 'qure_mi_code=' + encodeURIComponent(bring) + '; max-age=604800' + cookie;
+        document.cookie = 'qure_mi_ref=' + encodeURIComponent(document.referrer) + '; max-age=60' + cookie;
+      });
     })();
   </script>
 {%- endif -%}
