@@ -10,7 +10,7 @@
   qureskincare.com / www.qureskincare.com: a visitor gets a random bucket 0-99 once, kept for a
   year in the qure_mi_bucket cookie on .qureskincare.com. A bucket below the percentage means the group
   mifunnel, the rest are the group shopify. The group is saved and never drawn again. A visitor of the
-  group mifunnel goes to mi only when QureLab has confirmed the registration. Path, query string and hash are kept, and
+  group mifunnel goes to mi only when QureLab has saved the registration. Path, query string and hash are kept, and
   mi_split=1 is added to the query string, so analytics on mi can tell redirected visitors from
   mi's own traffic (filter landing pages by mi_split=1).
 
@@ -47,30 +47,36 @@
   served through a proxy. A visitor mi sent back gets the same treatment here.
 
   THE TEST (version 2, 30 Dec 2026): contract docs/split/API-v2.md in shopify-stats.
-  - Order: the checks above, the id, the group, registration, confirmation, the answer "confirmed" saved
-    and read back, the checks once more, the report assignment_applied (nobody waits for it), the group.
+  - Order: the checks above, the id and the group saved, the registration, its answer (pending or confirmed)
+    saved and read back, the checks once more, the group. Only the registration is waited for. When the group
+    applies, the confirmation and the report assignment_applied go out and nobody waits for them.
     Both groups take the same steps with the same limit, mi_split_wait, for all of it together.
-  - A redirect always needs all of this at that very moment: consent, the saved confirmation, the same id in
+  - What the data says: a row in participants = registered, its group is known. Its state confirmed, or a
+    report assignment_applied, = the group was applied: both are sent at that moment only, and either is
+    enough. A row that has neither = not known: the visitor stayed outside the test, or both got lost.
+  - A lost confirmation: the browser can't tell, so it is sent again on the next page where the visitor may
+    take part, in the background, until an answer has been read.
+  - A redirect always needs all of this at that very moment: consent, the saved registration, the same id in
     both cookies, and no reason to stay. The id is always in the address, as ql_split.
-  - Not confirmed in time, an error, no id, no consent: the visitor stays on this store, outside the test,
+  - Not registered in time, an error, no id, no consent: the visitor stays on this store, outside the test,
     and nothing moves them later on that page. The next page tries again with the same id and group. After
     two failures in a row it waits mi_split_pause minutes, so that an outage does not slow every page.
   - The page is hidden meanwhile, never longer than mi_split_wait. The browser itself ends it, so an error in
     this script can't keep it hidden. When mi opens slower than that, this page is seen until it does.
-  - A confirmed visitor is never registered again. The group shopify never waits again; the group mifunnel
+  - A registered visitor is never registered again. The group shopify never waits again; the group mifunnel
     waits for consent and the cart before each redirect.
   - ql_split_vid.order (1 year): the id, the same one in QureLab and in _ql_split on the orders of both
     stores. window.qlSplit() gives it to the cart drawer, mi's server reads the cookie. Never change its form.
     It is kept when mi_split_experiment changes; group and bucket in that cookie belong to the experiment it names.
     ql_split2 (1 year): what is registered: id, version, group, bucket, fresh (the bucket was given on the
-    page that started the registration; false = it was there before), state (pending, confirmed, conflict)
-    and applied (assignment_applied has been sent; without it the next page sends it).
+    page that started the registration; false = it was there before), state (pending, registered, conflict),
+    applied (the group was applied) and confirmed (the answer to the confirmation has been read).
   - Consent comes from Shopify's Customer Privacy API, loaded next to the rest and inside the same limit. No
     answer, a "no", or Global Privacy Control: no ql_split cookies, no requests, no redirect. A "no"
     deletes the cookies.
   - One version is one percentage and one set of rules. To change either: first add a new version in
     QureLab, then change mi_split_version and mi_split_percent here together with the setting. While the setting
-    and mi_split_percent differ, nobody new is registered or redirected; confirmed visitors keep their group.
+    and mi_split_percent differ, nobody new is registered or redirected; registered visitors keep their group.
   - Nothing is sent to the API v1 any more. The Intelligems id is not used.
   - Only the published theme writes to QureLab. Other themes use a test server on the same computer, and
     only after localStorage.setItem('ql_split_test', '1') in that browser; without it nobody is redirected.
@@ -120,11 +126,11 @@ Switch a code on in the funnel (Discount codes) BEFORE you add it here. Take it 
 {%- assign mi_mark = 'on' -%}
 
 {%- comment -%} The test in QureLab. The version stands for the percentage and the rules: read THE TEST at the top before you change any of them. {%- endcomment -%}
-{%- assign mi_split_experiment = 'shopify_vs_mifunnel' -%}
+{%- assign mi_split_experiment = 'mi_redirect_2026_12' -%}
 {%- assign mi_split_version = 2 -%}
 {%- assign mi_split_percent = 50 -%}
 
-{%- comment -%} The time for consent, registration and confirmation together, in milliseconds. The same for both groups. {%- endcomment -%}
+{%- comment -%} The time for consent, the cart and the registration together, in milliseconds. The same for both groups. {%- endcomment -%}
 {%- assign mi_split_wait = 1500 -%}
 
 {%- comment -%} After two failed registrations in a row: minutes until the next try. {%- endcomment -%}
@@ -620,37 +626,56 @@ A new Facebook test in the tool: add its quiz group here BEFORE it starts. {%- e
             if (event.detail.analyticsAllowed === true) granted();
           });
 
-          // Only after a yes. Nobody waits for it.
-          var diagnose = function (type, id, group, duration) {
+          // Only after a yes. Nobody waits for it, and it goes on when the page is left.
+          var background = function (step, body) {
             try {
               if (allowed() !== true) return;
-              var body = JSON.stringify({
-                experiment_id: experiment,
-                experiment_version: version,
-                event_id: uuid(),
-                type: type,
-                participant_id: id || null,
-                assigned_group: group || null,
-                duration_ms: duration === undefined ? null : duration
-              });
-              if (navigator.sendBeacon && navigator.sendBeacon(api + 'diagnostics', body)) return;
-              fetch(api + 'diagnostics', { method: 'POST', body: body, keepalive: true, credentials: 'omit' }).catch(function () {});
+              if (navigator.sendBeacon && navigator.sendBeacon(api + step, JSON.stringify(body))) return;
+              fetch(api + step, { method: 'POST', body: JSON.stringify(body), keepalive: true, credentials: 'omit' }).catch(function () {});
             } catch (e) {}
+          };
+          var diagnose = function (type, id, group, duration) {
+            background('diagnostics', {
+              experiment_id: experiment,
+              experiment_version: version,
+              event_id: uuid(),
+              type: type,
+              participant_id: id || null,
+              assigned_group: group || null,
+              duration_ms: duration === undefined ? null : duration
+            });
+          };
+          var confirmation = function (saved) {
+            return { experiment_id: experiment, experiment_version: version, participant_id: saved.id };
+          };
+          // The group was applied on an earlier page, but no answer to the confirmation has been read: again.
+          var remind = function (saved) {
+            if (!saved.applied || saved.confirmed) return;
+            fetch(api + 'participants/confirm', { method: 'POST', body: JSON.stringify(confirmation(saved)), keepalive: true, credentials: 'omit' }).then(function (response) {
+              return response.ok ? response.json() : {};
+            }).then(function (answer) {
+              var now = entry();
+              if (answer.status !== 'confirmed' || allowed() !== true || !now || now.id !== saved.id) return;
+              saved.confirmed = 1;
+              write('ql_split2', saved);
+            }).catch(function () {});
           };
 
           // Every page needs the answer: the cart drawer waits for it.
           consent(tell);
 
           return {
-            // Nothing is left to do: the group shopify, confirmed, applied, and still this very id.
+            // The group shopify, applied, and still this very id: nothing to wait for.
             settled: function () {
               var saved = entry();
               var visitor = known();
-              return !!(saved && saved.group === 'shopify' && saved.applied && visitor && visitor.order === saved.id);
+              if (!saved || saved.group !== 'shopify' || saved.state !== 'registered' || !saved.applied || !visitor || visitor.order !== saved.id) return false;
+              consent(function () { remind(saved); });
+              return true;
             },
             returned: function () {
               var saved = entry();
-              if (!saved || saved.state !== 'confirmed' || !saved.away) return;
+              if (!saved || saved.state !== 'registered' || !saved.away) return;
               consent(function () {
                 saved.away = 0;
                 write('ql_split2', saved);
@@ -720,21 +745,21 @@ A new Facebook test in the tool: add its quiz group here BEFORE it starts. {%- e
               var post = function (step, body) {
                 return fetch(api + step, { method: 'POST', body: JSON.stringify(body), signal: control.signal, credentials: 'omit' }).then(function (response) {
                   return response.json().catch(function () { return {}; }).then(function (answer) {
-                    return { code: response.status, status: response.ok || response.status === 409 || response.status === 404 ? answer.status : '' };
+                    return { status: response.ok || response.status === 409 ? answer.status : '' };
                   });
                 });
               };
-              // Asks the cart again while the registration ends: it must be right at the moment of leaving.
+              // Asks the cart again next to the registration: it must be right at the moment of leaving.
               var latest = null;
               var refresh = function () {
                 latest = ask(control.signal);
                 latest.catch(function () {});
               };
-              // Read back from the cookies: confirmed, this very id, and consent as it is now.
+              // Read back from the cookies: registered, this very id, and consent as it is now.
               var valid = function () {
                 var now = entry();
                 var visitor = known();
-                return allowed() === true && form.test(saved.id) && !!now && now.state === 'confirmed' && now.id === saved.id &&
+                return allowed() === true && form.test(saved.id) && !!now && now.state === 'registered' && now.id === saved.id &&
                   now.group === saved.group && !!visitor && visitor.order === saved.id;
               };
               // The only place where a group is applied.
@@ -749,7 +774,10 @@ A new Facebook test in the tool: add its quiz group here BEFORE it starts. {%- e
                 if (leaving) saved.away = 1;
                 if ((first || leaving) && !write('ql_split2', saved)) return stop('cookie_write_failed', saved.id);
                 over = true;
-                if (first) diagnose('assignment_applied', saved.id, saved.group, spent());
+                if (first) {
+                  if (!saved.confirmed) background('participants/confirm', confirmation(saved));
+                  diagnose('assignment_applied', saved.id, saved.group, spent());
+                }
                 if (leaving) {
                   diagnose('redirect_started', saved.id, saved.group, spent());
                   depart();
@@ -760,24 +788,8 @@ A new Facebook test in the tool: add its quiz group here BEFORE it starts. {%- e
                 }
                 tell();
               };
-              var confirmed = function () {
-                saved.state = 'confirmed';
-                delete saved.failures;
-                delete saved.until;
-                if (!write('ql_split2', saved)) return stop('cookie_write_failed', saved.id);
-                if (before) diagnose('registration_late', saved.id, saved.group, spent());
-                return latest.then(settle);
-              };
-              var confirm = function (again) {
+              var register = function () {
                 refresh();
-                return post('participants/confirm', { experiment_id: experiment, experiment_version: version, participant_id: saved.id }).then(function (answer) {
-                  if (!going()) return;
-                  if (answer.code === 200 && answer.status === 'confirmed') return confirmed();
-                  if (answer.status === 'not_registered' && !again) return register(true);
-                  failed('registration_error');
-                });
-              };
-              var register = function (again) {
                 return post('participants', {
                   experiment_id: experiment,
                   experiment_version: version,
@@ -786,14 +798,19 @@ A new Facebook test in the tool: add its quiz group here BEFORE it starts. {%- e
                   new_bucket: saved.fresh
                 }).then(function (answer) {
                   if (!going()) return;
-                  if (answer.status === 'confirmed') { refresh(); return confirmed(); }
-                  if (answer.status === 'pending') return confirm(again);
                   if (answer.status === 'conflict') {
                     saved.state = 'conflict';
                     write('ql_split2', saved);
                     return stop('registration_error', saved.id);
                   }
-                  failed('registration_error');
+                  if (answer.status !== 'pending' && answer.status !== 'confirmed') return failed('registration_error');
+                  saved.state = 'registered';
+                  if (answer.status === 'confirmed') saved.confirmed = 1;
+                  delete saved.failures;
+                  delete saved.until;
+                  if (!write('ql_split2', saved)) return stop('cookie_write_failed', saved.id);
+                  if (before) diagnose('registration_late', saved.id, saved.group, spent());
+                  return latest.then(settle);
                 });
               };
               var enter = function (cart) {
@@ -812,8 +829,8 @@ A new Facebook test in the tool: add its quiz group here BEFORE it starts. {%- e
                 }
                 if (!form.test(visitor.order)) return stop('invalid_id');
                 if (before && before.id !== visitor.order) before = null;
-                // Confirmed on an earlier page: never registered again, and this cart is the latest one.
-                if (before && before.state === 'confirmed') {
+                // Registered on an earlier page: never again, and this cart is the latest one.
+                if (before && before.state === 'registered') {
                   saved = before;
                   return settle(cart);
                 }
@@ -829,7 +846,7 @@ A new Facebook test in the tool: add its quiz group here BEFORE it starts. {%- e
                 };
                 if (!write('ql_split2', next)) return stop('cookie_write_failed', next.id);
                 saved = next;
-                return register(false);
+                return register();
               };
 
               var ready = function () {
@@ -841,7 +858,10 @@ A new Facebook test in the tool: add its quiz group here BEFORE it starts. {%- e
                 }
                 if (yes) return;
                 yes = true;
-                if (!before || before.state !== 'confirmed') {
+                if (before && before.state === 'registered') {
+                  var visitor = known();
+                  if (visitor && visitor.order === before.id) remind(before);
+                } else {
                   var link = document.createElement('link');
                   link.rel = 'preconnect';
                   link.href = api;
