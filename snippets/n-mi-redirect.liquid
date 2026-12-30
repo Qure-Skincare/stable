@@ -80,6 +80,11 @@
     and bucket, fresh = false and the group that the bucket gives at the new percentage. What QureLab has
     stored for the old percentage stays as it is. Back at an old percentage the visitor gets the old group
     and QureLab finds the old row, so there is no second one.
+  - THE TIMINGS: every report says where the time of this page went, in timings: privacy (the wait for consent),
+    cart_initial (/cart.js before the registration), registration, cart_final (/cart.js before the group
+    applies). Each has duration_ms and a state: ok, error, timeout (not over at the limit), in_progress (not
+    over when the report was made) or not_started. Some run side by side, so they don't add up to the whole.
+    Measured only, nothing waits for it.
   - A new version is for new rules: who takes part, which pages, which countries. Change mi_split_version.
   - Nothing is sent to the API v1 any more. The Intelligems id is not used.
   - Only the published theme writes to QureLab. Other themes use a test server on the same computer, and
@@ -645,7 +650,49 @@ A new Facebook test in the tool: add its quiz group here BEFORE it starts. {%- e
               fetch(api + step, { method: 'POST', body: JSON.stringify(body), keepalive: true, credentials: 'omit' }).catch(function () {});
             } catch (e) {}
           };
-          var diagnose = function (type, id, group, duration) {
+          // The four stages of this page, see THE TIMINGS at the top. expired(): the common limit is over.
+          var watch = function (expired, deadline) {
+            var stages = {};
+            // Only the first end of a stage counts: an answer after the limit changes nothing.
+            var end = function (name, state) {
+              var stage = stages[name];
+              if (!stage || stage.state) return;
+              var late = expired();
+              stage.state = late ? 'timeout' : state;
+              stage.spent = (late ? deadline : performance.now()) - stage.from;
+            };
+            return {
+              begin: function (name) { stages[name] = { from: performance.now() }; },
+              end: end,
+              // The page is done with the test: what still runs will not be waited for.
+              close: function () { Object.keys(stages).forEach(function (name) { end(name, 'in_progress'); }); },
+              // run() gives a promise. good(value): false when the value stands for an error.
+              time: function (name, run, good) {
+                this.begin(name);
+                var failed = function (error) { end(name, 'error'); throw error; };
+                try {
+                  return run().then(function (value) {
+                    end(name, !good || good(value) ? 'ok' : 'error');
+                    return value;
+                  }, failed);
+                } catch (e) {
+                  failed(e);
+                }
+              },
+              read: function () {
+                var all = {};
+                ['privacy', 'cart_initial', 'registration', 'cart_final'].forEach(function (name) {
+                  var stage = stages[name];
+                  all[name] = {
+                    duration_ms: stage ? Math.max(0, Math.round(stage.state ? stage.spent : performance.now() - stage.from)) : null,
+                    state: stage ? stage.state || 'in_progress' : 'not_started'
+                  };
+                });
+                return all;
+              }
+            };
+          };
+          var diagnose = function (type, id, group, duration, timings) {
             background('diagnostics', {
               experiment_id: experiment,
               experiment_version: version,
@@ -654,7 +701,8 @@ A new Facebook test in the tool: add its quiz group here BEFORE it starts. {%- e
               type: type,
               participant_id: id || null,
               assigned_group: group || null,
-              duration_ms: duration === undefined ? null : duration
+              duration_ms: duration,
+              timings: timings
             });
           };
           var confirmation = function (saved) {
@@ -688,10 +736,13 @@ A new Facebook test in the tool: add its quiz group here BEFORE it starts. {%- e
             returned: function () {
               var saved = entry();
               if (!saved || saved.state !== 'registered' || !saved.away) return;
+              var stages = watch(function () { return false; });
+              stages.begin('privacy');
               consent(function () {
+                stages.end('privacy', 'ok');
                 saved.away = 0;
                 write('ql_split2', saved);
-                diagnose('redirect_returned', saved.id, saved.group);
+                diagnose('redirect_returned', saved.id, saved.group, null, stages.read());
               });
             },
             // Takes the visitor through consent, the checks, the registration (once) and applies the group.
@@ -704,6 +755,8 @@ A new Facebook test in the tool: add its quiz group here BEFORE it starts. {%- e
               if (before && (before.state === 'conflict' || before.until > Date.now())) return;
               var start = performance.now();
               var spent = function () { return Math.round(performance.now() - start); };
+              var stages = watch(function () { return spent() >= limit; }, start + limit);
+              var report = function (type, id, group) { diagnose(type, id, group, spent(), stages.read()); };
               var control = new AbortController();
               var over = false;
               var yes = false;
@@ -721,8 +774,9 @@ A new Facebook test in the tool: add its quiz group here BEFORE it starts. {%- e
                 over = true;
                 clearTimeout(timer);
                 show();
+                stages.close();
                 control.abort();
-                if (type) diagnose(type, id, saved && saved.group, spent());
+                if (type) report(type, id, saved && saved.group);
                 tell();
               };
               var failed = function (type) {
@@ -748,7 +802,10 @@ A new Facebook test in the tool: add its quiz group here BEFORE it starts. {%- e
               };
               // Also after the group is applied: mi may be slow to open, the page is shown all the same.
               var timer = setTimeout(function () { show(); expired(); }, limit);
-              refused = function () { stop(); };
+              refused = function () {
+                stages.end('privacy', 'ok');
+                stop();
+              };
               var broken = function () {
                 show();
                 if (saved && saved.state === 'pending') failed('registration_error'); else stop('script_error', saved && saved.id);
@@ -764,7 +821,7 @@ A new Facebook test in the tool: add its quiz group here BEFORE it starts. {%- e
               // Asks the cart again next to the registration: it must be right at the moment of leaving.
               var latest = null;
               var refresh = function () {
-                latest = ask(control.signal);
+                latest = stages.time('cart_final', function () { return ask(control.signal); });
                 latest.catch(function () {});
               };
               // Read back from the cookies: registered, this very id, and consent as it is now.
@@ -789,10 +846,10 @@ A new Facebook test in the tool: add its quiz group here BEFORE it starts. {%- e
                 // Already confirmed: back at an old percentage, both were sent the first time.
                 if (first && !saved.confirmed) {
                   background('participants/confirm', confirmation(saved));
-                  diagnose('assignment_applied', saved.id, saved.group, spent());
+                  report('assignment_applied', saved.id, saved.group);
                 }
                 if (leaving) {
-                  diagnose('redirect_started', saved.id, saved.group, spent());
+                  report('redirect_started', saved.id, saved.group);
                   depart();
                   location.replace(url);
                 } else {
@@ -803,14 +860,16 @@ A new Facebook test in the tool: add its quiz group here BEFORE it starts. {%- e
               };
               var register = function () {
                 refresh();
-                return post('participants', {
-                  experiment_id: experiment,
-                  experiment_version: version,
-                  redirect_percent: percent,
-                  participant_id: saved.id,
-                  assigned_group: saved.group,
-                  new_bucket: saved.fresh
-                }).then(function (answer) {
+                return stages.time('registration', function () {
+                  return post('participants', {
+                    experiment_id: experiment,
+                    experiment_version: version,
+                    redirect_percent: percent,
+                    participant_id: saved.id,
+                    assigned_group: saved.group,
+                    new_bucket: saved.fresh
+                  });
+                }, function (answer) { return answer.status === 'pending' || answer.status === 'confirmed'; }).then(function (answer) {
                   if (!going()) return;
                   if (answer.status === 'conflict') {
                     saved.state = 'conflict';
@@ -823,7 +882,7 @@ A new Facebook test in the tool: add its quiz group here BEFORE it starts. {%- e
                   delete saved.failures;
                   delete saved.until;
                   if (!write('ql_split2', saved)) return stop('cookie_write_failed', saved.id);
-                  if (before) diagnose('registration_late', saved.id, saved.group, spent());
+                  if (before) report('registration_late', saved.id, saved.group);
                   return latest.then(settle);
                 });
               };
@@ -865,9 +924,10 @@ A new Facebook test in the tool: add its quiz group here BEFORE it starts. {%- e
               };
 
               var ready = function () {
+                stages.end('privacy', 'ok');
                 if (over) {
                   // Only for visitors who were still waiting for the answer.
-                  if (!yes) diagnose('consent_late', null, null, spent());
+                  if (!yes) report('consent_late');
                   yes = true;
                   return;
                 }
@@ -886,10 +946,14 @@ A new Facebook test in the tool: add its quiz group here BEFORE it starts. {%- e
                 checked.then(enter).catch(broken);
               };
               try {
-                var checked = ask(control.signal);
+                var checked = stages.time('cart_initial', function () { return ask(control.signal); });
                 checked.catch(function () {});
                 granted = ready;
-                consent(ready, function () { stop(); });
+                stages.begin('privacy');
+                consent(ready, function () {
+                  stages.end('privacy', 'error');
+                  stop();
+                });
               } catch (e) {
                 broken();
               }
