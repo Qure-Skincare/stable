@@ -71,21 +71,19 @@
     ql_split2 (1 year): what is registered: id, experiment, version, percent, group, bucket, fresh (the bucket
     was given on the page that started the registration; false = it was there before), state (pending, registered, conflict),
     applied (the group was applied) and confirmed (the answer to the confirmation has been read).
-  - Consent to analytics: mi_redirect_privacy_api_enabled chooses where it comes from.
-    false: from what Shopify has already said when this script starts, the header Server-Timing (_cmp) of this
-    very page and the cookie _tracking_consent. Nothing is loaded and nobody waits. Shopify does not document
-    this form, so anything unexpected counts as not known.
-    true: from Shopify's Customer Privacy API, loaded next to the rest and inside the same limit.
-    Either way: not known, a "no", or Global Privacy Control: no ql_split cookies, no requests, no redirect.
-    A "no" deletes the cookies.
+  - Consent comes from Shopify's Customer Privacy API only, loaded next to the first /cart.js.
+    mi_redirect_privacy_api_async says how long its answer is waited for:
+    true: not at all. It has to be there when the cart has answered, the moment the group is decided.
+    false: until the common limit, mi_split_wait.
+    No answer by then, a "no", or Global Privacy Control: no ql_split cookies, no registration, no redirect.
+    A "no" deletes the cookies. A "yes" that comes later on that page is only reported, as consent_late.
   - THE PERCENTAGE: experiment, version and percentage together name one distribution. All three go with every
     request, and QureLab names the sample itself (shopify_vs_mifunnel_10_90 = 90 % to mi). Nothing has to be
     set up there first. After a change of the setting every visitor is registered once more, with the same id
     and bucket, fresh = false and the group that the bucket gives at the new percentage. What QureLab has
     stored for the old percentage stays as it is. Back at an old percentage the visitor gets the old group
     and QureLab finds the old row, so there is no second one.
-  - THE TIMINGS: every report says where the time of this page went, in timings: privacy (the wait for consent,
-    not_started while mi_redirect_privacy_api_enabled is false),
+  - THE TIMINGS: every report says where the time of this page went, in timings: privacy (the wait for consent),
     cart_initial (/cart.js before the registration), registration, cart_final (/cart.js before the group
     applies). Each has duration_ms and a state: ok, error, timeout (not over at the limit), in_progress (not
     over when the report was made) or not_started. Some run side by side, so they don't add up to the whole.
@@ -143,8 +141,8 @@ Switch a code on in the funnel (Discount codes) BEFORE you add it here. Take it 
 {%- assign mi_split_experiment = 'shopify_vs_mifunnel' -%}
 {%- assign mi_split_version = 2 -%}
 
-{%- comment -%} Load Shopify's Customer Privacy API and wait for its answer: true or false. false = the consent Shopify has already sent with the page; not known = not in the test. {%- endcomment -%}
-{%- assign mi_redirect_privacy_api_enabled = false -%}
+{%- comment -%} Shopify's Customer Privacy API: true = loaded next to the cart check and not waited for; no answer when the cart has answered = not in the test on this page. false = waited for, inside the time below. {%- endcomment -%}
+{%- assign mi_redirect_privacy_api_async = true -%}
 
 {%- comment -%} The time for consent, the cart and the registration together, in milliseconds. The same for both groups. {%- endcomment -%}
 {%- assign mi_split_wait = 1500 -%}
@@ -597,47 +595,15 @@ A new Facebook test in the tool: add its quiz group here BEFORE it starts. {%- e
             refused();
             if (had) tell();
           };
-          {%- unless mi_redirect_privacy_api_enabled %}
-          // What Shopify has already said, in the two forms its own API reads: '3.AMPS_...', where a letter before
-          // the dot is the visitor's own choice (small = no) and a capital A is a yes to analytics, or JSON.
-          // true, false, or null for everything else.
-          var decoded = function (text) {
-            try {
-              if (/^%/.test(text)) text = decodeURIComponent(text);
-              if (text.charAt(0) === '{') {
-                var saved = JSON.parse(text);
-                if (saved.v !== '2.1') return null;
-                if (saved.con.CMP.a === '0') return false;
-                if (saved.purposes && typeof saved.purposes.a === 'boolean') return saved.purposes.a;
-                return saved.con.CMP.a === '1' || null;
-              }
-              var parts = text.match(/^3([a-z]*)\.([a-z]*)_/i);
-              return parts ? parts[1].indexOf('a') < 0 && /A/.test(parts[1] + parts[2]) : null;
-            } catch (e) {
-              return null;
-            }
-          };
-          // A "no" in either place wins. Read once: Shopify's answer to /cart.js can delete the cookie. After that
-          // only the visitor's own choice on this page changes it.
-          var stated = (function () {
-            var said = [];
-            try {
-              said.push(decoded((document.cookie.match(/(?:^|; )_tracking_consent=([^;]*)/) || [])[1] || ''));
-              performance.getEntriesByType('navigation')[0].serverTiming.forEach(function (item) {
-                if (item.name === '_cmp') said.push(decoded(item.description));
-              });
-            } catch (e) {}
-            return said.indexOf(false) >= 0 ? false : said.indexOf(true) >= 0 || null;
-          })();
-          {%- endunless %}
-          // true or false: the answer right now. null: not known.
+          // true or false: the API's answer right now. null: not known (not loaded, failed, not a yes or no).
           var allowed = function () {
             if (navigator.globalPrivacyControl) return false;
             try {
               var answer = window.Shopify.customerPrivacy.analyticsProcessingAllowed();
-              if (answer === true || answer === false) return answer;
-            } catch (e) {}
-            return {% if mi_redirect_privacy_api_enabled %}null{% else %}stated{% endif %};
+              return answer === true || answer === false ? answer : null;
+            } catch (e) {
+              return null;
+            }
           };
           // The visitor. The order id stays the same whatever experiment it was made for: orders carry it.
           var known = function () {
@@ -651,7 +617,6 @@ A new Facebook test in the tool: add its quiz group here BEFORE it starts. {%- e
           };
           if (navigator.globalPrivacyControl) { forget(); return null; }
 
-          {%- if mi_redirect_privacy_api_enabled %}
           // Calls yes() with a real yes from the API, now or later, and no() without one.
           var waiting = [];
           var loading = '';
@@ -676,21 +641,9 @@ A new Facebook test in the tool: add its quiz group here BEFORE it starts. {%- e
             };
             document.head.appendChild(tag);
           };
-          {%- else %}
-          // Calls yes() or no() at once.
-          var consent = function (yes, no) {
-            var answer = allowed();
-            if (answer === true) return yes();
-            if (answer === false) forget();
-            if (no) no();
-          };
-          {%- endif %}
           var granted = function () {};
           document.addEventListener('visitorConsentCollected', function (event) {
             if (!event.detail) return;
-            {%- unless mi_redirect_privacy_api_enabled %}
-            if (typeof event.detail.analyticsAllowed === 'boolean') stated = event.detail.analyticsAllowed;
-            {%- endunless %}
             if (event.detail.analyticsAllowed === false) forget();
             if (event.detail.analyticsAllowed === true) granted();
           });
@@ -718,7 +671,14 @@ A new Facebook test in the tool: add its quiz group here BEFORE it starts. {%- e
               begin: function (name) { stages[name] = { from: performance.now() }; },
               end: end,
               // The page is done with the test: what still runs will not be waited for.
-              close: function () { Object.keys(stages).forEach(function (name) { end(name, 'in_progress'); }); },
+              {%- if mi_redirect_privacy_api_async %}
+              // Except consent: consent_late tells how long it took.
+              {%- endif %}
+              close: function () {
+                Object.keys(stages).forEach(function (name) {
+                  {% if mi_redirect_privacy_api_async %}if (name !== 'privacy') {% endif %}end(name, 'in_progress');
+                });
+              },
               // run() gives a promise. good(value): false when the value stands for an error.
               time: function (name, run, good) {
                 this.begin(name);
@@ -790,9 +750,7 @@ A new Facebook test in the tool: add its quiz group here BEFORE it starts. {%- e
               var saved = entry();
               if (!saved || saved.state !== 'registered' || !saved.away) return;
               var stages = watch(function () { return false; });
-              {%- if mi_redirect_privacy_api_enabled %}
               stages.begin('privacy');
-              {%- endif %}
               consent(function () {
                 stages.end('privacy', 'ok');
                 saved.away = 0;
@@ -812,16 +770,6 @@ A new Facebook test in the tool: add its quiz group here BEFORE it starts. {%- e
               var spent = function () { return Math.round(performance.now() - start); };
               var stages = watch(function () { return spent() >= limit; }, start + limit);
               var report = function (type, id, group) { diagnose(type, id, group, spent(), stages.read()); };
-              {%- unless mi_redirect_privacy_api_enabled %}
-              // Not in the test on this page: it is not hidden and the cart is not asked. A yes that still comes is reported.
-              if (allowed() !== true) {
-                granted = function () {
-                  granted = function () {};
-                  report('consent_late');
-                };
-                return;
-              }
-              {%- endunless %}
               var control = new AbortController();
               var over = false;
               var yes = false;
@@ -953,6 +901,13 @@ A new Facebook test in the tool: add its quiz group here BEFORE it starts. {%- e
               };
               var enter = function (cart) {
                 if (!going()) return;
+                {%- if mi_redirect_privacy_api_async %}
+                // The moment of the decision: consent is known by now, or this page goes on without the test.
+                var answer = allowed();
+                if (answer === false) return forget();
+                if (answer !== true) return stop();
+                ready();
+                {%- endif %}
                 if (!fits(cart)) return stop();
                 var visitor = known() || { id: uuid(), experiment: experiment, group: null, bucket: null, order: '', fresh: fresh };
                 if (!visitor.order) {
@@ -1008,19 +963,22 @@ A new Facebook test in the tool: add its quiz group here BEFORE it starts. {%- e
                   link.crossOrigin = 'anonymous';
                   document.head.appendChild(link);
                 }
+                {%- unless mi_redirect_privacy_api_async %}
                 checked.then(enter).catch(broken);
+                {%- endunless %}
               };
               try {
                 var checked = stages.time('cart_initial', function () { return ask(control.signal); });
                 checked.catch(function () {});
                 granted = ready;
-                {%- if mi_redirect_privacy_api_enabled %}
                 stages.begin('privacy');
-                {%- endif %}
                 consent(ready, function () {
                   stages.end('privacy', 'error');
                   stop();
                 });
+                {%- if mi_redirect_privacy_api_async %}
+                checked.then(enter).catch(broken);
+                {%- endif %}
               } catch (e) {
                 broken();
               }
