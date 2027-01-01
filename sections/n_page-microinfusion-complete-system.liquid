@@ -159,6 +159,7 @@
             <div class="c-buy-block">
                 {% if section.settings.button_label != blank %}
                     {% assign complete_system_first_item = true %}
+                    {% assign complete_system_product_ids = '' %}
                     {% capture complete_system_cart_items %}
                         {% for block in section.blocks %}
                             {% if block.type == 'product' and block.settings.product != blank %}
@@ -183,6 +184,7 @@
                                 {% if complete_system_variant.id != blank %}
                                     {% unless complete_system_first_item %},{% endunless %}
                                     {"id":{{ complete_system_variant.id }},"quantity":1}
+                                    {% assign complete_system_product_ids = complete_system_product_ids | append: ',' | append: cart_product.id %}
                                     {% assign complete_system_first_item = false %}
                                 {% endif %}
                                 {% endif %}
@@ -194,6 +196,7 @@
                             class="btn btn--primary js-add-bundle"
                             type="button"
                             data-cart-items='[{{ complete_system_cart_items | strip }}]'
+                            data-product-ids="{{ complete_system_product_ids | remove_first: ',' }}"
                             {% if complete_system_first_item %}disabled{% endif %}
                         >
                             {{ section.settings.button_label }}

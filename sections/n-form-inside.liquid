@@ -50,7 +50,7 @@
                     <ul class="c-options-selector__list">
                         <li>
                             <label class="qure__variant-item planBlock">
-                                <input type="radio" name="color" id="white" class="variant__input" checked="checked" />
+                                <input type="radio" name="color" id="white" class="variant__input" data-variant-id="{{ shower_white_id }}" checked="checked" />
                                 <div class="bundle">
                                     <figure>
                                         <img loading="lazy" src="https://qureskincaredns-stable.com/assets/images/qure-shower-filter/shower_filter_white.webp" alt="White" />
@@ -66,7 +66,7 @@
                         </li>
                         <li>
                             <label class="qure__variant-item planBlock">
-                                <input type="radio" name="color" id="black" class="variant__input" />
+                                <input type="radio" name="color" id="black" class="variant__input" data-variant-id="{{ shower_black_id }}" />
                                 <div class="bundle">
                                     <figure>
                                         <img loading="lazy" src="https://qureskincaredns-stable.com/assets/images/qure-shower-filter/shower_filter_black.webp" alt="Black" />
@@ -152,7 +152,7 @@
             </div>
             <div class="c-buy-block">
                 <div class="c-order-button">
-                    <form data-static="true">
+                    <form data-static="true" data-buy-form>
                         <button class="btn btn--primary n-form-inside-button" type="submit">Subscribe Now &amp; Save 50%</button>
                     </form>
                 </div>

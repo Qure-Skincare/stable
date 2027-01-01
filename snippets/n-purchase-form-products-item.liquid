@@ -85,6 +85,7 @@
                             {% if block.settings.image != blank %}
                             data-image="{{ block.settings.image | img_url: 'master' }}"
                             {% endif %} 
+                            data-product_id="{{ product_id }}"
                             data-product_variant_id="{{ product_variant_id }}" 
                             data-soldout="{{ block.settings.soldout }}" 
                             data-preorder="{{ block.settings.preorder }}" 

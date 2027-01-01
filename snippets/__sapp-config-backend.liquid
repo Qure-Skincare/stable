@@ -32,7 +32,7 @@
 
 {%- assign sapp_ready_guard = true -%}
 
-{%- assign sapp_init_src = 'n-redirect.js,n-morphdom-umd.min.js,n-footer-cart-drawer.js' | split: ',' -%}
+{%- assign sapp_init_src = 'n-redirect.js,n-datalayer.js,n-morphdom-umd.min.js,n-footer-cart-drawer.js' | split: ',' -%}
 {%- assign sapp_init_innerhtml = 'window.get_products_data =' | split: ',' -%}
 
 {%- assign sapp_lcp_scripts = 'load_feature,__sapp-,load_feature,assets/js/,assets/n-,header.js,header-new.js,footer.js,qure-skincare.js' | split: ',' -%}
