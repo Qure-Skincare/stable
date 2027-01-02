@@ -1,0 +1,68 @@
+{% doc %}
+  Tags the Microsoft Clarity recording of a split test participant with a hash of their QureLab id,
+  so one recording can be found by the id: Clarity, Filters, Custom tags, qurelab_id.
+
+  Switch: theme setting "Tag Clarity recordings with the QureLab ID" (settings.qurelab_clarity_enabled).
+  Off: this outputs nothing. Nothing else depends on it.
+
+  Sent: clarity('set', 'qurelab_id', <SHA-256 of the id, 64 hex characters>), once per page. Never the id itself.
+  The hash is of the id alone, trimmed and in lowercase:
+  printf %s "<id>" | tr 'A-F' 'a-f' | shasum -a 256
+
+  Whose id: n-mi-redirect.liquid owns it, here it is only read. Three things must agree:
+  - window.qlSplit(): analytics is allowed right now, and the id;
+  - the ql_split2 cookie: this very id is registered in QureLab and its group was applied.
+  Anyone else (pending, failed, outside the test, no consent) is not tagged.
+
+  Clarity comes from its Shopify app (app embed "Clarity JS"); this never loads it. clarity.v is there only
+  while Clarity runs. Before that window.clarity is a queue, so the script waits for the real one: one look
+  a second, for a minute. Nothing waits for this script, and without an id, consent or Clarity it ends silently.
+
+  No class="__init": the sapp deferral may run it late.
+
+  @example
+  {% render 'n-qurelab-clarity' %}
+{% enddoc %}
+
+{%- if settings.qurelab_clarity_enabled -%}
+<script>
+  (() => {
+    const RETRY_MS = 1000;
+    const MAX_TRIES = 60;
+    const UUID = /^[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}$/;
+
+    // The id of a confirmed participant, or ''.
+    const participantId = () => {
+      try {
+        const { allowed, id } = window.qlSplit();
+        const saved = JSON.parse(decodeURIComponent(document.cookie.match(/(?:^|; )ql_split2=([^;]*)/)[1]));
+        if (allowed !== true || saved.id !== id || saved.state !== 'registered' || !saved.applied) return '';
+        const normalized = id.trim().toLowerCase();
+        return UUID.test(normalized) ? normalized : '';
+      } catch (error) {
+        return '';
+      }
+    };
+
+    const sha256 = async (text) => {
+      const hash = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(text));
+      return [...new Uint8Array(hash)].map((byte) => byte.toString(16).padStart(2, '0')).join('');
+    };
+
+    const tag = async (tries) => {
+      const id = window.clarity?.v && participantId();
+      if (id) {
+        const hash = await sha256(id);
+        // Consent could be withdrawn and Clarity stopped meanwhile.
+        if (window.clarity?.v && participantId() === id) return window.clarity('set', 'qurelab_id', hash);
+      }
+      if (tries > 1) setTimeout(run, RETRY_MS, tries - 1);
+    };
+
+    // Analytics never gets in the way of the store.
+    const run = (tries) => tag(tries).catch(() => {});
+
+    run(MAX_TRIES);
+  })();
+</script>
+{%- endif -%}

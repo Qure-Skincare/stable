@@ -240,6 +240,13 @@
         "unit": "%",
         "default": 0,
         "info": "0 turns the redirect off. Each visitor keeps their side (cookie qure_mi_bucket, 1 year) while the percentage stays the same. Link parameters and the original referrer are kept; mi_split=1 is added to mark redirected visitors."
+      },
+      {
+        "type": "checkbox",
+        "id": "qurelab_clarity_enabled",
+        "label": "Tag Clarity recordings with the QureLab ID",
+        "default": false,
+        "info": "Adds a hash of the split test visitor's ID to their Microsoft Clarity recording (custom tag qurelab_id). Needs the Microsoft Clarity app embed."
       }
     ]
   }
