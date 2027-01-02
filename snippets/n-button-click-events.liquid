@@ -1,0 +1,48 @@
+{% doc %}
+  Tells Shopify's pixels about presses of two kinds of buttons, for the QureLab pixel
+  (shopify-stats, docs/split/API-events.md):
+  - buy_click: the main Add to Cart / Buy Now buttons, sticky bars, the Micro-Infusion block and
+    "Add Full System to Cart";
+  - checkout_click: the checkout button of the cart drawer and the cart page.
+
+  Only watches: the press itself, the cart and the checkout work as before. Cart upsells, "best with"
+  and product cards have other markup and are not in the list.
+
+  class="__init" keeps the script out of the sapp deferral, so the first presses count too.
+
+  @example
+  {% render 'n-button-click-events' %}
+{% enddoc %}
+
+<script class="__init">
+  (() => {
+    const BUTTONS = {
+      buy_click: [
+        'form[action$="/cart/add"] .add-cart-button',
+        '#sticky-cta-button',
+        '.add-cart-sticky-button',
+        '.helmet-home__ordering-btn',
+        '.base-section--mi-buy .c-order-button button',
+        '.c-order-button .js-add-bundle',
+        '.c-order-button form[data-static] [type="submit"]'
+      ].join(),
+      checkout_click: 'form[action$="/checkout"] [name="checkout"]'
+    };
+    const RETRY_MS = 250;
+    const MAX_RETRIES = 40;
+
+    // Shopify's analytics can load after the first press.
+    const publish = (name, retries = 0) => {
+      const analytics = window.Shopify?.analytics;
+      if (analytics?.publish) analytics.publish(name, {});
+      else if (retries < MAX_RETRIES) setTimeout(publish, RETRY_MS, name, retries + 1);
+    };
+
+    // On window in the capture phase: some purchase scripts stop the click on document.
+    window.addEventListener('click', (event) => {
+      if (!event.isTrusted) return;
+      const name = Object.keys(BUTTONS).find((key) => event.target.closest?.(BUTTONS[key]));
+      if (name) publish(name);
+    }, { capture: true, passive: true });
+  })();
+</script>
