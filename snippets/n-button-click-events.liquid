@@ -5,6 +5,11 @@
     "Add Full System to Cart";
   - checkout_click: the checkout button of the cart drawer and the cart page.
 
+  Sends along what the page knows about the press: button_type, product_id, variant_id, quantity,
+  purchase_type, and for the checkout also cart_value and currency. Nothing else, and no texts.
+  What is not known is left out. The cart comes from data-click-cart of the cart drawer
+  (n-button-click-cart.liquid), rendered again with every change of the cart.
+
   Only watches: the press itself, the cart and the checkout work as before. Cart upsells, "best with"
   and product cards have other markup and are not in the list.
 
@@ -16,33 +21,88 @@
 
 <script class="__init">
   (() => {
-    const BUTTONS = {
-      buy_click: [
-        'form[action$="/cart/add"] .add-cart-button',
-        '#sticky-cta-button',
-        '.add-cart-sticky-button',
+    // The first match from the top gives the button_type.
+    const BUTTONS = [
+      ['buy_click', 'product_form', 'form[action$="/cart/add"] .add-cart-button'],
+      ['buy_click', 'sticky_bar', '#sticky-cta-button, .add-cart-sticky-button'],
+      ['buy_click', 'landing_block', [
         '.helmet-home__ordering-btn',
         '.base-section--mi-buy .c-order-button button',
-        '.c-order-button .js-add-bundle',
         '.c-order-button form[data-static] [type="submit"]'
-      ].join(),
-      checkout_click: 'form[action$="/checkout"] [name="checkout"]'
-    };
+      ].join()],
+      ['buy_click', 'bundle', '.c-order-button .js-add-bundle'],
+      ['checkout_click', 'cart_drawer', '#cartCanvas form[action$="/checkout"] [name="checkout"]'],
+      ['checkout_click', 'cart_page', '#main-cart-dynamic-content form[action$="/checkout"] [name="checkout"]'],
+      ['checkout_click', 'other', 'form[action$="/checkout"] [name="checkout"]']
+    ];
     const RETRY_MS = 250;
     const MAX_RETRIES = 40;
 
     // Shopify's analytics can load after the first press.
-    const publish = (name, retries = 0) => {
+    const publish = (name, data, retries = 0) => {
       const analytics = window.Shopify?.analytics;
-      if (analytics?.publish) analytics.publish(name, {});
-      else if (retries < MAX_RETRIES) setTimeout(publish, RETRY_MS, name, retries + 1);
+      if (analytics?.publish) analytics.publish(name, data);
+      else if (retries < MAX_RETRIES) setTimeout(publish, RETRY_MS, name, data, retries + 1);
+    };
+
+    // On these pages a script adds products of its own instead of the form: n-product-exclusive-offer*.js,
+    // n-product-free-gift-offer.js, n-product-optional-subscription.js.
+    const hasOffer = () =>
+      typeof exclusive_button_label !== 'undefined' ||
+      typeof free_gift_offer_link !== 'undefined' ||
+      Boolean(document.querySelector('[data-optional-subscription] input[name="subscription"]:checked'));
+
+    const itemsOf = (button) => {
+      if (button.dataset.cartItems) return JSON.parse(button.dataset.cartItems);
+      if (hasOffer()) return [];
+      // This sticky button submits the form of the page.
+      const form = button.matches('.add-cart-sticky-button')
+        ? document.querySelector('.purchase-form-wrapper form[data-static="true"]')
+        : button.closest('form');
+      // A disabled selling_plan is not submitted: a one-time purchase.
+      const value = (name) => form?.querySelector(`[name="${name}"]:enabled`)?.value;
+      return [{ id: value('id'), quantity: value('quantity'), selling_plan: value('selling_plan') }];
+    };
+
+    // The one value all of them have, or nothing.
+    const only = (values) => (new Set(values).size === 1 ? values[0] : undefined);
+
+    // The product of the page, then the products of its purchase forms (get-product-data.liquid).
+    const productOf = (variantId) => {
+      const products = [window.ShopifyAnalytics?.meta?.product, ...Object.values(window.get_products_data || {})];
+      const has = (product) => Object.values(product?.variants || {}).some((variant) => (variant?.id || variant) === variantId);
+      return products.find(has)?.id;
+    };
+
+    const purchase = (button) => {
+      const items = itemsOf(button);
+      if (!items.length || !items.every(({ id }) => Number(id))) return {};
+      const variantId = only(items.map(({ id }) => Number(id)));
+      return {
+        product_id: productOf(variantId),
+        variant_id: variantId,
+        quantity: items.reduce((sum, { quantity }) => sum + (Number(quantity) || 1), 0),
+        purchase_type: only(items.map((item) => (item.selling_plan ? 'subscription' : 'one_time'))) || 'mixed'
+      };
+    };
+
+    const cart = () => JSON.parse(document.getElementById('cart-dynamic-content').dataset.clickCart || '{}');
+
+    const context = (name, button_type, button) => {
+      try {
+        return { button_type, ...(name === 'buy_click' ? purchase(button) : cart()) };
+      } catch (error) {
+        return { button_type };
+      }
     };
 
     // On window in the capture phase: some purchase scripts stop the click on document.
     window.addEventListener('click', (event) => {
       if (!event.isTrusted) return;
-      const name = Object.keys(BUTTONS).find((key) => event.target.closest?.(BUTTONS[key]));
-      if (name) publish(name);
+      for (const [name, type, selector] of BUTTONS) {
+        const button = event.target.closest?.(selector);
+        if (button) return publish(name, context(name, type, button));
+      }
     }, { capture: true, passive: true });
   })();
 </script>

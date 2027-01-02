@@ -1,0 +1,50 @@
+{%- doc -%}
+  The cart for the checkout_click event (n-button-click-events.liquid), as JSON: quantity, cart_value,
+  currency, purchase_type, and product_id / variant_id when the cart holds only one.
+  cart_value is the sum of the products after discounts, without shipping.
+  Shipping Insurance is not a product of the visitor's choice and is left out of everything.
+  Nothing is printed for an empty cart.
+
+  @example
+  <div data-click-cart="{% render 'n-button-click-cart' %}">
+{%- enddoc -%}
+
+{%- liquid
+  assign insurance_product_id = 7813366743279
+  assign value = cart.total_price
+  assign quantity = 0
+  assign subscription = false
+  assign one_time = false
+  assign product_ids = ''
+  assign variant_ids = ''
+
+  for item in cart.items
+    if item.product_id == insurance_product_id
+      assign value = value | minus: item.final_line_price
+      continue
+    endif
+    assign quantity = quantity | plus: item.quantity
+    assign product_ids = product_ids | append: item.product_id | append: ','
+    assign variant_ids = variant_ids | append: item.variant_id | append: ','
+    if item.selling_plan_allocation
+      assign subscription = true
+    else
+      assign one_time = true
+    endif
+  endfor
+
+  assign product_ids = product_ids | split: ',' | uniq
+  assign variant_ids = variant_ids | split: ',' | uniq
+  assign purchase_type = 'one_time'
+  if subscription and one_time
+    assign purchase_type = 'mixed'
+  elsif subscription
+    assign purchase_type = 'subscription'
+  endif
+-%}
+{%- if quantity > 0 -%}
+  {%- capture json -%}
+    {"quantity":{{ quantity }},"cart_value":{{ value | divided_by: 100.0 }},"currency":{{ cart.currency.iso_code | json }},"purchase_type":"{{ purchase_type }}"{% if product_ids.size == 1 %},"product_id":{{ product_ids.first }}{% endif %}{% if variant_ids.size == 1 %},"variant_id":{{ variant_ids.first }}{% endif %}}
+  {%- endcapture -%}
+  {{- json | escape -}}
+{%- endif -%}
